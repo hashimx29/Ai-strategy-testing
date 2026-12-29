@@ -1,0 +1,511 @@
+{
+  "s003_short_bear": {
+    "dev_n1": 160.0,
+    "val_n1": 156.0,
+    "all_n1": 316.0,
+    "all_n2": 284.0
+  },
+  "tsmom_63d": {
+    "USDJPY": {
+      "dev_n1": 168.0,
+      "val_n1": -115.0,
+      "all_n1": 53.0,
+      "all_n2": -31.0
+    },
+    "US100": {
+      "dev_n1": 24.0,
+      "val_n1": 54.0,
+      "all_n1": 78.0,
+      "all_n2": 30.0
+    },
+    "XAUUSD": {
+      "dev_n1": -417.0,
+      "val_n1": 3835.0,
+      "all_n1": 3417.0,
+      "all_n2": 2790.0
+    },
+    "BRENTCMDUSD": {
+      "dev_n1": 536.0,
+      "val_n1": -1328.0,
+      "all_n1": -792.0,
+      "all_n2": -1736.0
+    }
+  },
+  "s005_refinements": [
+    {
+      "mode": "BASE",
+      "dev": {
+        "ret_pct": 35.7,
+        "mo_pct": 0.99,
+        "dd_pct": 3.0,
+        "calmar": 3.92,
+        "sharpe": 2.85,
+        "pf": 1.52,
+        "gr_mo_pct": 75.0,
+        "worst_mo_pct": -1.55
+      },
+      "val": {
+        "ret_pct": 28.1,
+        "mo_pct": 0.92,
+        "dd_pct": 3.3,
+        "calmar": 3.32,
+        "sharpe": 1.89,
+        "pf": 1.47,
+        "gr_mo_pct": 74.2,
+        "worst_mo_pct": -1.65
+      },
+      "all_1x": {
+        "ret_pct": 63.8,
+        "mo_pct": 0.96,
+        "dd_pct": 3.3,
+        "calmar": 3.46,
+        "sharpe": 2.32,
+        "pf": 1.5,
+        "gr_mo_pct": 74.6,
+        "worst_mo_pct": -1.65
+      },
+      "all_2x": {
+        "ret_pct": 53.2,
+        "mo_pct": 0.8,
+        "dd_pct": 3.6,
+        "calmar": 2.69,
+        "sharpe": 1.92,
+        "pf": 1.4,
+        "gr_mo_pct": 71.6,
+        "worst_mo_pct": -1.89
+      }
+    },
+    {
+      "mode": "OR<=0.75*ATR",
+      "dev": {
+        "ret_pct": 35.8,
+        "mo_pct": 1.0,
+        "dd_pct": 3.0,
+        "calmar": 3.92,
+        "sharpe": 2.84,
+        "pf": 1.52,
+        "gr_mo_pct": 75.0,
+        "worst_mo_pct": -1.55
+      },
+      "val": {
+        "ret_pct": 26.7,
+        "mo_pct": 0.88,
+        "dd_pct": 3.3,
+        "calmar": 3.16,
+        "sharpe": 1.81,
+        "pf": 1.45,
+        "gr_mo_pct": 74.2,
+        "worst_mo_pct": -1.57
+      },
+      "all_1x": {
+        "ret_pct": 62.4,
+        "mo_pct": 0.94,
+        "dd_pct": 3.3,
+        "calmar": 3.39,
+        "sharpe": 2.27,
+        "pf": 1.49,
+        "gr_mo_pct": 74.6,
+        "worst_mo_pct": -1.57
+      },
+      "all_2x": {
+        "ret_pct": 51.9,
+        "mo_pct": 0.78,
+        "dd_pct": 3.6,
+        "calmar": 2.63,
+        "sharpe": 1.88,
+        "pf": 1.39,
+        "gr_mo_pct": 71.6,
+        "worst_mo_pct": -1.81
+      }
+    },
+    {
+      "mode": "OR<=1.00*ATR",
+      "dev": {
+        "ret_pct": 35.7,
+        "mo_pct": 0.99,
+        "dd_pct": 3.0,
+        "calmar": 3.92,
+        "sharpe": 2.85,
+        "pf": 1.52,
+        "gr_mo_pct": 75.0,
+        "worst_mo_pct": -1.55
+      },
+      "val": {
+        "ret_pct": 27.8,
+        "mo_pct": 0.91,
+        "dd_pct": 3.3,
+        "calmar": 3.29,
+        "sharpe": 1.87,
+        "pf": 1.47,
+        "gr_mo_pct": 74.2,
+        "worst_mo_pct": -1.65
+      },
+      "all_1x": {
+        "ret_pct": 63.5,
+        "mo_pct": 0.96,
+        "dd_pct": 3.3,
+        "calmar": 3.45,
+        "sharpe": 2.3,
+        "pf": 1.49,
+        "gr_mo_pct": 74.6,
+        "worst_mo_pct": -1.65
+      },
+      "all_2x": {
+        "ret_pct": 52.9,
+        "mo_pct": 0.8,
+        "dd_pct": 3.6,
+        "calmar": 2.68,
+        "sharpe": 1.91,
+        "pf": 1.4,
+        "gr_mo_pct": 71.6,
+        "worst_mo_pct": -1.89
+      }
+    },
+    {
+      "mode": "OR>=0.10%*px",
+      "dev": {
+        "ret_pct": 35.7,
+        "mo_pct": 0.99,
+        "dd_pct": 3.0,
+        "calmar": 3.92,
+        "sharpe": 2.85,
+        "pf": 1.52,
+        "gr_mo_pct": 75.0,
+        "worst_mo_pct": -1.55
+      },
+      "val": {
+        "ret_pct": 28.1,
+        "mo_pct": 0.92,
+        "dd_pct": 3.3,
+        "calmar": 3.32,
+        "sharpe": 1.89,
+        "pf": 1.47,
+        "gr_mo_pct": 74.2,
+        "worst_mo_pct": -1.65
+      },
+      "all_1x": {
+        "ret_pct": 63.8,
+        "mo_pct": 0.96,
+        "dd_pct": 3.3,
+        "calmar": 3.46,
+        "sharpe": 2.32,
+        "pf": 1.5,
+        "gr_mo_pct": 74.6,
+        "worst_mo_pct": -1.65
+      },
+      "all_2x": {
+        "ret_pct": 53.2,
+        "mo_pct": 0.8,
+        "dd_pct": 3.6,
+        "calmar": 2.69,
+        "sharpe": 1.92,
+        "pf": 1.4,
+        "gr_mo_pct": 71.6,
+        "worst_mo_pct": -1.89
+      }
+    },
+    {
+      "mode": "OR>=0.15%*px",
+      "dev": {
+        "ret_pct": 35.7,
+        "mo_pct": 0.99,
+        "dd_pct": 3.0,
+        "calmar": 3.92,
+        "sharpe": 2.85,
+        "pf": 1.52,
+        "gr_mo_pct": 75.0,
+        "worst_mo_pct": -1.55
+      },
+      "val": {
+        "ret_pct": 28.1,
+        "mo_pct": 0.92,
+        "dd_pct": 3.3,
+        "calmar": 3.32,
+        "sharpe": 1.89,
+        "pf": 1.47,
+        "gr_mo_pct": 74.2,
+        "worst_mo_pct": -1.65
+      },
+      "all_1x": {
+        "ret_pct": 63.8,
+        "mo_pct": 0.96,
+        "dd_pct": 3.3,
+        "calmar": 3.46,
+        "sharpe": 2.32,
+        "pf": 1.5,
+        "gr_mo_pct": 74.6,
+        "worst_mo_pct": -1.65
+      },
+      "all_2x": {
+        "ret_pct": 53.2,
+        "mo_pct": 0.8,
+        "dd_pct": 3.6,
+        "calmar": 2.69,
+        "sharpe": 1.92,
+        "pf": 1.4,
+        "gr_mo_pct": 71.6,
+        "worst_mo_pct": -1.89
+      }
+    },
+    {
+      "mode": "SMA50_ALIGN",
+      "dev": {
+        "ret_pct": 17.6,
+        "mo_pct": 0.49,
+        "dd_pct": 3.4,
+        "calmar": 1.71,
+        "sharpe": 1.62,
+        "pf": 1.3,
+        "gr_mo_pct": 63.9,
+        "worst_mo_pct": -1.92
+      },
+      "val": {
+        "ret_pct": 15.1,
+        "mo_pct": 0.5,
+        "dd_pct": 4.1,
+        "calmar": 1.46,
+        "sharpe": 1.23,
+        "pf": 1.31,
+        "gr_mo_pct": 64.5,
+        "worst_mo_pct": -2.46
+      },
+      "all_1x": {
+        "ret_pct": 32.7,
+        "mo_pct": 0.49,
+        "dd_pct": 4.1,
+        "calmar": 1.46,
+        "sharpe": 1.41,
+        "pf": 1.3,
+        "gr_mo_pct": 64.2,
+        "worst_mo_pct": -2.46
+      },
+      "all_2x": {
+        "ret_pct": 23.9,
+        "mo_pct": 0.36,
+        "dd_pct": 4.5,
+        "calmar": 0.96,
+        "sharpe": 1.03,
+        "pf": 1.21,
+        "gr_mo_pct": 59.7,
+        "worst_mo_pct": -2.59
+      }
+    }
+  ],
+  "yen_fr_vol_plateau": [
+    {
+      "thr": 0.0,
+      "dev_cal": 1.13,
+      "val_cal": 1.05,
+      "all_ret1": 12.0,
+      "all_cal1": 0.99,
+      "all_cal2": 0.23
+    },
+    {
+      "thr": 0.15,
+      "dev_cal": 2.15,
+      "val_cal": 1.9,
+      "all_ret1": 14.8,
+      "all_cal1": 1.84,
+      "all_cal2": 0.68
+    },
+    {
+      "thr": 0.2,
+      "dev_cal": 2.54,
+      "val_cal": 1.77,
+      "all_ret1": 14.3,
+      "all_cal1": 1.81,
+      "all_cal2": 0.73
+    },
+    {
+      "thr": 0.25,
+      "dev_cal": 2.54,
+      "val_cal": 1.31,
+      "all_ret1": 12.9,
+      "all_cal1": 1.64,
+      "all_cal2": 0.64
+    },
+    {
+      "thr": 0.3,
+      "dev_cal": 3.66,
+      "val_cal": 1.26,
+      "all_ret1": 13.1,
+      "all_cal1": 1.62,
+      "all_cal2": 0.77
+    },
+    {
+      "thr": 0.35,
+      "dev_cal": 3.7,
+      "val_cal": 1.44,
+      "all_ret1": 13.2,
+      "all_cal1": 1.78,
+      "all_cal2": 0.88
+    },
+    {
+      "thr": 0.4,
+      "dev_cal": 3.87,
+      "val_cal": 1.32,
+      "all_ret1": 13.1,
+      "all_cal1": 1.81,
+      "all_cal2": 0.89
+    }
+  ],
+  "engine_plateau_calmar_1x": {
+    "above_sma80": {
+      "1.0": {
+        "cal": 10.37,
+        "ret": 147.2,
+        "dd": 2.6
+      },
+      "1.15": {
+        "cal": 10.52,
+        "ret": 152.6,
+        "dd": 2.6
+      },
+      "1.25": {
+        "cal": 10.62,
+        "ret": 156.2,
+        "dd": 2.7
+      },
+      "1.4": {
+        "cal": 10.69,
+        "ret": 160.7,
+        "dd": 2.7
+      },
+      "1.5": {
+        "cal": 10.81,
+        "ret": 164.8,
+        "dd": 2.8
+      }
+    },
+    "above_sma100": {
+      "1.0": {
+        "cal": 9.91,
+        "ret": 145.3,
+        "dd": 2.6
+      },
+      "1.15": {
+        "cal": 10.29,
+        "ret": 149.3,
+        "dd": 2.6
+      },
+      "1.25": {
+        "cal": 10.38,
+        "ret": 152.8,
+        "dd": 2.7
+      },
+      "1.4": {
+        "cal": 10.54,
+        "ret": 158.5,
+        "dd": 2.7
+      },
+      "1.5": {
+        "cal": 10.69,
+        "ret": 162.9,
+        "dd": 2.8
+      }
+    },
+    "above_sma120": {
+      "1.0": {
+        "cal": 7.93,
+        "ret": 141.1,
+        "dd": 3.2
+      },
+      "1.15": {
+        "cal": 8.54,
+        "ret": 145.5,
+        "dd": 3.1
+      },
+      "1.25": {
+        "cal": 9.06,
+        "ret": 149.6,
+        "dd": 3.0
+      },
+      "1.4": {
+        "cal": 9.31,
+        "ret": 154.1,
+        "dd": 3.0
+      },
+      "1.5": {
+        "cal": 9.8,
+        "ret": 158.1,
+        "dd": 2.9
+      }
+    },
+    "above_sma150": {
+      "1.0": {
+        "cal": 7.89,
+        "ret": 136.5,
+        "dd": 3.1
+      },
+      "1.15": {
+        "cal": 8.55,
+        "ret": 141.3,
+        "dd": 3.0
+      },
+      "1.25": {
+        "cal": 8.66,
+        "ret": 143.9,
+        "dd": 3.0
+      },
+      "1.4": {
+        "cal": 9.23,
+        "ret": 149.1,
+        "dd": 2.9
+      },
+      "1.5": {
+        "cal": 9.79,
+        "ret": 153.1,
+        "dd": 2.8
+      }
+    },
+    "above_sma200": {
+      "1.0": {
+        "cal": 7.92,
+        "ret": 136.1,
+        "dd": 3.1
+      },
+      "1.15": {
+        "cal": 8.11,
+        "ret": 140.0,
+        "dd": 3.1
+      },
+      "1.25": {
+        "cal": 8.56,
+        "ret": 143.4,
+        "dd": 3.0
+      },
+      "1.4": {
+        "cal": 9.08,
+        "ret": 147.7,
+        "dd": 2.9
+      },
+      "1.5": {
+        "cal": 9.35,
+        "ret": 152.5,
+        "dd": 2.9
+      }
+    }
+  },
+  "breadth_overlay": {
+    "base": {
+      "ret_pct": 152.8,
+      "mo_pct": 2.3,
+      "dd_pct": 2.7,
+      "calmar": 10.38,
+      "sharpe": 3.54,
+      "pf": 1.99,
+      "gr_mo_pct": 85.1,
+      "worst_mo_pct": -1.02
+    },
+    "breadth": {
+      "ret_pct": 159.0,
+      "mo_pct": 2.39,
+      "dd_pct": 3.0,
+      "calmar": 9.43,
+      "sharpe": 3.54,
+      "pf": 2.0,
+      "gr_mo_pct": 85.1,
+      "worst_mo_pct": -1.01
+    }
+  }
+}

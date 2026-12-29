@@ -1,0 +1,270 @@
+{
+  "apollo_short_1x": {
+    "2018_2020": 75.0,
+    "2021_2026": 325.0
+  },
+  "windows": {
+    "HOLDOUT (2018-2020)": {
+      "1x": {
+        "ENG_11": {
+          "ret_pct": 22.2,
+          "mo_pct": 0.62,
+          "dd_pct": 4.8,
+          "calmar": 1.54,
+          "sharpe": 1.46,
+          "pf": 1.28,
+          "gr_mo_pct": 63.9,
+          "worst_mo_pct": -1.34
+        },
+        "ENG_12": {
+          "ret_pct": 22.3,
+          "mo_pct": 0.62,
+          "dd_pct": 4.8,
+          "calmar": 1.56,
+          "sharpe": 1.48,
+          "pf": 1.28,
+          "gr_mo_pct": 61.1,
+          "worst_mo_pct": -1.34
+        }
+      },
+      "2x": {
+        "ENG_11": {
+          "ret_pct": -3.7,
+          "mo_pct": -0.1,
+          "dd_pct": 7.6,
+          "calmar": -0.16,
+          "sharpe": -0.49,
+          "pf": 0.93,
+          "gr_mo_pct": 41.7,
+          "worst_mo_pct": -1.63
+        },
+        "ENG_12": {
+          "ret_pct": -1.8,
+          "mo_pct": -0.05,
+          "dd_pct": 7.5,
+          "calmar": -0.08,
+          "sharpe": -0.22,
+          "pf": 0.97,
+          "gr_mo_pct": 44.4,
+          "worst_mo_pct": -1.74
+        }
+      }
+    },
+    "DEV (2021-2023)": {
+      "1x": {
+        "ENG_11": {
+          "ret_pct": 85.2,
+          "mo_pct": 2.37,
+          "dd_pct": 2.6,
+          "calmar": 10.99,
+          "sharpe": 4.31,
+          "pf": 2.01,
+          "gr_mo_pct": 91.7,
+          "worst_mo_pct": -1.02
+        },
+        "ENG_12": {
+          "ret_pct": 86.0,
+          "mo_pct": 2.39,
+          "dd_pct": 2.6,
+          "calmar": 11.09,
+          "sharpe": 4.62,
+          "pf": 2.02,
+          "gr_mo_pct": 91.7,
+          "worst_mo_pct": -1.02
+        }
+      },
+      "2x": {
+        "ENG_11": {
+          "ret_pct": 61.0,
+          "mo_pct": 1.7,
+          "dd_pct": 3.2,
+          "calmar": 6.45,
+          "sharpe": 3.16,
+          "pf": 1.68,
+          "gr_mo_pct": 86.1,
+          "worst_mo_pct": -1.49
+        },
+        "ENG_12": {
+          "ret_pct": 62.8,
+          "mo_pct": 1.75,
+          "dd_pct": 3.2,
+          "calmar": 6.64,
+          "sharpe": 3.43,
+          "pf": 1.7,
+          "gr_mo_pct": 86.1,
+          "worst_mo_pct": -1.49
+        }
+      }
+    },
+    "VAL (2024-Jul 2026)": {
+      "1x": {
+        "ENG_11": {
+          "ret_pct": 58.2,
+          "mo_pct": 1.91,
+          "dd_pct": 2.7,
+          "calmar": 8.63,
+          "sharpe": 2.63,
+          "pf": 1.83,
+          "gr_mo_pct": 74.2,
+          "worst_mo_pct": -1.02
+        },
+        "ENG_12": {
+          "ret_pct": 59.6,
+          "mo_pct": 1.96,
+          "dd_pct": 2.7,
+          "calmar": 8.83,
+          "sharpe": 2.56,
+          "pf": 1.85,
+          "gr_mo_pct": 71.0,
+          "worst_mo_pct": -0.83
+        }
+      },
+      "2x": {
+        "ENG_11": {
+          "ret_pct": 44.0,
+          "mo_pct": 1.44,
+          "dd_pct": 3.0,
+          "calmar": 5.86,
+          "sharpe": 2.08,
+          "pf": 1.61,
+          "gr_mo_pct": 67.7,
+          "worst_mo_pct": -1.45
+        },
+        "ENG_12": {
+          "ret_pct": 45.5,
+          "mo_pct": 1.49,
+          "dd_pct": 3.0,
+          "calmar": 6.06,
+          "sharpe": 2.06,
+          "pf": 1.63,
+          "gr_mo_pct": 71.0,
+          "worst_mo_pct": -1.44
+        }
+      }
+    },
+    "FULL (2018-Jul 2026)": {
+      "1x": {
+        "ENG_11": {
+          "ret_pct": 165.7,
+          "mo_pct": 1.62,
+          "dd_pct": 4.8,
+          "calmar": 4.03,
+          "sharpe": 2.67,
+          "pf": 1.71,
+          "gr_mo_pct": 76.7,
+          "worst_mo_pct": -1.34
+        },
+        "ENG_12": {
+          "ret_pct": 167.9,
+          "mo_pct": 1.64,
+          "dd_pct": 4.8,
+          "calmar": 4.12,
+          "sharpe": 2.69,
+          "pf": 1.72,
+          "gr_mo_pct": 74.8,
+          "worst_mo_pct": -1.34
+        }
+      },
+      "2x": {
+        "ENG_11": {
+          "ret_pct": 101.4,
+          "mo_pct": 0.99,
+          "dd_pct": 7.6,
+          "calmar": 1.57,
+          "sharpe": 1.78,
+          "pf": 1.47,
+          "gr_mo_pct": 65.0,
+          "worst_mo_pct": -1.63
+        },
+        "ENG_12": {
+          "ret_pct": 106.5,
+          "mo_pct": 1.04,
+          "dd_pct": 7.5,
+          "calmar": 1.66,
+          "sharpe": 1.86,
+          "pf": 1.49,
+          "gr_mo_pct": 67.0,
+          "worst_mo_pct": -1.74
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "ENG_11_1x": {
+      "n_sim": 10000,
+      "block_days": 10,
+      "dd_median_pct": 4.17,
+      "dd_p95_pct": 6.27,
+      "dd_p99_pct": 7.6,
+      "ann_ret_median_pct": 19.45,
+      "ann_ret_p05_pct": 15.76,
+      "p_losing_rolling_1y_pct": 4.65,
+      "worst_rolling_1y_pct": -3.69
+    },
+    "ENG_11_2x": {
+      "n_sim": 10000,
+      "block_days": 10,
+      "dd_median_pct": 4.99,
+      "dd_p95_pct": 7.78,
+      "dd_p99_pct": 9.37,
+      "ann_ret_median_pct": 11.89,
+      "ann_ret_p05_pct": 8.63,
+      "p_losing_rolling_1y_pct": 20.25,
+      "worst_rolling_1y_pct": -7.21
+    },
+    "ENG_12_1x": {
+      "n_sim": 10000,
+      "block_days": 10,
+      "dd_median_pct": 4.22,
+      "dd_p95_pct": 6.35,
+      "dd_p99_pct": 7.55,
+      "ann_ret_median_pct": 19.7,
+      "ann_ret_p05_pct": 16.02,
+      "p_losing_rolling_1y_pct": 5.08,
+      "worst_rolling_1y_pct": -3.65
+    },
+    "ENG_12_2x": {
+      "n_sim": 10000,
+      "block_days": 10,
+      "dd_median_pct": 5.06,
+      "dd_p95_pct": 7.88,
+      "dd_p99_pct": 9.51,
+      "ann_ret_median_pct": 12.49,
+      "ann_ret_p05_pct": 9.15,
+      "p_losing_rolling_1y_pct": 18.69,
+      "worst_rolling_1y_pct": -7.33
+    }
+  },
+  "scaling_full_1x": {
+    "1.0x": {
+      "ret_pct": 167.9,
+      "mo_pct": 1.64,
+      "dd_pct": 4.8,
+      "calmar": 4.12,
+      "sharpe": 2.69,
+      "pf": 1.72,
+      "gr_mo_pct": 74.8,
+      "worst_mo_pct": -1.34
+    },
+    "1.5x": {
+      "ret_pct": 251.9,
+      "mo_pct": 2.46,
+      "dd_pct": 7.2,
+      "calmar": 4.12,
+      "sharpe": 2.69,
+      "pf": 1.72,
+      "gr_mo_pct": 74.8,
+      "worst_mo_pct": -2.02
+    },
+    "2.0x": {
+      "ret_pct": 335.8,
+      "mo_pct": 3.28,
+      "dd_pct": 9.5,
+      "calmar": 4.12,
+      "sharpe": 2.69,
+      "pf": 1.72,
+      "gr_mo_pct": 74.8,
+      "worst_mo_pct": -2.69
+    }
+  }
+}

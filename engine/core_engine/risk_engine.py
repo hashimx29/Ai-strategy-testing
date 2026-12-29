@@ -309,6 +309,7 @@ class RegimeRiskEngine:
     TREND_SHORT_ASSET = {
         "D90_1_Gold_BO_SHORT": "XAUUSD",
         "D90_2_Yen_BO_SHORT": "USDJPY",
+        "S003_Apollo_SHORT": "US100",
     }
     VOL_FX_ASSET = {
         "D90_7_Yen_FR_nWed": "USDJPY",
