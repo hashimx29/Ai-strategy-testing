@@ -1,0 +1,47 @@
+{
+  "all_pass": true,
+  "results": {
+    "ORB30_NO_SMA": {
+      "pass": true,
+      "n_base": 363,
+      "n_mut": 363,
+      "diffs": 0
+    },
+    "ORB60_SMA20": {
+      "pass": true,
+      "n_base": 213,
+      "n_mut": 213,
+      "diffs": 0
+    },
+    "BB_H2_US100": {
+      "pass": true,
+      "n_base": 22,
+      "n_mut": 22,
+      "diffs": 0
+    },
+    "ROFF_AU_L_z125_h5": {
+      "pass": true,
+      "n_base": 6,
+      "n_mut": 6,
+      "diffs": 0
+    },
+    "H0_RISK_S_BR_2d": {
+      "pass": true,
+      "n_base": 14,
+      "n_mut": 14,
+      "diffs": 0
+    },
+    "H0_STR_YJ_US30_2d": {
+      "pass": true,
+      "n_base": 10,
+      "n_mut": 10,
+      "diffs": 0
+    },
+    "STR_YJ_U30_1d": {
+      "pass": true,
+      "n_base": 5,
+      "n_mut": 5,
+      "diffs": 0
+    }
+  }
+}

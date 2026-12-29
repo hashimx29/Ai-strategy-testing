@@ -1,11 +1,11 @@
 {
   "start_epoch": 1798574006.9111583,
-  "end_epoch": 1798577606.9111583,
+  "end_epoch": 1798579706.9111583,
   "start_utc": "2026-12-29T19:53:26Z",
-  "target_end_utc": "2026-12-29T20:53:26Z",
-  "holdout_max": 5,
+  "target_end_utc": "2026-12-29T21:28:26Z",
+  "holdout_max": 8,
   "holdout_reserved_emergency": 1,
-  "holdout_used": 5,
+  "holdout_used": 6,
   "holdout_log": [
     {
       "try": 1,
@@ -36,7 +36,13 @@
       "utc": "2026-12-29T20:25:58Z",
       "script": "w138_clean_truth_final_2018_2026.py",
       "purpose": "Checkpoint 5 (5/5): 100% zero-lookahead truth after fixing S005 sess24 bug"
+    },
+    {
+      "try": 6,
+      "utc": "2026-12-29T20:34:15Z",
+      "script": "w143_holdout6_c10_zero_lookahead_2018_2026.py",
+      "purpose": "Checkpoint 6 (6/8): verify C10 (ORB30_NO_SMA + BB_H2_US100 + NQ_VOL_REGIME on ORB) across 2018-Jul 2026"
     }
   ],
-  "bonus_trials_granted": 2
+  "bonus_trials_granted": 5
 }
