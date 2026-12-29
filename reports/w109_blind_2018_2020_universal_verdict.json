@@ -1,0 +1,17 @@
+{
+  "period": "2018-2020_HOLDOUT_BLIND",
+  "cost_model": "1x_FULL_ExecutionEngine_plus_swaps",
+  "strict_entry_day_gating": true,
+  "numeric_values_suppressed": true,
+  "verdicts": {
+    "U0_REF_W83_ENG8": "BAD",
+    "U1_EQ_RISK_RAW8": "DECENT",
+    "U4_EQ_SMA100_WIDEDD_8": "DECENT",
+    "U4_EQ_SMA200_WIDEDD_8": "DECENT"
+  },
+  "vs_U0_REF_W83_ENG8": {
+    "U1_EQ_RISK_RAW8": "MUCH_BETTER",
+    "U4_EQ_SMA100_WIDEDD_8": "MUCH_BETTER",
+    "U4_EQ_SMA200_WIDEDD_8": "MUCH_BETTER"
+  }
+}
