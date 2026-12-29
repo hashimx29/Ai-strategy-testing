@@ -79,8 +79,9 @@ def main() -> None:
     ax.bar(x - 0.18, [r[3] for r in rows], width=0.35, color="#1f77b4", label="6yr 1x Shave>Med (%/m)")
     ax.bar(x + 0.18, [r[4] for r in rows], width=0.35, color="#2ca02c", label="6yr 2x Shave>Med (%/m)")
     ax.axhline(3.0, color="green", ls=":", lw=1.0, label="3%/mo Goal")
+    ax.set_ylim(0, max(r[3] for r in rows) * 1.24)
     ax.set_xticks(x); ax.set_xticklabels(names, rotation=28, fontsize=8.0)
-    ax.set_title("Full 6-Year (2018-2023) 70%-Excess-Shaved Monthly Return"); ax.legend(fontsize=8.0); ax.grid(alpha=0.3, axis="y")
+    ax.set_title("Full 6-Year (2018-2023) 70%-Excess-Shaved Monthly Return"); ax.legend(loc="upper left", fontsize=7.6, ncol=2); ax.grid(alpha=0.3, axis="y")
 
     ax = axes[1, 0]
     ax.bar(x, [r[5] for r in rows], color=["#2ca02c" if r[5] <= 10.0 else "#ff7f0e" if r[5] <= 15.0 else "#d62728" for r in rows])

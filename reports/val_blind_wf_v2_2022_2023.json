@@ -1,0 +1,3636 @@
+{
+  "unlocked_utc": "2026-12-29T07:02:06.486737+00:00",
+  "spearman_pf2_dev_val": 0.164,
+  "spearman_p": 0.4131,
+  "val_pos_2x": 13,
+  "val_pos_1x": 17,
+  "buckets_val": {
+    "Anchor": {
+      "n_sleeves": 3,
+      "val_1x_avg": -2.36,
+      "val_2x_avg": -3.03,
+      "val_2x_sum": -9.08
+    },
+    "Crisis": {
+      "n_sleeves": 6,
+      "val_1x_avg": 2.72,
+      "val_2x_avg": 2.36,
+      "val_2x_sum": 14.17
+    },
+    "FX_Rebal": {
+      "n_sleeves": 4,
+      "val_1x_avg": 1.18,
+      "val_2x_avg": -0.54,
+      "val_2x_sum": -2.17
+    },
+    "Gold": {
+      "n_sleeves": 3,
+      "val_1x_avg": -6.33,
+      "val_2x_avg": -7.9,
+      "val_2x_sum": -23.71
+    },
+    "ZeroSwap_Eq": {
+      "n_sleeves": 5,
+      "val_1x_avg": 6.54,
+      "val_2x_avg": 4.57,
+      "val_2x_sum": 22.84
+    },
+    "ZeroSwap_Hyb": {
+      "n_sleeves": 6,
+      "val_1x_avg": 1.29,
+      "val_2x_avg": 0.68,
+      "val_2x_sum": 4.06
+    }
+  },
+  "sleeves": [
+    {
+      "sleeve": "ZAR_NY_US100",
+      "bucket": "ZeroSwap_Eq",
+      "zero_swap": true,
+      "n_dev": 379,
+      "pf2_dev": 1.171,
+      "net2_dev": 21.96,
+      "n_val": 172,
+      "pf1_val": 1.457,
+      "pf2_val": 1.32,
+      "net1_val": 21.51,
+      "net2_val": 15.9,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 20.7
+    },
+    {
+      "sleeve": "S10_NY30_US100_b60",
+      "bucket": "ZeroSwap_Eq",
+      "zero_swap": true,
+      "n_dev": 153,
+      "pf2_dev": 1.506,
+      "net2_dev": 25.7,
+      "n_val": 90,
+      "pf1_val": 1.145,
+      "pf2_val": 1.075,
+      "net1_val": 5.82,
+      "net2_val": 3.13,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 31.6
+    },
+    {
+      "sleeve": "S10_NY60_US30_b70",
+      "bucket": "ZeroSwap_Eq",
+      "zero_swap": true,
+      "n_dev": 125,
+      "pf2_dev": 1.218,
+      "net2_dev": 8.1,
+      "n_val": 64,
+      "pf1_val": 1.296,
+      "pf2_val": 1.224,
+      "net1_val": 5.52,
+      "net2_val": 4.31,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 18.0
+    },
+    {
+      "sleeve": "TTUE_LS_US100",
+      "bucket": "ZeroSwap_Eq",
+      "zero_swap": true,
+      "n_dev": 51,
+      "pf2_dev": 1.702,
+      "net2_dev": 5.35,
+      "n_val": 24,
+      "pf1_val": 1.002,
+      "pf2_val": 0.967,
+      "net1_val": 0.01,
+      "net2_val": -0.16,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 94.0
+    },
+    {
+      "sleeve": "TTUE_LS_US30",
+      "bucket": "ZeroSwap_Eq",
+      "zero_swap": true,
+      "n_dev": 62,
+      "pf2_dev": 1.573,
+      "net2_dev": 5.69,
+      "n_val": 30,
+      "pf1_val": 0.968,
+      "pf2_val": 0.923,
+      "net1_val": -0.14,
+      "net2_val": -0.34,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 309.0
+    },
+    {
+      "sleeve": "H0W1_US30_t10",
+      "bucket": "ZeroSwap_Hyb",
+      "zero_swap": true,
+      "n_dev": 152,
+      "pf2_dev": 1.43,
+      "net2_dev": 8.12,
+      "n_val": 46,
+      "pf1_val": 1.036,
+      "pf2_val": 0.999,
+      "net1_val": 0.2,
+      "net2_val": -0.01,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 50.9
+    },
+    {
+      "sleeve": "H0W1_USDJPY_t10",
+      "bucket": "ZeroSwap_Hyb",
+      "zero_swap": true,
+      "n_dev": 114,
+      "pf2_dev": 1.428,
+      "net2_dev": 4.97,
+      "n_val": 60,
+      "pf1_val": 1.014,
+      "pf2_val": 0.924,
+      "net1_val": 0.12,
+      "net2_val": -0.65,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 86.7
+    },
+    {
+      "sleeve": "H0W1_XAUUSD_t10",
+      "bucket": "ZeroSwap_Hyb",
+      "zero_swap": true,
+      "n_dev": 106,
+      "pf2_dev": 1.163,
+      "net2_dev": 2.37,
+      "n_val": 65,
+      "pf1_val": 0.773,
+      "pf2_val": 0.696,
+      "net1_val": -2.03,
+      "net2_val": -2.89,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 999.0
+    },
+    {
+      "sleeve": "H0_STR_YJ_US100_2d",
+      "bucket": "ZeroSwap_Hyb",
+      "zero_swap": true,
+      "n_dev": 58,
+      "pf2_dev": 1.523,
+      "net2_dev": 5.31,
+      "n_val": 15,
+      "pf1_val": 1.947,
+      "pf2_val": 1.846,
+      "net1_val": 1.69,
+      "net2_val": 1.55,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 7.3
+    },
+    {
+      "sleeve": "H0_STR_YJ_US30_2d",
+      "bucket": "ZeroSwap_Hyb",
+      "zero_swap": true,
+      "n_dev": 70,
+      "pf2_dev": 1.42,
+      "net2_dev": 5.77,
+      "n_val": 14,
+      "pf1_val": 2.107,
+      "pf2_val": 1.991,
+      "net1_val": 1.33,
+      "net2_val": 1.22,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 7.4
+    },
+    {
+      "sleeve": "H0_S11_L_US100_4d",
+      "bucket": "ZeroSwap_Hyb",
+      "zero_swap": true,
+      "n_dev": 364,
+      "pf2_dev": 1.289,
+      "net2_dev": 17.43,
+      "n_val": 117,
+      "pf1_val": 1.352,
+      "pf2_val": 1.258,
+      "net1_val": 6.4,
+      "net2_val": 4.84,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 19.6
+    },
+    {
+      "sleeve": "ROFF_AU_L_z125_h5",
+      "bucket": "Crisis",
+      "zero_swap": false,
+      "n_dev": 20,
+      "pf2_dev": 2.269,
+      "net2_dev": 5.07,
+      "n_val": 10,
+      "pf1_val": 3.385,
+      "pf2_val": 3.012,
+      "net1_val": 3.74,
+      "net2_val": 3.42,
+      "swp_pct_val": 65.4,
+      "fric_pct_val": 8.0
+    },
+    {
+      "sleeve": "ROFF_BR_S_z125_h5",
+      "bucket": "Crisis",
+      "zero_swap": false,
+      "n_dev": 22,
+      "pf2_dev": 2.184,
+      "net2_dev": 5.01,
+      "n_val": 10,
+      "pf1_val": 2.229,
+      "pf2_val": 2.016,
+      "net1_val": 2.04,
+      "net2_val": 1.77,
+      "swp_pct_val": 51.1,
+      "fric_pct_val": 11.5
+    },
+    {
+      "sleeve": "H0_RISK_S_BR_2d",
+      "bucket": "Crisis",
+      "zero_swap": true,
+      "n_dev": 94,
+      "pf2_dev": 1.345,
+      "net2_dev": 5.65,
+      "n_val": 31,
+      "pf1_val": 2.53,
+      "pf2_val": 2.195,
+      "net1_val": 5.46,
+      "net2_val": 4.65,
+      "swp_pct_val": 0.0,
+      "fric_pct_val": 12.9
+    },
+    {
+      "sleeve": "GRVR_BR_S_12_h7",
+      "bucket": "Crisis",
+      "zero_swap": false,
+      "n_dev": 26,
+      "pf2_dev": 1.477,
+      "net2_dev": 3.32,
+      "n_val": 8,
+      "pf1_val": 1.185,
+      "pf2_val": 1.11,
+      "net1_val": 0.47,
+      "net2_val": 0.29,
+      "swp_pct_val": 56.7,
+      "fric_pct_val": 27.6
+    },
+    {
+      "sleeve": "GRVR_EU_S_11_h5",
+      "bucket": "Crisis",
+      "zero_swap": false,
+      "n_dev": 37,
+      "pf2_dev": 1.471,
+      "net2_dev": 3.59,
+      "n_val": 16,
+      "pf1_val": 0.697,
+      "pf2_val": 0.642,
+      "net1_val": -0.98,
+      "net2_val": -1.21,
+      "swp_pct_val": 32.9,
+      "fric_pct_val": 999.0
+    },
+    {
+      "sleeve": "GRVR_UJ_L_11_h5",
+      "bucket": "Crisis",
+      "zero_swap": false,
+      "n_dev": 37,
+      "pf2_dev": 1.353,
+      "net2_dev": 3.21,
+      "n_val": 17,
+      "pf1_val": 3.416,
+      "pf2_val": 3.201,
+      "net1_val": 5.59,
+      "net2_val": 5.25,
+      "swp_pct_val": 47.5,
+      "fric_pct_val": 5.6
+    },
+    {
+      "sleeve": "EOMR_EURGBP_l18_h2",
+      "bucket": "FX_Rebal",
+      "zero_swap": false,
+      "n_dev": 47,
+      "pf2_dev": 2.095,
+      "net2_dev": 4.17,
+      "n_val": 23,
+      "pf1_val": 1.214,
+      "pf2_val": 1.034,
+      "net1_val": 0.61,
+      "net2_val": 0.1,
+      "swp_pct_val": 24.1,
+      "fric_pct_val": 45.3
+    },
+    {
+      "sleeve": "EOMR_EURUSD_l18_h2",
+      "bucket": "FX_Rebal",
+      "zero_swap": false,
+      "n_dev": 47,
+      "pf2_dev": 1.539,
+      "net2_dev": 3.06,
+      "n_val": 23,
+      "pf1_val": 1.507,
+      "pf2_val": 1.371,
+      "net1_val": 1.38,
+      "net2_val": 1.08,
+      "swp_pct_val": 32.4,
+      "fric_pct_val": 18.0
+    },
+    {
+      "sleeve": "S004_EURGBP_l10_r25",
+      "bucket": "FX_Rebal",
+      "zero_swap": false,
+      "n_dev": 119,
+      "pf2_dev": 1.224,
+      "net2_dev": 16.4,
+      "n_val": 60,
+      "pf1_val": 1.104,
+      "pf2_val": 0.947,
+      "net1_val": 3.66,
+      "net2_val": -2.05,
+      "swp_pct_val": 28.7,
+      "fric_pct_val": 60.9
+    },
+    {
+      "sleeve": "RYS_SH_UJ_L_5d",
+      "bucket": "FX_Rebal",
+      "zero_swap": false,
+      "n_dev": 49,
+      "pf2_dev": 1.443,
+      "net2_dev": 4.96,
+      "n_val": 23,
+      "pf1_val": 0.868,
+      "pf2_val": 0.819,
+      "net1_val": -0.93,
+      "net2_val": -1.3,
+      "swp_pct_val": 46.7,
+      "fric_pct_val": 999.0
+    },
+    {
+      "sleeve": "S004_XAUUSD_l10_r25",
+      "bucket": "Gold",
+      "zero_swap": false,
+      "n_dev": 101,
+      "pf2_dev": 1.337,
+      "net2_dev": 17.81,
+      "n_val": 65,
+      "pf1_val": 0.639,
+      "pf2_val": 0.583,
+      "net1_val": -16.31,
+      "net2_val": -19.78,
+      "swp_pct_val": 33.6,
+      "fric_pct_val": 999.0
+    },
+    {
+      "sleeve": "SRB_AU_60_08",
+      "bucket": "Gold",
+      "zero_swap": false,
+      "n_dev": 52,
+      "pf2_dev": 1.352,
+      "net2_dev": 3.25,
+      "n_val": 29,
+      "pf1_val": 0.739,
+      "pf2_val": 0.676,
+      "net1_val": -2.44,
+      "net2_val": -3.16,
+      "swp_pct_val": 58.3,
+      "fric_pct_val": 999.0
+    },
+    {
+      "sleeve": "TOM_XAUUSD",
+      "bucket": "Gold",
+      "zero_swap": false,
+      "n_dev": 47,
+      "pf2_dev": 1.508,
+      "net2_dev": 4.36,
+      "n_val": 23,
+      "pf1_val": 0.954,
+      "pf2_val": 0.859,
+      "net1_val": -0.24,
+      "net2_val": -0.77,
+      "swp_pct_val": 61.4,
+      "fric_pct_val": 181.6
+    },
+    {
+      "sleeve": "W1R_US30_t08_s15",
+      "bucket": "Anchor",
+      "zero_swap": false,
+      "n_dev": 47,
+      "pf2_dev": 1.945,
+      "net2_dev": 6.07,
+      "n_val": 28,
+      "pf1_val": 0.771,
+      "pf2_val": 0.716,
+      "net1_val": -1.25,
+      "net2_val": -1.61,
+      "swp_pct_val": 78.0,
+      "fric_pct_val": 999.0
+    },
+    {
+      "sleeve": "S03_US100",
+      "bucket": "Anchor",
+      "zero_swap": false,
+      "n_dev": 97,
+      "pf2_dev": 1.361,
+      "net2_dev": 5.81,
+      "n_val": 26,
+      "pf1_val": 0.977,
+      "pf2_val": 0.784,
+      "net1_val": -0.07,
+      "net2_val": -0.74,
+      "swp_pct_val": 71.4,
+      "fric_pct_val": 112.2
+    },
+    {
+      "sleeve": "DON20_BR",
+      "bucket": "Anchor",
+      "zero_swap": false,
+      "n_dev": 32,
+      "pf2_dev": 1.375,
+      "net2_dev": 6.25,
+      "n_val": 15,
+      "pf1_val": 0.264,
+      "pf2_val": 0.202,
+      "net1_val": -5.75,
+      "net2_val": -6.73,
+      "swp_pct_val": 79.4,
+      "fric_pct_val": 999.0
+    }
+  ],
+  "portfolios": {
+    "ports_max_yrdd_995": {
+      "WF_V2_EW_24": {
+        "scale": 21.8046,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            22.51,
+            14.31
+          ],
+          "yr_dd": [
+            7.16,
+            13.3
+          ],
+          "yp": 2,
+          "raw_m": 1.534,
+          "sh_med_m": 1.414,
+          "sh_g36_m": 1.534,
+          "dDD": 11.21,
+          "mDD": 11.13,
+          "max_yrDD": 13.3,
+          "sh": 0.869,
+          "dsr_p": 0.0169,
+          "mo_win": 54.2,
+          "worst_day": -3.93
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            13.88,
+            -1.95
+          ],
+          "yr_dd": [
+            8.41,
+            17.66
+          ],
+          "yp": 1,
+          "raw_m": 0.497,
+          "sh_med_m": 0.266,
+          "sh_g36_m": 0.497,
+          "dDD": 15.7,
+          "mDD": 15.53,
+          "max_yrDD": 17.66,
+          "sh": 0.282,
+          "dsr_p": 0.0018,
+          "mo_win": 50.0,
+          "worst_day": -4.08
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            68.43,
+            47.62,
+            77.29,
+            38.22,
+            22.51,
+            14.31
+          ],
+          "yr_dd": [
+            3.77,
+            5.66,
+            5.3,
+            8.59,
+            7.16,
+            13.3
+          ],
+          "yp": 6,
+          "raw_m": 3.727,
+          "sh_med_m": 3.1,
+          "sh_g36_m": 2.876,
+          "dDD": 4.29,
+          "mDD": 4.25,
+          "max_yrDD": 13.3,
+          "sh": 2.071,
+          "dsr_p": 0.9644,
+          "mo_win": 70.8,
+          "worst_day": -4.64
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            54.53,
+            29.83,
+            63.68,
+            25.14,
+            13.88,
+            -1.95
+          ],
+          "yr_dd": [
+            5.12,
+            7.9,
+            6.15,
+            9.95,
+            8.41,
+            17.66
+          ],
+          "yp": 5,
+          "raw_m": 2.571,
+          "sh_med_m": 1.933,
+          "sh_g36_m": 2.122,
+          "dDD": 6.58,
+          "mDD": 6.5,
+          "max_yrDD": 17.66,
+          "sh": 1.46,
+          "dsr_p": 0.5996,
+          "mo_win": 63.9,
+          "worst_day": -4.89
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            17.46,
+            2.98
+          ],
+          "yr_dd": [
+            7.91,
+            16.27
+          ],
+          "yp": 2,
+          "raw_m": 0.852,
+          "sh_med_m": 0.641,
+          "sh_g36_m": 0.852,
+          "dDD": 14.11,
+          "mDD": 14.03,
+          "max_yrDD": 16.27,
+          "sh": 0.483,
+          "dsr_p": 0.0041,
+          "mo_win": 50.0,
+          "worst_day": -4.03
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            60.74,
+            36.15,
+            67.98,
+            30.21,
+            17.46,
+            2.98
+          ],
+          "yr_dd": [
+            4.69,
+            7.16,
+            5.92,
+            9.38,
+            7.91,
+            16.27
+          ],
+          "yp": 6,
+          "raw_m": 2.993,
+          "sh_med_m": 2.358,
+          "sh_g36_m": 2.44,
+          "dDD": 5.68,
+          "mDD": 5.65,
+          "max_yrDD": 16.27,
+          "sh": 1.687,
+          "dsr_p": 0.7936,
+          "mo_win": 63.9,
+          "worst_day": -4.83
+        },
+        "val_cost_1x": {
+          "gross": 63.39,
+          "spread": 12.38,
+          "slip": 4.95,
+          "comm": 3.22,
+          "swap": 4.21,
+          "tot_fric": 24.76,
+          "fric_pct_gross": 39.1,
+          "swap_pct_fric": 17.0
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 1.534,
+            "ho_dDD": 11.21
+          },
+          "1.5x": {
+            "ho_raw_m": 1.015,
+            "ho_dDD": 13.3
+          },
+          "2.0x": {
+            "ho_raw_m": 0.497,
+            "ho_dDD": 15.7
+          },
+          "2.5x": {
+            "ho_raw_m": -0.022,
+            "ho_dDD": 21.14
+          },
+          "3.0x": {
+            "ho_raw_m": -0.54,
+            "ho_dDD": 28.0
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.2634,
+          "p_dd_le10": 0.2842,
+          "dd_p95": 22.41
+        }
+      },
+      "WF_V2_IV_24": {
+        "scale": 31.0723,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            18.25,
+            16.68
+          ],
+          "yr_dd": [
+            7.02,
+            13.7
+          ],
+          "yp": 2,
+          "raw_m": 1.456,
+          "sh_med_m": 1.433,
+          "sh_g36_m": 1.456,
+          "dDD": 11.91,
+          "mDD": 11.74,
+          "max_yrDD": 13.7,
+          "sh": 0.878,
+          "dsr_p": 0.0158,
+          "mo_win": 58.3,
+          "worst_day": -3.65
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            10.62,
+            5.58
+          ],
+          "yr_dd": [
+            8.47,
+            17.9
+          ],
+          "yp": 2,
+          "raw_m": 0.675,
+          "sh_med_m": 0.602,
+          "sh_g36_m": 0.675,
+          "dDD": 16.41,
+          "mDD": 15.76,
+          "max_yrDD": 17.9,
+          "sh": 0.409,
+          "dsr_p": 0.0029,
+          "mo_win": 54.2,
+          "worst_day": -3.86
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            64.44,
+            56.48,
+            79.02,
+            25.11,
+            18.25,
+            16.68
+          ],
+          "yr_dd": [
+            2.91,
+            4.4,
+            9.33,
+            7.21,
+            7.02,
+            13.7
+          ],
+          "yp": 6,
+          "raw_m": 3.611,
+          "sh_med_m": 2.857,
+          "sh_g36_m": 2.717,
+          "dDD": 4.99,
+          "mDD": 4.5,
+          "max_yrDD": 13.7,
+          "sh": 2.131,
+          "dsr_p": 0.9835,
+          "mo_win": 77.8,
+          "worst_day": -7.0
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            52.58,
+            42.13,
+            66.34,
+            15.16,
+            10.62,
+            5.58
+          ],
+          "yr_dd": [
+            3.87,
+            5.16,
+            9.95,
+            7.89,
+            8.47,
+            17.9
+          ],
+          "yp": 6,
+          "raw_m": 2.672,
+          "sh_med_m": 1.942,
+          "sh_g36_m": 2.157,
+          "dDD": 6.9,
+          "mDD": 6.59,
+          "max_yrDD": 17.9,
+          "sh": 1.647,
+          "dsr_p": 0.7805,
+          "mo_win": 69.4,
+          "worst_day": -7.22
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            14.26,
+            9.99
+          ],
+          "yr_dd": [
+            7.62,
+            16.02
+          ],
+          "yp": 2,
+          "raw_m": 1.01,
+          "sh_med_m": 0.948,
+          "sh_g36_m": 1.01,
+          "dDD": 14.31,
+          "mDD": 14.1,
+          "max_yrDD": 16.02,
+          "sh": 0.61,
+          "dsr_p": 0.0063,
+          "mo_win": 58.3,
+          "worst_day": -3.78
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            58.76,
+            48.58,
+            71.14,
+            19.59,
+            14.26,
+            9.99
+          ],
+          "yr_dd": [
+            3.53,
+            4.93,
+            9.83,
+            7.64,
+            7.62,
+            16.02
+          ],
+          "yp": 6,
+          "raw_m": 3.088,
+          "sh_med_m": 2.347,
+          "sh_g36_m": 2.402,
+          "dDD": 5.75,
+          "mDD": 5.66,
+          "max_yrDD": 16.02,
+          "sh": 1.868,
+          "dsr_p": 0.9156,
+          "mo_win": 77.8,
+          "worst_day": -7.17
+        },
+        "val_cost_1x": {
+          "gross": 55.36,
+          "spread": 8.14,
+          "slip": 3.94,
+          "comm": 2.5,
+          "swap": 3.95,
+          "tot_fric": 18.53,
+          "fric_pct_gross": 33.5,
+          "swap_pct_fric": 21.3
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 1.456,
+            "ho_dDD": 11.91
+          },
+          "1.5x": {
+            "ho_raw_m": 1.065,
+            "ho_dDD": 13.84
+          },
+          "2.0x": {
+            "ho_raw_m": 0.675,
+            "ho_dDD": 16.41
+          },
+          "2.5x": {
+            "ho_raw_m": 0.285,
+            "ho_dDD": 19.83
+          },
+          "3.0x": {
+            "ho_raw_m": -0.105,
+            "ho_dDD": 23.52
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.3004,
+          "p_dd_le10": 0.5011,
+          "dd_p95": 18.24
+        }
+      },
+      "WF_V2_IV_27": {
+        "scale": 29.9076,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            11.33,
+            15.52
+          ],
+          "yr_dd": [
+            7.65,
+            13.83
+          ],
+          "yp": 2,
+          "raw_m": 1.119,
+          "sh_med_m": 1.058,
+          "sh_g36_m": 1.119,
+          "dDD": 12.63,
+          "mDD": 12.22,
+          "max_yrDD": 13.83,
+          "sh": 0.742,
+          "dsr_p": 0.0101,
+          "mo_win": 58.3,
+          "worst_day": -3.03
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            4.22,
+            4.61
+          ],
+          "yr_dd": [
+            9.11,
+            17.86
+          ],
+          "yp": 2,
+          "raw_m": 0.368,
+          "sh_med_m": 0.362,
+          "sh_g36_m": 0.368,
+          "dDD": 17.23,
+          "mDD": 16.49,
+          "max_yrDD": 17.86,
+          "sh": 0.245,
+          "dsr_p": 0.0015,
+          "mo_win": 50.0,
+          "worst_day": -3.27
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            61.95,
+            53.07,
+            77.74,
+            25.88,
+            11.33,
+            15.52
+          ],
+          "yr_dd": [
+            3.6,
+            4.37,
+            9.36,
+            5.82,
+            7.65,
+            13.83
+          ],
+          "yp": 6,
+          "raw_m": 3.41,
+          "sh_med_m": 2.687,
+          "sh_g36_m": 2.586,
+          "dDD": 5.07,
+          "mDD": 4.57,
+          "max_yrDD": 13.83,
+          "sh": 2.222,
+          "dsr_p": 0.9874,
+          "mo_win": 76.4,
+          "worst_day": -7.59
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            50.79,
+            39.03,
+            65.27,
+            15.55,
+            4.22,
+            4.61
+          ],
+          "yr_dd": [
+            3.98,
+            5.2,
+            9.96,
+            7.42,
+            9.11,
+            17.86
+          ],
+          "yp": 6,
+          "raw_m": 2.493,
+          "sh_med_m": 1.781,
+          "sh_g36_m": 2.035,
+          "dDD": 7.09,
+          "mDD": 6.75,
+          "max_yrDD": 17.86,
+          "sh": 1.698,
+          "dsr_p": 0.8055,
+          "mo_win": 69.4,
+          "worst_day": -7.8
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            8.22,
+            10.39
+          ],
+          "yr_dd": [
+            8.1,
+            15.63
+          ],
+          "yp": 2,
+          "raw_m": 0.775,
+          "sh_med_m": 0.744,
+          "sh_g36_m": 0.775,
+          "dDD": 14.61,
+          "mDD": 14.15,
+          "max_yrDD": 15.63,
+          "sh": 0.516,
+          "dsr_p": 0.0045,
+          "mo_win": 50.0,
+          "worst_day": -3.1
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            57.59,
+            47.12,
+            71.8,
+            22.2,
+            8.22,
+            10.39
+          ],
+          "yr_dd": [
+            3.9,
+            4.86,
+            9.78,
+            6.08,
+            8.1,
+            15.63
+          ],
+          "yp": 6,
+          "raw_m": 3.018,
+          "sh_med_m": 2.313,
+          "sh_g36_m": 2.352,
+          "dDD": 5.66,
+          "mDD": 5.46,
+          "max_yrDD": 15.63,
+          "sh": 2.009,
+          "dsr_p": 0.9513,
+          "mo_win": 72.2,
+          "worst_day": -7.74
+        },
+        "val_cost_1x": {
+          "gross": 44.79,
+          "spread": 7.29,
+          "slip": 3.5,
+          "comm": 2.2,
+          "swap": 4.75,
+          "tot_fric": 17.75,
+          "fric_pct_gross": 39.6,
+          "swap_pct_fric": 26.8
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 1.119,
+            "ho_dDD": 12.63
+          },
+          "1.5x": {
+            "ho_raw_m": 0.744,
+            "ho_dDD": 14.73
+          },
+          "2.0x": {
+            "ho_raw_m": 0.368,
+            "ho_dDD": 17.23
+          },
+          "2.5x": {
+            "ho_raw_m": -0.007,
+            "ho_dDD": 20.85
+          },
+          "3.0x": {
+            "ho_raw_m": -0.383,
+            "ho_dDD": 24.77
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.1846,
+          "p_dd_le10": 0.5471,
+          "dd_p95": 17.37
+        }
+      },
+      "WF_V2_BKTRP_24": {
+        "scale": 30.4058,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            18.71,
+            11.95
+          ],
+          "yr_dd": [
+            7.34,
+            18.77
+          ],
+          "yp": 2,
+          "raw_m": 1.277,
+          "sh_med_m": 1.179,
+          "sh_g36_m": 1.277,
+          "dDD": 16.29,
+          "mDD": 15.59,
+          "max_yrDD": 18.77,
+          "sh": 0.666,
+          "dsr_p": 0.0119,
+          "mo_win": 54.2,
+          "worst_day": -4.79
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            10.76,
+            -1.15
+          ],
+          "yr_dd": [
+            9.99,
+            23.0
+          ],
+          "yp": 1,
+          "raw_m": 0.401,
+          "sh_med_m": 0.227,
+          "sh_g36_m": 0.401,
+          "dDD": 21.05,
+          "mDD": 20.6,
+          "max_yrDD": 23.0,
+          "sh": 0.209,
+          "dsr_p": 0.0016,
+          "mo_win": 50.0,
+          "worst_day": -5.02
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            70.1,
+            63.43,
+            80.56,
+            25.61,
+            18.71,
+            11.95
+          ],
+          "yr_dd": [
+            3.41,
+            6.07,
+            9.38,
+            8.49,
+            7.34,
+            18.77
+          ],
+          "yp": 6,
+          "raw_m": 3.755,
+          "sh_med_m": 2.972,
+          "sh_g36_m": 2.724,
+          "dDD": 6.04,
+          "mDD": 5.75,
+          "max_yrDD": 18.77,
+          "sh": 1.951,
+          "dsr_p": 0.9217,
+          "mo_win": 70.8,
+          "worst_day": -6.24
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            57.73,
+            47.31,
+            67.8,
+            14.78,
+            10.76,
+            -1.15
+          ],
+          "yr_dd": [
+            4.81,
+            6.94,
+            9.96,
+            9.23,
+            9.99,
+            23.0
+          ],
+          "yp": 5,
+          "raw_m": 2.739,
+          "sh_med_m": 1.965,
+          "sh_g36_m": 2.109,
+          "dDD": 8.47,
+          "mDD": 8.27,
+          "max_yrDD": 23.0,
+          "sh": 1.459,
+          "dsr_p": 0.5941,
+          "mo_win": 69.4,
+          "worst_day": -6.42
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            14.35,
+            3.43
+          ],
+          "yr_dd": [
+            8.58,
+            21.49
+          ],
+          "yp": 2,
+          "raw_m": 0.741,
+          "sh_med_m": 0.581,
+          "sh_g36_m": 0.741,
+          "dDD": 19.17,
+          "mDD": 18.72,
+          "max_yrDD": 21.49,
+          "sh": 0.385,
+          "dsr_p": 0.0037,
+          "mo_win": 54.2,
+          "worst_day": -4.94
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            63.64,
+            54.15,
+            72.4,
+            19.32,
+            14.35,
+            3.43
+          ],
+          "yr_dd": [
+            4.44,
+            6.66,
+            9.84,
+            8.97,
+            8.58,
+            21.49
+          ],
+          "yp": 6,
+          "raw_m": 3.157,
+          "sh_med_m": 2.379,
+          "sh_g36_m": 2.358,
+          "dDD": 7.43,
+          "mDD": 7.23,
+          "max_yrDD": 21.49,
+          "sh": 1.662,
+          "dsr_p": 0.7637,
+          "mo_win": 70.8,
+          "worst_day": -6.42
+        },
+        "val_cost_1x": {
+          "gross": 53.54,
+          "spread": 9.93,
+          "slip": 4.24,
+          "comm": 2.67,
+          "swap": 4.01,
+          "tot_fric": 20.86,
+          "fric_pct_gross": 39.0,
+          "swap_pct_fric": 19.2
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 1.277,
+            "ho_dDD": 16.29
+          },
+          "1.5x": {
+            "ho_raw_m": 0.839,
+            "ho_dDD": 18.45
+          },
+          "2.0x": {
+            "ho_raw_m": 0.401,
+            "ho_dDD": 21.05
+          },
+          "2.5x": {
+            "ho_raw_m": -0.038,
+            "ho_dDD": 24.63
+          },
+          "3.0x": {
+            "ho_raw_m": -0.476,
+            "ho_dDD": 29.32
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.3562,
+          "p_dd_le10": 0.2974,
+          "dd_p95": 22.43
+        }
+      },
+      "WF_V2_BKTRP_27": {
+        "scale": 29.239,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            11.0,
+            11.45
+          ],
+          "yr_dd": [
+            8.3,
+            17.76
+          ],
+          "yp": 2,
+          "raw_m": 0.935,
+          "sh_med_m": 0.929,
+          "sh_g36_m": 0.935,
+          "dDD": 16.27,
+          "mDD": 15.72,
+          "max_yrDD": 17.76,
+          "sh": 0.549,
+          "dsr_p": 0.0072,
+          "mo_win": 54.2,
+          "worst_day": -3.9
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            3.69,
+            -1.1
+          ],
+          "yr_dd": [
+            10.99,
+            22.16
+          ],
+          "yp": 1,
+          "raw_m": 0.108,
+          "sh_med_m": 0.038,
+          "sh_g36_m": 0.108,
+          "dDD": 21.46,
+          "mDD": 20.93,
+          "max_yrDD": 22.16,
+          "sh": 0.063,
+          "dsr_p": 0.0007,
+          "mo_win": 45.8,
+          "worst_day": -4.15
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            66.53,
+            58.47,
+            78.82,
+            26.39,
+            11.0,
+            11.45
+          ],
+          "yr_dd": [
+            3.41,
+            5.98,
+            9.4,
+            6.44,
+            8.3,
+            17.76
+          ],
+          "yp": 6,
+          "raw_m": 3.509,
+          "sh_med_m": 2.765,
+          "sh_g36_m": 2.577,
+          "dDD": 5.9,
+          "mDD": 5.68,
+          "max_yrDD": 17.76,
+          "sh": 2.07,
+          "dsr_p": 0.9485,
+          "mo_win": 75.0,
+          "worst_day": -6.54
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            55.0,
+            42.98,
+            66.3,
+            15.28,
+            3.69,
+            -1.1
+          ],
+          "yr_dd": [
+            3.79,
+            6.89,
+            9.95,
+            8.47,
+            10.99,
+            22.16
+          ],
+          "yp": 5,
+          "raw_m": 2.53,
+          "sh_med_m": 1.782,
+          "sh_g36_m": 1.983,
+          "dDD": 8.48,
+          "mDD": 8.24,
+          "max_yrDD": 22.16,
+          "sh": 1.534,
+          "dsr_p": 0.6564,
+          "mo_win": 66.7,
+          "worst_day": -6.7
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            7.71,
+            5.0
+          ],
+          "yr_dd": [
+            9.33,
+            19.96
+          ],
+          "yp": 2,
+          "raw_m": 0.529,
+          "sh_med_m": 0.49,
+          "sh_g36_m": 0.529,
+          "dDD": 18.72,
+          "mDD": 18.25,
+          "max_yrDD": 19.96,
+          "sh": 0.311,
+          "dsr_p": 0.0025,
+          "mo_win": 54.2,
+          "worst_day": -3.98
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            61.69,
+            51.61,
+            72.89,
+            22.31,
+            7.71,
+            5.0
+          ],
+          "yr_dd": [
+            3.71,
+            6.49,
+            9.78,
+            6.96,
+            9.33,
+            19.96
+          ],
+          "yp": 6,
+          "raw_m": 3.072,
+          "sh_med_m": 2.34,
+          "sh_g36_m": 2.312,
+          "dDD": 6.99,
+          "mDD": 6.79,
+          "max_yrDD": 19.96,
+          "sh": 1.832,
+          "dsr_p": 0.8595,
+          "mo_win": 70.8,
+          "worst_day": -6.65
+        },
+        "val_cost_1x": {
+          "gross": 42.11,
+          "spread": 8.68,
+          "slip": 3.7,
+          "comm": 2.31,
+          "swap": 4.91,
+          "tot_fric": 19.6,
+          "fric_pct_gross": 46.5,
+          "swap_pct_fric": 25.1
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 0.935,
+            "ho_dDD": 16.27
+          },
+          "1.5x": {
+            "ho_raw_m": 0.522,
+            "ho_dDD": 18.68
+          },
+          "2.0x": {
+            "ho_raw_m": 0.108,
+            "ho_dDD": 21.46
+          },
+          "2.5x": {
+            "ho_raw_m": -0.306,
+            "ho_dDD": 25.31
+          },
+          "3.0x": {
+            "ho_raw_m": -0.72,
+            "ho_dDD": 31.98
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.2229,
+          "p_dd_le10": 0.383,
+          "dd_p95": 20.4
+        }
+      },
+      "WF_V2_ZERO_SWAP_12": {
+        "scale": 13.586,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            29.97,
+            21.99
+          ],
+          "yr_dd": [
+            6.19,
+            9.89
+          ],
+          "yp": 2,
+          "raw_m": 2.165,
+          "sh_med_m": 2.049,
+          "sh_g36_m": 2.165,
+          "dDD": 7.93,
+          "mDD": 7.6,
+          "max_yrDD": 9.89,
+          "sh": 1.678,
+          "dsr_p": 0.1985,
+          "mo_win": 70.8,
+          "worst_day": -3.83
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            25.79,
+            9.95
+          ],
+          "yr_dd": [
+            6.58,
+            12.6
+          ],
+          "yp": 2,
+          "raw_m": 1.489,
+          "sh_med_m": 1.258,
+          "sh_g36_m": 1.489,
+          "dDD": 10.27,
+          "mDD": 10.08,
+          "max_yrDD": 12.6,
+          "sh": 1.156,
+          "dsr_p": 0.0694,
+          "mo_win": 66.7,
+          "worst_day": -3.93
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            55.93,
+            30.42,
+            56.86,
+            27.22,
+            29.97,
+            21.99
+          ],
+          "yr_dd": [
+            7.55,
+            7.35,
+            7.73,
+            8.34,
+            6.19,
+            9.89
+          ],
+          "yp": 6,
+          "raw_m": 3.089,
+          "sh_med_m": 2.577,
+          "sh_g36_m": 2.692,
+          "dDD": 7.55,
+          "mDD": 6.62,
+          "max_yrDD": 9.89,
+          "sh": 1.904,
+          "dsr_p": 0.9236,
+          "mo_win": 69.4,
+          "worst_day": -4.42
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            47.6,
+            17.73,
+            46.78,
+            19.7,
+            25.79,
+            9.95
+          ],
+          "yr_dd": [
+            8.67,
+            9.13,
+            9.51,
+            9.96,
+            6.58,
+            12.6
+          ],
+          "yp": 6,
+          "raw_m": 2.327,
+          "sh_med_m": 1.822,
+          "sh_g36_m": 2.11,
+          "dDD": 8.67,
+          "mDD": 7.85,
+          "max_yrDD": 12.6,
+          "sh": 1.461,
+          "dsr_p": 0.6024,
+          "mo_win": 65.3,
+          "worst_day": -4.48
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            25.79,
+            9.95
+          ],
+          "yr_dd": [
+            6.58,
+            12.6
+          ],
+          "yp": 2,
+          "raw_m": 1.489,
+          "sh_med_m": 1.258,
+          "sh_g36_m": 1.489,
+          "dDD": 10.27,
+          "mDD": 10.08,
+          "max_yrDD": 12.6,
+          "sh": 1.156,
+          "dsr_p": 0.0694,
+          "mo_win": 66.7,
+          "worst_day": -3.93
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            47.6,
+            17.73,
+            46.78,
+            19.7,
+            25.79,
+            9.95
+          ],
+          "yr_dd": [
+            8.67,
+            9.13,
+            9.51,
+            9.96,
+            6.58,
+            12.6
+          ],
+          "yp": 6,
+          "raw_m": 2.327,
+          "sh_med_m": 1.822,
+          "sh_g36_m": 2.11,
+          "dDD": 8.67,
+          "mDD": 7.85,
+          "max_yrDD": 12.6,
+          "sh": 1.461,
+          "dsr_p": 0.6024,
+          "mo_win": 65.3,
+          "worst_day": -4.48
+        },
+        "val_cost_1x": {
+          "gross": 68.19,
+          "spread": 10.73,
+          "slip": 3.19,
+          "comm": 2.31,
+          "swap": 0.0,
+          "tot_fric": 16.24,
+          "fric_pct_gross": 23.8,
+          "swap_pct_fric": 0.0
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 2.165,
+            "ho_dDD": 7.93
+          },
+          "1.5x": {
+            "ho_raw_m": 1.827,
+            "ho_dDD": 9.05
+          },
+          "2.0x": {
+            "ho_raw_m": 1.489,
+            "ho_dDD": 10.27
+          },
+          "2.5x": {
+            "ho_raw_m": 1.151,
+            "ho_dDD": 11.59
+          },
+          "3.0x": {
+            "ho_raw_m": 0.814,
+            "ho_dDD": 13.04
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 0.9999,
+          "p_ge3": 0.151,
+          "p_dd_le10": 0.2385,
+          "dd_p95": 24.12
+        }
+      },
+      "WF_V2_TWOSIDED_17": {
+        "scale": 20.2671,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            6.48,
+            2.4
+          ],
+          "yr_dd": [
+            7.19,
+            19.24
+          ],
+          "yp": 2,
+          "raw_m": 0.37,
+          "sh_med_m": 0.31,
+          "sh_g36_m": 0.37,
+          "dDD": 18.22,
+          "mDD": 16.68,
+          "max_yrDD": 19.24,
+          "sh": 0.214,
+          "dsr_p": 0.0019,
+          "mo_win": 58.3,
+          "worst_day": -4.2
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            0.26,
+            -7.38
+          ],
+          "yr_dd": [
+            8.29,
+            23.87
+          ],
+          "yp": 1,
+          "raw_m": -0.297,
+          "sh_med_m": -0.408,
+          "sh_g36_m": -0.297,
+          "dDD": 23.82,
+          "mDD": 22.26,
+          "max_yrDD": 23.87,
+          "sh": -0.171,
+          "dsr_p": 0.0001,
+          "mo_win": 50.0,
+          "worst_day": -4.33
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            56.83,
+            44.2,
+            52.89,
+            10.32,
+            6.48,
+            2.4
+          ],
+          "yr_dd": [
+            2.52,
+            4.33,
+            3.18,
+            7.33,
+            7.19,
+            19.24
+          ],
+          "yp": 6,
+          "raw_m": 2.404,
+          "sh_med_m": 1.703,
+          "sh_g36_m": 1.958,
+          "dDD": 7.78,
+          "mDD": 7.05,
+          "max_yrDD": 19.24,
+          "sh": 1.536,
+          "dsr_p": 0.6434,
+          "mo_win": 70.8,
+          "worst_day": -4.2
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            47.23,
+            32.8,
+            43.56,
+            2.36,
+            0.26,
+            -7.38
+          ],
+          "yr_dd": [
+            2.86,
+            4.73,
+            3.62,
+            9.96,
+            8.29,
+            23.87
+          ],
+          "yp": 5,
+          "raw_m": 1.65,
+          "sh_med_m": 0.962,
+          "sh_g36_m": 1.468,
+          "dDD": 11.26,
+          "mDD": 10.41,
+          "max_yrDD": 23.87,
+          "sh": 1.078,
+          "dsr_p": 0.2721,
+          "mo_win": 61.1,
+          "worst_day": -4.33
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            2.58,
+            -4.01
+          ],
+          "yr_dd": [
+            7.84,
+            21.99
+          ],
+          "yp": 1,
+          "raw_m": -0.06,
+          "sh_med_m": -0.156,
+          "sh_g36_m": -0.06,
+          "dDD": 21.5,
+          "mDD": 19.96,
+          "max_yrDD": 21.99,
+          "sh": -0.034,
+          "dsr_p": 0.0004,
+          "mo_win": 54.2,
+          "worst_day": -4.24
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            50.92,
+            37.68,
+            46.71,
+            5.57,
+            2.58,
+            -4.01
+          ],
+          "yr_dd": [
+            2.71,
+            4.51,
+            3.43,
+            8.81,
+            7.84,
+            21.99
+          ],
+          "yp": 5,
+          "raw_m": 1.937,
+          "sh_med_m": 1.252,
+          "sh_g36_m": 1.671,
+          "dDD": 9.71,
+          "mDD": 8.92,
+          "max_yrDD": 21.99,
+          "sh": 1.249,
+          "dsr_p": 0.4079,
+          "mo_win": 65.3,
+          "worst_day": -4.24
+        },
+        "val_cost_1x": {
+          "gross": 26.18,
+          "spread": 7.59,
+          "slip": 3.42,
+          "comm": 2.07,
+          "swap": 2.81,
+          "tot_fric": 15.89,
+          "fric_pct_gross": 60.7,
+          "swap_pct_fric": 17.7
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 0.37,
+            "ho_dDD": 18.22
+          },
+          "1.5x": {
+            "ho_raw_m": 0.037,
+            "ho_dDD": 20.4
+          },
+          "2.0x": {
+            "ho_raw_m": -0.297,
+            "ho_dDD": 23.82
+          },
+          "2.5x": {
+            "ho_raw_m": -0.63,
+            "ho_dDD": 27.49
+          },
+          "3.0x": {
+            "ho_raw_m": -0.963,
+            "ho_dDD": 31.44
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 0.9993,
+          "p_ge3": 0.0063,
+          "p_dd_le10": 0.2988,
+          "dd_p95": 23.35
+        }
+      },
+      "WF_V2_NON_US100_19": {
+        "scale": 20.1151,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            8.05,
+            -2.66
+          ],
+          "yr_dd": [
+            10.9,
+            16.48
+          ],
+          "yp": 1,
+          "raw_m": 0.225,
+          "sh_med_m": 0.068,
+          "sh_g36_m": 0.225,
+          "dDD": 15.39,
+          "mDD": 13.52,
+          "max_yrDD": 16.48,
+          "sh": 0.137,
+          "dsr_p": 0.0008,
+          "mo_win": 41.7,
+          "worst_day": -3.27
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            -0.3,
+            -12.56
+          ],
+          "yr_dd": [
+            12.4,
+            21.97
+          ],
+          "yp": 0,
+          "raw_m": -0.536,
+          "sh_med_m": -0.714,
+          "sh_g36_m": -0.536,
+          "dDD": 23.98,
+          "mDD": 20.94,
+          "max_yrDD": 21.97,
+          "sh": -0.327,
+          "dsr_p": 0.0001,
+          "mo_win": 37.5,
+          "worst_day": -3.33
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            52.23,
+            39.67,
+            58.22,
+            16.48,
+            8.05,
+            -2.66
+          ],
+          "yr_dd": [
+            5.57,
+            6.51,
+            5.01,
+            8.59,
+            10.9,
+            16.48
+          ],
+          "yp": 5,
+          "raw_m": 2.389,
+          "sh_med_m": 1.748,
+          "sh_g36_m": 1.979,
+          "dDD": 6.48,
+          "mDD": 5.62,
+          "max_yrDD": 16.48,
+          "sh": 1.437,
+          "dsr_p": 0.5847,
+          "mo_win": 61.1,
+          "worst_day": -3.27
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            39.58,
+            27.94,
+            47.71,
+            6.39,
+            -0.3,
+            -12.56
+          ],
+          "yr_dd": [
+            6.6,
+            7.76,
+            5.89,
+            9.96,
+            12.4,
+            21.97
+          ],
+          "yp": 4,
+          "raw_m": 1.511,
+          "sh_med_m": 0.891,
+          "sh_g36_m": 1.362,
+          "dDD": 11.59,
+          "mDD": 9.92,
+          "max_yrDD": 21.97,
+          "sh": 0.933,
+          "dsr_p": 0.129,
+          "mo_win": 56.9,
+          "worst_day": -3.34
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            3.88,
+            -6.81
+          ],
+          "yr_dd": [
+            11.65,
+            18.58
+          ],
+          "yp": 1,
+          "raw_m": -0.122,
+          "sh_med_m": -0.278,
+          "sh_g36_m": -0.122,
+          "dDD": 18.92,
+          "mDD": 16.01,
+          "max_yrDD": 18.58,
+          "sh": -0.074,
+          "dsr_p": 0.0004,
+          "mo_win": 41.7,
+          "worst_day": -3.31
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            46.81,
+            35.3,
+            52.72,
+            12.29,
+            3.88,
+            -6.81
+          ],
+          "yr_dd": [
+            6.16,
+            7.06,
+            5.46,
+            9.17,
+            11.65,
+            18.58
+          ],
+          "yp": 5,
+          "raw_m": 2.003,
+          "sh_med_m": 1.386,
+          "sh_g36_m": 1.735,
+          "dDD": 8.4,
+          "mDD": 6.97,
+          "max_yrDD": 18.58,
+          "sh": 1.221,
+          "dsr_p": 0.3538,
+          "mo_win": 58.3,
+          "worst_day": -3.31
+        },
+        "val_cost_1x": {
+          "gross": 25.59,
+          "spread": 6.61,
+          "slip": 4.31,
+          "comm": 2.26,
+          "swap": 4.9,
+          "tot_fric": 18.07,
+          "fric_pct_gross": 70.6,
+          "swap_pct_fric": 27.1
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 0.225,
+            "ho_dDD": 15.39
+          },
+          "1.5x": {
+            "ho_raw_m": -0.155,
+            "ho_dDD": 19.52
+          },
+          "2.0x": {
+            "ho_raw_m": -0.536,
+            "ho_dDD": 23.98
+          },
+          "2.5x": {
+            "ho_raw_m": -0.916,
+            "ho_dDD": 29.13
+          },
+          "3.0x": {
+            "ho_raw_m": -1.296,
+            "ho_dDD": 35.38
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 0.9977,
+          "p_ge3": 0.0055,
+          "p_dd_le10": 0.1763,
+          "dd_p95": 27.51
+        }
+      }
+    },
+    "ports_max_yrdd_650": {
+      "WF_V2_EW_24": {
+        "scale": 13.8801,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            14.33,
+            9.11
+          ],
+          "yr_dd": [
+            4.99,
+            9.03
+          ],
+          "yp": 2,
+          "raw_m": 0.976,
+          "sh_med_m": 0.9,
+          "sh_g36_m": 0.976,
+          "dDD": 8.02,
+          "mDD": 7.96,
+          "max_yrDD": 9.03,
+          "sh": 0.869,
+          "dsr_p": 0.0169,
+          "mo_win": 54.2,
+          "worst_day": -2.5
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            8.83,
+            -1.24
+          ],
+          "yr_dd": [
+            5.75,
+            11.67
+          ],
+          "yp": 1,
+          "raw_m": 0.316,
+          "sh_med_m": 0.169,
+          "sh_g36_m": 0.316,
+          "dDD": 10.78,
+          "mDD": 10.65,
+          "max_yrDD": 11.67,
+          "sh": 0.282,
+          "dsr_p": 0.0018,
+          "mo_win": 50.0,
+          "worst_day": -2.6
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            43.56,
+            30.31,
+            49.2,
+            24.33,
+            14.33,
+            9.11
+          ],
+          "yr_dd": [
+            2.83,
+            3.94,
+            4.03,
+            5.62,
+            4.99,
+            9.03
+          ],
+          "yp": 6,
+          "raw_m": 2.373,
+          "sh_med_m": 1.973,
+          "sh_g36_m": 2.171,
+          "dDD": 3.72,
+          "mDD": 3.69,
+          "max_yrDD": 9.03,
+          "sh": 2.071,
+          "dsr_p": 0.9644,
+          "mo_win": 70.8,
+          "worst_day": -2.96
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            34.71,
+            18.99,
+            40.54,
+            16.01,
+            8.83,
+            -1.24
+          ],
+          "yr_dd": [
+            3.6,
+            5.24,
+            4.61,
+            6.5,
+            5.75,
+            11.67
+          ],
+          "yp": 5,
+          "raw_m": 1.637,
+          "sh_med_m": 1.231,
+          "sh_g36_m": 1.592,
+          "dDD": 5.53,
+          "mDD": 5.46,
+          "max_yrDD": 11.67,
+          "sh": 1.46,
+          "dsr_p": 0.5996,
+          "mo_win": 63.9,
+          "worst_day": -3.11
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            11.11,
+            1.9
+          ],
+          "yr_dd": [
+            5.46,
+            10.85
+          ],
+          "yp": 2,
+          "raw_m": 0.542,
+          "sh_med_m": 0.408,
+          "sh_g36_m": 0.542,
+          "dDD": 9.84,
+          "mDD": 9.78,
+          "max_yrDD": 10.85,
+          "sh": 0.483,
+          "dsr_p": 0.0041,
+          "mo_win": 50.0,
+          "worst_day": -2.57
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            38.66,
+            23.01,
+            43.27,
+            19.23,
+            11.11,
+            1.9
+          ],
+          "yr_dd": [
+            3.3,
+            4.77,
+            4.46,
+            6.13,
+            5.46,
+            10.85
+          ],
+          "yp": 6,
+          "raw_m": 1.905,
+          "sh_med_m": 1.501,
+          "sh_g36_m": 1.809,
+          "dDD": 4.84,
+          "mDD": 4.81,
+          "max_yrDD": 10.85,
+          "sh": 1.687,
+          "dsr_p": 0.7936,
+          "mo_win": 63.9,
+          "worst_day": -3.08
+        },
+        "val_cost_1x": {
+          "gross": 40.35,
+          "spread": 7.88,
+          "slip": 3.15,
+          "comm": 2.05,
+          "swap": 2.68,
+          "tot_fric": 15.76,
+          "fric_pct_gross": 39.1,
+          "swap_pct_fric": 17.0
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 0.976,
+            "ho_dDD": 8.02
+          },
+          "1.5x": {
+            "ho_raw_m": 0.646,
+            "ho_dDD": 9.33
+          },
+          "2.0x": {
+            "ho_raw_m": 0.316,
+            "ho_dDD": 10.78
+          },
+          "2.5x": {
+            "ho_raw_m": -0.014,
+            "ho_dDD": 14.32
+          },
+          "3.0x": {
+            "ho_raw_m": -0.344,
+            "ho_dDD": 18.78
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.0005,
+          "p_dd_le10": 0.663,
+          "dd_p95": 15.46
+        }
+      },
+      "WF_V2_IV_24": {
+        "scale": 18.081,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            10.62,
+            9.71
+          ],
+          "yr_dd": [
+            4.41,
+            8.61
+          ],
+          "yp": 2,
+          "raw_m": 0.847,
+          "sh_med_m": 0.834,
+          "sh_g36_m": 0.847,
+          "dDD": 7.87,
+          "mDD": 7.75,
+          "max_yrDD": 8.61,
+          "sh": 0.878,
+          "dsr_p": 0.0158,
+          "mo_win": 58.3,
+          "worst_day": -2.13
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            6.18,
+            3.25
+          ],
+          "yr_dd": [
+            5.24,
+            11.1
+          ],
+          "yp": 2,
+          "raw_m": 0.393,
+          "sh_med_m": 0.35,
+          "sh_g36_m": 0.393,
+          "dDD": 10.5,
+          "mDD": 10.06,
+          "max_yrDD": 11.1,
+          "sh": 0.409,
+          "dsr_p": 0.0029,
+          "mo_win": 54.2,
+          "worst_day": -2.25
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            37.5,
+            32.87,
+            45.98,
+            14.61,
+            10.62,
+            9.71
+          ],
+          "yr_dd": [
+            1.8,
+            2.6,
+            6.15,
+            4.29,
+            4.41,
+            8.61
+          ],
+          "yp": 6,
+          "raw_m": 2.101,
+          "sh_med_m": 1.662,
+          "sh_g36_m": 1.99,
+          "dDD": 3.91,
+          "mDD": 3.76,
+          "max_yrDD": 8.61,
+          "sh": 2.131,
+          "dsr_p": 0.9835,
+          "mo_win": 77.8,
+          "worst_day": -4.07
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            30.6,
+            24.52,
+            38.6,
+            8.82,
+            6.18,
+            3.25
+          ],
+          "yr_dd": [
+            2.46,
+            3.1,
+            6.51,
+            4.69,
+            5.24,
+            11.1
+          ],
+          "yp": 6,
+          "raw_m": 1.555,
+          "sh_med_m": 1.13,
+          "sh_g36_m": 1.53,
+          "dDD": 5.58,
+          "mDD": 5.33,
+          "max_yrDD": 11.1,
+          "sh": 1.647,
+          "dsr_p": 0.7805,
+          "mo_win": 69.4,
+          "worst_day": -4.2
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            8.3,
+            5.81
+          ],
+          "yr_dd": [
+            4.75,
+            9.98
+          ],
+          "yp": 2,
+          "raw_m": 0.588,
+          "sh_med_m": 0.552,
+          "sh_g36_m": 0.588,
+          "dDD": 9.29,
+          "mDD": 9.15,
+          "max_yrDD": 9.98,
+          "sh": 0.61,
+          "dsr_p": 0.0063,
+          "mo_win": 58.3,
+          "worst_day": -2.2
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            34.19,
+            28.27,
+            41.4,
+            11.4,
+            8.3,
+            5.81
+          ],
+          "yr_dd": [
+            2.25,
+            2.91,
+            6.44,
+            4.54,
+            4.75,
+            9.98
+          ],
+          "yp": 6,
+          "raw_m": 1.797,
+          "sh_med_m": 1.366,
+          "sh_g36_m": 1.744,
+          "dDD": 4.72,
+          "mDD": 4.65,
+          "max_yrDD": 9.98,
+          "sh": 1.868,
+          "dsr_p": 0.9156,
+          "mo_win": 77.8,
+          "worst_day": -4.17
+        },
+        "val_cost_1x": {
+          "gross": 32.21,
+          "spread": 4.74,
+          "slip": 2.29,
+          "comm": 1.45,
+          "swap": 2.3,
+          "tot_fric": 10.78,
+          "fric_pct_gross": 33.5,
+          "swap_pct_fric": 21.3
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 0.847,
+            "ho_dDD": 7.87
+          },
+          "1.5x": {
+            "ho_raw_m": 0.62,
+            "ho_dDD": 9.0
+          },
+          "2.0x": {
+            "ho_raw_m": 0.393,
+            "ho_dDD": 10.5
+          },
+          "2.5x": {
+            "ho_raw_m": 0.166,
+            "ho_dDD": 12.51
+          },
+          "3.0x": {
+            "ho_raw_m": -0.061,
+            "ho_dDD": 14.62
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.0,
+          "p_dd_le10": 0.893,
+          "dd_p95": 11.53
+        }
+      },
+      "WF_V2_IV_27": {
+        "scale": 17.5568,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            6.65,
+            9.11
+          ],
+          "yr_dd": [
+            4.78,
+            8.71
+          ],
+          "yp": 2,
+          "raw_m": 0.657,
+          "sh_med_m": 0.621,
+          "sh_g36_m": 0.657,
+          "dDD": 8.22,
+          "mDD": 7.94,
+          "max_yrDD": 8.71,
+          "sh": 0.742,
+          "dsr_p": 0.0101,
+          "mo_win": 58.3,
+          "worst_day": -1.78
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            2.48,
+            2.71
+          ],
+          "yr_dd": [
+            5.61,
+            11.09
+          ],
+          "yp": 2,
+          "raw_m": 0.216,
+          "sh_med_m": 0.213,
+          "sh_g36_m": 0.216,
+          "dDD": 10.84,
+          "mDD": 10.34,
+          "max_yrDD": 11.09,
+          "sh": 0.245,
+          "dsr_p": 0.0015,
+          "mo_win": 50.0,
+          "worst_day": -1.92
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            36.37,
+            31.16,
+            45.64,
+            15.19,
+            6.65,
+            9.11
+          ],
+          "yr_dd": [
+            2.12,
+            2.6,
+            6.17,
+            3.73,
+            4.78,
+            8.71
+          ],
+          "yp": 6,
+          "raw_m": 2.002,
+          "sh_med_m": 1.577,
+          "sh_g36_m": 1.904,
+          "dDD": 3.96,
+          "mDD": 3.8,
+          "max_yrDD": 8.71,
+          "sh": 2.222,
+          "dsr_p": 0.9874,
+          "mo_win": 76.4,
+          "worst_day": -4.46
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            29.81,
+            22.91,
+            38.31,
+            9.13,
+            2.48,
+            2.71
+          ],
+          "yr_dd": [
+            2.33,
+            3.07,
+            6.51,
+            4.67,
+            5.61,
+            11.09
+          ],
+          "yp": 6,
+          "raw_m": 1.463,
+          "sh_med_m": 1.045,
+          "sh_g36_m": 1.441,
+          "dDD": 5.71,
+          "mDD": 5.43,
+          "max_yrDD": 11.09,
+          "sh": 1.698,
+          "dsr_p": 0.8055,
+          "mo_win": 69.4,
+          "worst_day": -4.58
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            4.82,
+            6.1
+          ],
+          "yr_dd": [
+            5.03,
+            9.78
+          ],
+          "yp": 2,
+          "raw_m": 0.455,
+          "sh_med_m": 0.437,
+          "sh_g36_m": 0.455,
+          "dDD": 9.37,
+          "mDD": 9.05,
+          "max_yrDD": 9.78,
+          "sh": 0.516,
+          "dsr_p": 0.0045,
+          "mo_win": 50.0,
+          "worst_day": -1.82
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            33.81,
+            27.66,
+            42.15,
+            13.03,
+            4.82,
+            6.1
+          ],
+          "yr_dd": [
+            2.29,
+            2.88,
+            6.42,
+            3.87,
+            5.03,
+            9.78
+          ],
+          "yp": 6,
+          "raw_m": 1.772,
+          "sh_med_m": 1.358,
+          "sh_g36_m": 1.712,
+          "dDD": 4.65,
+          "mDD": 4.49,
+          "max_yrDD": 9.78,
+          "sh": 2.009,
+          "dsr_p": 0.9513,
+          "mo_win": 72.2,
+          "worst_day": -4.54
+        },
+        "val_cost_1x": {
+          "gross": 26.29,
+          "spread": 4.28,
+          "slip": 2.06,
+          "comm": 1.29,
+          "swap": 2.79,
+          "tot_fric": 10.42,
+          "fric_pct_gross": 39.6,
+          "swap_pct_fric": 26.8
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 0.657,
+            "ho_dDD": 8.22
+          },
+          "1.5x": {
+            "ho_raw_m": 0.436,
+            "ho_dDD": 9.43
+          },
+          "2.0x": {
+            "ho_raw_m": 0.216,
+            "ho_dDD": 10.84
+          },
+          "2.5x": {
+            "ho_raw_m": -0.004,
+            "ho_dDD": 12.94
+          },
+          "3.0x": {
+            "ho_raw_m": -0.225,
+            "ho_dDD": 15.13
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.0,
+          "p_dd_le10": 0.9129,
+          "dd_p95": 11.1
+        }
+      },
+      "WF_V2_BKTRP_24": {
+        "scale": 17.6762,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            10.88,
+            6.95
+          ],
+          "yr_dd": [
+            4.58,
+            11.83
+          ],
+          "yp": 2,
+          "raw_m": 0.743,
+          "sh_med_m": 0.685,
+          "sh_g36_m": 0.743,
+          "dDD": 10.79,
+          "mDD": 10.3,
+          "max_yrDD": 11.83,
+          "sh": 0.666,
+          "dsr_p": 0.0119,
+          "mo_win": 54.2,
+          "worst_day": -2.79
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            6.26,
+            -0.67
+          ],
+          "yr_dd": [
+            6.17,
+            14.18
+          ],
+          "yp": 1,
+          "raw_m": 0.233,
+          "sh_med_m": 0.132,
+          "sh_g36_m": 0.233,
+          "dDD": 13.41,
+          "mDD": 13.1,
+          "max_yrDD": 14.18,
+          "sh": 0.209,
+          "dsr_p": 0.0016,
+          "mo_win": 50.0,
+          "worst_day": -2.92
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            40.75,
+            36.88,
+            46.84,
+            14.89,
+            10.88,
+            6.95
+          ],
+          "yr_dd": [
+            2.3,
+            3.64,
+            6.18,
+            5.11,
+            4.58,
+            11.83
+          ],
+          "yp": 6,
+          "raw_m": 2.183,
+          "sh_med_m": 1.728,
+          "sh_g36_m": 2.023,
+          "dDD": 5.08,
+          "mDD": 4.84,
+          "max_yrDD": 11.83,
+          "sh": 1.951,
+          "dsr_p": 0.9217,
+          "mo_win": 70.8,
+          "worst_day": -3.63
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            33.56,
+            27.5,
+            39.42,
+            8.59,
+            6.26,
+            -0.67
+          ],
+          "yr_dd": [
+            3.11,
+            4.14,
+            6.5,
+            5.55,
+            6.17,
+            14.18
+          ],
+          "yp": 5,
+          "raw_m": 1.593,
+          "sh_med_m": 1.142,
+          "sh_g36_m": 1.559,
+          "dDD": 6.89,
+          "mDD": 6.72,
+          "max_yrDD": 14.18,
+          "sh": 1.459,
+          "dsr_p": 0.5941,
+          "mo_win": 69.4,
+          "worst_day": -3.73
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            8.34,
+            1.99
+          ],
+          "yr_dd": [
+            5.32,
+            13.36
+          ],
+          "yp": 2,
+          "raw_m": 0.431,
+          "sh_med_m": 0.338,
+          "sh_g36_m": 0.431,
+          "dDD": 12.42,
+          "mDD": 12.11,
+          "max_yrDD": 13.36,
+          "sh": 0.385,
+          "dsr_p": 0.0037,
+          "mo_win": 54.2,
+          "worst_day": -2.87
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            37.0,
+            31.48,
+            42.09,
+            11.23,
+            8.34,
+            1.99
+          ],
+          "yr_dd": [
+            2.89,
+            3.99,
+            6.45,
+            5.39,
+            5.32,
+            13.36
+          ],
+          "yp": 6,
+          "raw_m": 1.835,
+          "sh_med_m": 1.383,
+          "sh_g36_m": 1.766,
+          "dDD": 6.14,
+          "mDD": 5.97,
+          "max_yrDD": 13.36,
+          "sh": 1.662,
+          "dsr_p": 0.7637,
+          "mo_win": 70.8,
+          "worst_day": -3.73
+        },
+        "val_cost_1x": {
+          "gross": 31.13,
+          "spread": 5.78,
+          "slip": 2.47,
+          "comm": 1.55,
+          "swap": 2.33,
+          "tot_fric": 12.13,
+          "fric_pct_gross": 39.0,
+          "swap_pct_fric": 19.2
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 0.743,
+            "ho_dDD": 10.79
+          },
+          "1.5x": {
+            "ho_raw_m": 0.488,
+            "ho_dDD": 11.99
+          },
+          "2.0x": {
+            "ho_raw_m": 0.233,
+            "ho_dDD": 13.41
+          },
+          "2.5x": {
+            "ho_raw_m": -0.022,
+            "ho_dDD": 15.4
+          },
+          "3.0x": {
+            "ho_raw_m": -0.277,
+            "ho_dDD": 18.03
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.0005,
+          "p_dd_le10": 0.7443,
+          "dd_p95": 14.26
+        }
+      },
+      "WF_V2_BKTRP_27": {
+        "scale": 17.1714,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            6.46,
+            6.72
+          ],
+          "yr_dd": [
+            5.17,
+            11.2
+          ],
+          "yp": 2,
+          "raw_m": 0.549,
+          "sh_med_m": 0.545,
+          "sh_g36_m": 0.549,
+          "dDD": 10.59,
+          "mDD": 10.21,
+          "max_yrDD": 11.2,
+          "sh": 0.549,
+          "dsr_p": 0.0072,
+          "mo_win": 54.2,
+          "worst_day": -2.29
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            2.16,
+            -0.65
+          ],
+          "yr_dd": [
+            6.78,
+            13.69
+          ],
+          "yp": 1,
+          "raw_m": 0.063,
+          "sh_med_m": 0.022,
+          "sh_g36_m": 0.063,
+          "dDD": 13.42,
+          "mDD": 13.06,
+          "max_yrDD": 13.69,
+          "sh": 0.063,
+          "dsr_p": 0.0007,
+          "mo_win": 45.8,
+          "worst_day": -2.44
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            39.07,
+            34.34,
+            46.29,
+            15.5,
+            6.46,
+            6.72
+          ],
+          "yr_dd": [
+            2.03,
+            3.6,
+            6.2,
+            4.14,
+            5.17,
+            11.2
+          ],
+          "yp": 6,
+          "raw_m": 2.061,
+          "sh_med_m": 1.624,
+          "sh_g36_m": 1.931,
+          "dDD": 4.94,
+          "mDD": 4.75,
+          "max_yrDD": 11.2,
+          "sh": 2.07,
+          "dsr_p": 0.9485,
+          "mo_win": 75.0,
+          "worst_day": -3.84
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            32.3,
+            25.24,
+            38.94,
+            8.97,
+            2.16,
+            -0.65
+          ],
+          "yr_dd": [
+            2.4,
+            4.12,
+            6.5,
+            5.35,
+            6.78,
+            13.69
+          ],
+          "yp": 5,
+          "raw_m": 1.486,
+          "sh_med_m": 1.047,
+          "sh_g36_m": 1.457,
+          "dDD": 6.86,
+          "mDD": 6.66,
+          "max_yrDD": 13.69,
+          "sh": 1.534,
+          "dsr_p": 0.6564,
+          "mo_win": 66.7,
+          "worst_day": -3.94
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            4.53,
+            2.93
+          ],
+          "yr_dd": [
+            5.78,
+            12.45
+          ],
+          "yp": 2,
+          "raw_m": 0.311,
+          "sh_med_m": 0.288,
+          "sh_g36_m": 0.311,
+          "dDD": 11.96,
+          "mDD": 11.63,
+          "max_yrDD": 12.45,
+          "sh": 0.311,
+          "dsr_p": 0.0025,
+          "mo_win": 54.2,
+          "worst_day": -2.34
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            36.23,
+            30.31,
+            42.81,
+            13.11,
+            4.53,
+            2.93
+          ],
+          "yr_dd": [
+            2.26,
+            3.9,
+            6.42,
+            4.44,
+            5.78,
+            12.45
+          ],
+          "yp": 6,
+          "raw_m": 1.804,
+          "sh_med_m": 1.374,
+          "sh_g36_m": 1.736,
+          "dDD": 5.77,
+          "mDD": 5.6,
+          "max_yrDD": 12.45,
+          "sh": 1.832,
+          "dsr_p": 0.8595,
+          "mo_win": 70.8,
+          "worst_day": -3.91
+        },
+        "val_cost_1x": {
+          "gross": 24.73,
+          "spread": 5.1,
+          "slip": 2.17,
+          "comm": 1.36,
+          "swap": 2.88,
+          "tot_fric": 11.51,
+          "fric_pct_gross": 46.5,
+          "swap_pct_fric": 25.1
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 0.549,
+            "ho_dDD": 10.59
+          },
+          "1.5x": {
+            "ho_raw_m": 0.306,
+            "ho_dDD": 11.93
+          },
+          "2.0x": {
+            "ho_raw_m": 0.063,
+            "ho_dDD": 13.42
+          },
+          "2.5x": {
+            "ho_raw_m": -0.18,
+            "ho_dDD": 15.54
+          },
+          "3.0x": {
+            "ho_raw_m": -0.423,
+            "ho_dDD": 19.51
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 1.0,
+          "p_ge3": 0.0,
+          "p_dd_le10": 0.8217,
+          "dd_p95": 13.12
+        }
+      },
+      "WF_V2_ZERO_SWAP_12": {
+        "scale": 7.8312,
+        "ho_1x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            17.27,
+            12.68
+          ],
+          "yr_dd": [
+            3.74,
+            6.16
+          ],
+          "yp": 2,
+          "raw_m": 1.248,
+          "sh_med_m": 1.181,
+          "sh_g36_m": 1.248,
+          "dDD": 5.34,
+          "mDD": 5.11,
+          "max_yrDD": 6.16,
+          "sh": 1.678,
+          "dsr_p": 0.1985,
+          "mo_win": 70.8,
+          "worst_day": -2.2
+        },
+        "ho_2x": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            14.86,
+            5.74
+          ],
+          "yr_dd": [
+            3.96,
+            7.65
+          ],
+          "yp": 2,
+          "raw_m": 0.858,
+          "sh_med_m": 0.725,
+          "sh_g36_m": 0.858,
+          "dDD": 6.73,
+          "mDD": 6.6,
+          "max_yrDD": 7.65,
+          "sh": 1.156,
+          "dsr_p": 0.0694,
+          "mo_win": 66.7,
+          "worst_day": -2.27
+        },
+        "full_1x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            32.24,
+            17.54,
+            32.77,
+            15.69,
+            17.27,
+            12.68
+          ],
+          "yr_dd": [
+            4.87,
+            4.52,
+            5.36,
+            4.99,
+            3.74,
+            6.16
+          ],
+          "yp": 6,
+          "raw_m": 1.78,
+          "sh_med_m": 1.485,
+          "sh_g36_m": 1.78,
+          "dDD": 4.87,
+          "mDD": 4.25,
+          "max_yrDD": 6.16,
+          "sh": 1.904,
+          "dsr_p": 0.9236,
+          "mo_win": 69.4,
+          "worst_day": -2.55
+        },
+        "full_2x": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            27.44,
+            10.22,
+            26.96,
+            11.36,
+            14.86,
+            5.74
+          ],
+          "yr_dd": [
+            5.53,
+            5.81,
+            6.5,
+            6.22,
+            3.96,
+            7.65
+          ],
+          "yp": 6,
+          "raw_m": 1.341,
+          "sh_med_m": 1.05,
+          "sh_g36_m": 1.341,
+          "dDD": 5.53,
+          "mDD": 4.99,
+          "max_yrDD": 7.65,
+          "sh": 1.461,
+          "dsr_p": 0.6024,
+          "mo_win": 65.3,
+          "worst_day": -2.58
+        },
+        "ho_2x_noswap_diag": {
+          "years": [
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            14.86,
+            5.74
+          ],
+          "yr_dd": [
+            3.96,
+            7.65
+          ],
+          "yp": 2,
+          "raw_m": 0.858,
+          "sh_med_m": 0.725,
+          "sh_g36_m": 0.858,
+          "dDD": 6.73,
+          "mDD": 6.6,
+          "max_yrDD": 7.65,
+          "sh": 1.156,
+          "dsr_p": 0.0694,
+          "mo_win": 66.7,
+          "worst_day": -2.27
+        },
+        "full_2x_noswap_diag": {
+          "years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "yr_pnl": [
+            27.44,
+            10.22,
+            26.96,
+            11.36,
+            14.86,
+            5.74
+          ],
+          "yr_dd": [
+            5.53,
+            5.81,
+            6.5,
+            6.22,
+            3.96,
+            7.65
+          ],
+          "yp": 6,
+          "raw_m": 1.341,
+          "sh_med_m": 1.05,
+          "sh_g36_m": 1.341,
+          "dDD": 5.53,
+          "mDD": 4.99,
+          "max_yrDD": 7.65,
+          "sh": 1.461,
+          "dsr_p": 0.6024,
+          "mo_win": 65.3,
+          "worst_day": -2.58
+        },
+        "val_cost_1x": {
+          "gross": 39.31,
+          "spread": 6.19,
+          "slip": 1.84,
+          "comm": 1.33,
+          "swap": 0.0,
+          "tot_fric": 9.36,
+          "fric_pct_gross": 23.8,
+          "swap_pct_fric": 0.0
+        },
+        "ho_stress_ladder": {
+          "1.0x": {
+            "ho_raw_m": 1.248,
+            "ho_dDD": 5.34
+          },
+          "1.5x": {
+            "ho_raw_m": 1.053,
+            "ho_dDD": 6.02
+          },
+          "2.0x": {
+            "ho_raw_m": 0.858,
+            "ho_dDD": 6.73
+          },
+          "2.5x": {
+            "ho_raw_m": 0.664,
+            "ho_dDD": 7.48
+          },
+          "3.0x": {
+            "ho_raw_m": 0.469,
+            "ho_dDD": 8.28
+          }
+        },
+        "full_2x_bs": {
+          "p_pos": 0.9999,
+          "p_ge3": 0.0,
+          "p_dd_le10": 0.6949,
+          "dd_p95": 15.26
+        }
+      }
+    }
+  }
+}

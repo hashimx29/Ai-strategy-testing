@@ -1,0 +1,8 @@
+{
+  "total_trade_records_checked": 7234,
+  "max_pnl_accounting_error_usd": 0.0,
+  "negative_cost_violations": 0,
+  "zero_swap_violations": 0,
+  "vault_boundary_violations": 0,
+  "all_invariants_passed": true
+}
