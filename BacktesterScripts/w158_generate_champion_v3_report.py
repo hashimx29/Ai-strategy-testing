@@ -142,6 +142,7 @@ def main():
     for xi, v in zip(x - 0.19, r1):
         ax.text(xi, v + 0.7, f"{v:+.1f}%", ha="center", va="bottom", fontsize=7, color="#e2e8f0")
     ax.axhline(0, color="#94a3b8", linewidth=0.8)
+    ax.set_ylim(min(min(r1), min(r2)) - 4.0, max(max(r1), max(r2)) + 10.0)
     ax.set_xticks(x)
     ax.set_xticklabels([str(y) + ("*" if y == 2026 else "") for y in yrs])
     ax.set_title("Calendar Year Returns (*2026 = Jan-Jul 16)", color="#f8fafc", fontsize=11, fontweight="bold")

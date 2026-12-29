@@ -1,0 +1,84 @@
+{
+  "1x": {
+    "metrics": {
+      "ret_pct": 144.8,
+      "mo_pct": 2.18,
+      "dd_pct": 5.1,
+      "calmar": 5.17,
+      "sharpe": 2.64,
+      "pf": 2.2,
+      "gr_mo_pct": 80.6,
+      "worst_mo_pct": -4.12
+    },
+    "monthly_pct": {
+      "min": -4.12,
+      "p10": -1.14,
+      "p25": 0.42,
+      "med": 1.36,
+      "p75": 3.52,
+      "p90": 6.27,
+      "max": 8.54
+    },
+    "worst_day_pct": -2.33,
+    "best_day_pct": 6.82,
+    "worst_5d_pct": -3.23,
+    "longest_uw_days": 86,
+    "longest_uw_end": "2022-02-24"
+  },
+  "concurrency": {
+    "max_open_trades": 7,
+    "at_utc": "2025-10-13T13:30:00+00:00"
+  },
+  "scaling_table_1x": {
+    "0.5x": {
+      "mo_pct": 1.09,
+      "dd_pct": 2.5,
+      "worst_day_pct": -1.16,
+      "worst_mo_pct": -2.06
+    },
+    "1.0x": {
+      "mo_pct": 2.18,
+      "dd_pct": 5.1,
+      "worst_day_pct": -2.33,
+      "worst_mo_pct": -4.12
+    },
+    "1.5x": {
+      "mo_pct": 3.27,
+      "dd_pct": 7.6,
+      "worst_day_pct": -3.49,
+      "worst_mo_pct": -6.17
+    },
+    "2.0x": {
+      "mo_pct": 4.36,
+      "dd_pct": 10.1,
+      "worst_day_pct": -4.66,
+      "worst_mo_pct": -8.23
+    }
+  },
+  "2x": {
+    "metrics": {
+      "ret_pct": 113.9,
+      "mo_pct": 1.71,
+      "dd_pct": 5.2,
+      "calmar": 3.94,
+      "sharpe": 2.13,
+      "pf": 1.89,
+      "gr_mo_pct": 74.6,
+      "worst_mo_pct": -4.22
+    },
+    "monthly_pct": {
+      "min": -4.22,
+      "p10": -1.47,
+      "p25": -0.01,
+      "med": 0.98,
+      "p75": 3.29,
+      "p90": 5.57,
+      "max": 8.16
+    },
+    "worst_day_pct": -2.39,
+    "best_day_pct": 6.66,
+    "worst_5d_pct": -2.89,
+    "longest_uw_days": 199,
+    "longest_uw_end": "2022-03-24"
+  }
+}
