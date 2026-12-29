@@ -307,9 +307,7 @@ class RegimeRiskEngine:
         "D90_2_Yen_BO": "USDJPY",
     }
     TREND_SHORT_ASSET = {
-        "D90_1_Gold_BO_SHORT": "XAUUSD",
         "D90_2_Yen_BO_SHORT": "USDJPY",
-        "S003_Apollo_SHORT": "US100",
     }
     VOL_FX_ASSET = {
         "D90_7_Yen_FR_nWed": "USDJPY",
@@ -380,19 +378,76 @@ class RegimeRiskEngine:
 
         return m
 
+    def apply_trades(
+        self,
+        trades_by_sleeve: dict[str, tuple[list, float]],
+        idx: pd.DatetimeIndex,
+        regimes: dict[str, pd.DataFrame],
+        t_start_utc: pd.Timestamp,
+        t_end_utc: pd.Timestamp,
+    ) -> tuple[pd.Series, pd.DataFrame, pd.DataFrame]:
+        """Strict zero-lookahead trade-level application of RegimeRiskEngine.
+
+        Every trade's market-regime multiplier is FROZEN on its ENTRY day (t_in),
+        using only information available at t_in - 1 close. PnL is then booked on
+        its exit day (t_out), and causal portfolio DD/corr overlays are applied.
+
+        Returns (portfolio_daily_series, gated_sleeve_df, regime_mult_df).
+        """
+        cfg = self.cfg
+        cols = list(trades_by_sleeve.keys())
+        reg_m = self._compute_regime_mults(cols, idx, regimes)
+
+        entry_gated = pd.DataFrame(0.0, index=idx, columns=cols, dtype=float)
+        for col in cols:
+            trades, scale = trades_by_sleeve[col]
+            gm = reg_m[col]
+            for t in trades:
+                xt = pd.Timestamp(t.exit_time)
+                if not (t_start_utc <= xt <= t_end_utc):
+                    continue
+                et = pd.Timestamp(t.entry_time)
+                d_in = et.tz_convert(None).normalize() if et.tz is not None else et.normalize()
+                d_out = xt.tz_convert(None).normalize() if xt.tz is not None else xt.normalize()
+                mult_in = float(gm.loc[d_in]) if d_in in gm.index else cfg.neutral_mult
+                if d_out in entry_gated.index:
+                    entry_gated.loc[d_out, col] += float(t.net_pnl_usd) * scale * mult_in
+
+        overlay_cfg = RiskEngineConfig(
+            min_mult=0.0,
+            max_mult=cfg.max_mult,
+            use_port_dd_throttle=cfg.use_dd_throttle,
+            base_capital=cfg.base_capital,
+            dd_tiers=cfg.dd_tiers,
+            dd_hysteresis_pct=cfg.dd_hysteresis_pct,
+            use_corr_throttle=cfg.use_corr_guard,
+            corr_lookback=cfg.corr_lookback,
+            corr_high_thr=cfg.corr_high_thr,
+            corr_low_thr=cfg.corr_low_thr,
+            corr_throttled_mult=cfg.corr_throttled_mult,
+        )
+        overlay_mult = RiskEngine(overlay_cfg).compute_multipliers(entry_gated)
+        final_df = entry_gated * overlay_mult
+        scaled = final_df.sum(axis=1)
+        return scaled, final_df, reg_m
+
     def apply(
         self,
         raw_df: pd.DataFrame,
         regimes: dict[str, pd.DataFrame],
     ) -> tuple[pd.Series, pd.DataFrame]:
-        """Apply unified causal scale-UP/scale-DOWN Risk Engine. Returns (scaled_daily, mult_df)."""
+        """WARNING: Daily exit-booked approximation. Use apply_trades() for multi-day sleeves!
+
+        For multi-day trades, multiplying exit-day PnL by the exit-day regime leaks future
+        regime changes back onto already-open trades. Use `apply_trades()` for exact
+        zero-lookahead entry-day gating.
+        """
         cfg = self.cfg
         cols = list(raw_df.columns)
         idx = raw_df.index
 
         regime_mult = self._compute_regime_mults(cols, idx, regimes)
 
-        # Layer 2 & 3 applied strictly causally via RiskEngine
         overlay_cfg = RiskEngineConfig(
             min_mult=0.0,
             max_mult=cfg.max_mult,
@@ -407,7 +462,6 @@ class RegimeRiskEngine:
             corr_throttled_mult=cfg.corr_throttled_mult,
         )
         overlay_eng = RiskEngine(overlay_cfg)
-        # Apply overlays on regime-gated PnL so DD/corr reflect real live exposure
         gated_df = raw_df * regime_mult
         overlay_mult = overlay_eng.compute_multipliers(gated_df)
         final_mult = (regime_mult * overlay_mult).clip(lower=0.0, upper=cfg.max_mult)
