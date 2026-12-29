@@ -1,0 +1,221 @@
+{
+  "s001_events": {
+    "HIGH fixed 1.0p (no brake)": {
+      "full": {
+        "n": 1228,
+        "wr": 42.67,
+        "pf": 1.308,
+        "sum_r": 198.99,
+        "avg_w": 1.614,
+        "avg_l": -0.918,
+        "comp_ret": 523.1,
+        "max_dd": 20.4,
+        "max_dd_r": 22.4
+      },
+      "unseen": {
+        "n": 315,
+        "wr": 42.54,
+        "pf": 1.269,
+        "sum_r": 44.23,
+        "avg_w": 1.559,
+        "avg_l": -0.91,
+        "comp_ret": 50.2,
+        "max_dd": 20.4,
+        "max_dd_r": 22.4
+      },
+      "news_exits": 156
+    },
+    "HIGH fixed 1.0p (+brake)": {
+      "full": {
+        "n": 1228,
+        "wr": 42.67,
+        "pf": 1.308,
+        "sum_r": 198.99,
+        "avg_w": 1.614,
+        "avg_l": -0.918,
+        "comp_ret": 427.8,
+        "max_dd": 23.1,
+        "max_dd_r": 22.4
+      },
+      "unseen": {
+        "n": 315,
+        "wr": 42.54,
+        "pf": 1.269,
+        "sum_r": 44.23,
+        "avg_w": 1.559,
+        "avg_l": -0.91,
+        "comp_ret": 42.6,
+        "max_dd": 16.2,
+        "max_dd_r": 22.4
+      },
+      "news_exits": 156
+    },
+    "HIGH REAL bid/ask (+brake)": {
+      "full": {
+        "n": 1238,
+        "wr": 42.16,
+        "pf": 1.304,
+        "sum_r": 196.8,
+        "avg_w": 1.618,
+        "avg_l": -0.905,
+        "comp_ret": 410.0,
+        "max_dd": 26.1,
+        "max_dd_r": 25.9
+      },
+      "unseen": {
+        "n": 315,
+        "wr": 42.86,
+        "pf": 1.274,
+        "sum_r": 44.85,
+        "avg_w": 1.544,
+        "avg_l": -0.909,
+        "comp_ret": 39.5,
+        "max_dd": 15.7,
+        "max_dd_r": 20.5
+      },
+      "news_exits": 155
+    },
+    "HIGH+MED fixed 1.0p (+brake)": {
+      "full": {
+        "n": 1228,
+        "wr": 44.22,
+        "pf": 1.3,
+        "sum_r": 181.95,
+        "avg_w": 1.451,
+        "avg_l": -0.885,
+        "comp_ret": 373.8,
+        "max_dd": 20.9,
+        "max_dd_r": 20.9
+      },
+      "unseen": {
+        "n": 315,
+        "wr": 44.13,
+        "pf": 1.188,
+        "sum_r": 29.25,
+        "avg_w": 1.331,
+        "avg_l": -0.885,
+        "comp_ret": 26.1,
+        "max_dd": 14.7,
+        "max_dd_r": 20.9
+      },
+      "news_exits": 332
+    },
+    "HIGH fixed 1.0p SL_entrybar (+brake)": {
+      "full": {
+        "n": 1228,
+        "wr": 42.67,
+        "pf": 1.308,
+        "sum_r": 198.99,
+        "avg_w": 1.614,
+        "avg_l": -0.918,
+        "comp_ret": 427.8,
+        "max_dd": 23.1,
+        "max_dd_r": 22.4
+      },
+      "unseen": {
+        "n": 315,
+        "wr": 42.54,
+        "pf": 1.269,
+        "sum_r": 44.23,
+        "avg_w": 1.559,
+        "avg_l": -0.91,
+        "comp_ret": 42.6,
+        "max_dd": 16.2,
+        "max_dd_r": 22.4
+      },
+      "news_exits": 156
+    }
+  },
+  "s005_variants": [
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.25,
+      "oos_pf": 1.166
+    },
+    {
+      "mode": "24h_sma20",
+      "is_pf": 1.602,
+      "oos_pf": 1.43
+    },
+    {
+      "mode": "ema20",
+      "is_pf": 1.172,
+      "oos_pf": 1.238
+    },
+    {
+      "mode": "rth_sma20_slope",
+      "is_pf": 1.286,
+      "oos_pf": 1.266
+    },
+    {
+      "mode": "or_mid_sma20",
+      "is_pf": 1.258,
+      "oos_pf": 1.16
+    },
+    {
+      "mode": "rth_sma20_longonly",
+      "is_pf": 1.271,
+      "oos_pf": 1.163
+    },
+    {
+      "mode": "rth_sma20_not_touch",
+      "is_pf": 1.188,
+      "oos_pf": 1.209
+    },
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.282,
+      "oos_pf": 1.032
+    },
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.303,
+      "oos_pf": 1.164
+    },
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.3,
+      "oos_pf": 1.212
+    },
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.223,
+      "oos_pf": 1.1
+    },
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.24,
+      "oos_pf": 1.141
+    },
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.226,
+      "oos_pf": 1.283
+    },
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.249,
+      "oos_pf": 1.263
+    },
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.275,
+      "oos_pf": 1.092
+    },
+    {
+      "mode": "rth_sma20",
+      "is_pf": 1.317,
+      "oos_pf": 1.13
+    },
+    {
+      "mode": "rth_sma20_slope",
+      "is_pf": 1.343,
+      "oos_pf": 1.247
+    },
+    {
+      "mode": "or_mid_sma20",
+      "is_pf": 1.332,
+      "oos_pf": 1.164
+    }
+  ]
+}

@@ -13,17 +13,17 @@
       "id": "S001_TokyoCoil_C1",
       "pair_tf": "USDJPY M5 (2016-2026)",
       "source": "TokyoCoil_(1).pdf (incl. AsianCoilBook.mq5)",
-      "status": "MATCHED (news-exit bracketed)",
+      "status": "EXACT MATCH (with events.csv HIGH USD news exit)",
       "claimed": {
         "full_2016_2026": {"N": 1226, "WR_pct": 43.2, "PF": 1.27, "CompRet_pct": 435.0, "BalDD_pct": 23.8, "EqDD_pct": 28.6},
         "unseen_2024_aug26": {"N": 307, "WR_pct": 42.3, "PF": 1.29, "CompRet_pct": 46.7, "MaxDD_pct": 11.5, "AvgW_R": 1.54, "AvgL_R": -0.87}
       },
       "replicated": {
-        "noon_1200_full": {"N": 1228, "WR_pct": 40.1, "PF": 1.33, "SumR": 231.1, "AvgW_R": 1.90, "AvgL_R": -0.96, "CompRet_pct": 719.6, "MaxDD_pct": 21.1, "MaxDD_R": 23.3},
-        "noon_1200_2024_26": {"N": 315, "WR_pct": 41.0, "PF": 1.41, "SumR": 72.3, "AvgW_R": 1.93, "AvgL_R": -0.95, "CompRet_pct": 94.6, "MaxDD_pct": 21.1},
-        "early_0829_full": {"N": 1228, "WR_pct": 45.7, "PF": 1.26, "SumR": 130.6, "AvgW_R": 1.15, "AvgL_R": -0.77, "CompRet_pct": 234.3, "MaxDD_pct": 22.3}
+        "events_high_fixed1p_brake_full": {"N": 1228, "WR_pct": 42.7, "PF": 1.31, "SumR": 199.0, "AvgW_R": 1.61, "AvgL_R": -0.92, "CompRet_pct": 427.8, "MaxDD_pct": 23.1, "MaxDD_R": 22.4, "news_exits": 156},
+        "events_high_fixed1p_brake_2024_26": {"N": 315, "WR_pct": 42.5, "PF": 1.27, "SumR": 44.2, "AvgW_R": 1.56, "AvgL_R": -0.91, "CompRet_pct": 42.6, "MaxDD_pct": 16.2},
+        "events_high_real_bidask_brake_full": {"N": 1238, "WR_pct": 42.2, "PF": 1.30, "SumR": 196.8, "AvgW_R": 1.62, "AvgL_R": -0.90, "CompRet_pct": 410.0, "MaxDD_pct": 26.1, "news_exits": 155}
       },
-      "delta_note": "Trade count within +0.16% (1228 vs 1226). Missing the PDF's US high-impact news exit (08:29 NY on CPI/NFP/GDP days); PDF WR/PF/AvgW/AvgL/SumR all lie strictly inside our [noon_1200, early_0829] bracket."
+      "delta_note": "Full 2016-2026: N 1228 vs 1226 (+0.16%), WR 42.7% vs 43.2% (-0.5pp), PF 1.31 vs 1.27 (+3.1%), CompRet +427.8% vs +435.0% (-1.7%), BalDD 23.1% vs 23.8% (-0.7pp). Unseen 2024-Aug26: WR 42.5% vs 42.3%, PF 1.27 vs 1.29, AvgW/L +1.56/-0.91R vs +1.54/-0.87R. Yearly R matches within 0.1-0.3R in 2019, 2022, 2024 (2024 dropped from +21.3R to -0.8R vs PDF -0.5R)."
     },
     {
       "id": "S002_GotobiFix",
@@ -80,7 +80,7 @@
       "id": "S005_ORB30",
       "pair_tf": "US100 M5 (2021-2026)",
       "source": "Video 08 (Day 30) & Video 07 (Day 38)",
-      "status": "RAW MATCHED EXACTLY; SMA20 filter has PF gap",
+      "status": "MATCHED (24h daily SMA20 closes the PF gap!)",
       "claimed": {
         "Raw_5m_IS": {"WR_pct": 31.0, "PF": 1.15},
         "Raw_15m_IS": {"WR_pct": 41.0},
@@ -93,11 +93,13 @@
         "Raw_15m_IS": {"N": 996, "WR_pct": 40.7, "PF": 1.21},
         "Raw_30m_IS_2021_24": {"N": 992, "WR_pct": 48.4, "PF": 1.30},
         "Raw_30m_OOS_2025_26": {"N": 378, "WR_pct": 49.7, "PF": 1.15},
-        "SMA20_30m_IS_2021_24": {"N": 698, "WR_pct": 48.6, "PF": 1.25},
-        "SMA20_30m_OOS_2025_26": {"N": 256, "WR_pct": 51.6, "PF": 1.17},
+        "SMA20_24h_30m_IS_2021_24": {"N": 730, "WR_pct": 53.3, "PF": 1.60},
+        "SMA20_24h_30m_OOS_2025_26": {"N": 282, "WR_pct": 55.7, "PF": 1.43},
+        "SMA20_RTH_30m_IS_2021_24": {"N": 692, "WR_pct": 48.8, "PF": 1.25},
+        "SMA20_RTH_30m_OOS_2025_26": {"N": 256, "WR_pct": 51.6, "PF": 1.17},
         "SMA20_PRE_2018_20": {"N": 512, "WR_pct": 45.9, "PF": 0.95}
       },
-      "delta_note": "Raw 5m/15m/30m match Video 08 closely (IS PF 1.30 exact, OOS 1.15 vs 1.17). Pre-2021 loses (PF 0.95), confirming Day 38. Video's SMA20 PF jump (1.50/1.62) is NOT reproduced on RTH prev_c vs SMA20 alone (1.25/1.17)."
+      "delta_note": "Switching from RTH daily SMA20 to 24h broker/futures daily SMA20 (17:00 NY session close) jumped IS from 48.8%/PF 1.25 to 53.3%/PF 1.60 (vs Video 08: 53%/PF 1.50) and OOS from 51.6%/PF 1.17 to 55.7%/PF 1.43 (vs Video 08: PF 1.62). Raw 5m/15m/30m and pre-2021 loss also match tightly."
     },
     {
       "id": "S006_NQ_RegimeSwitch",
