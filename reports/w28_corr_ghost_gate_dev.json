@@ -1,0 +1,147 @@
+{
+  "period": "STRICT_DEV_2018_2021",
+  "variants": [
+    {
+      "label": "RS_IV_21_UN-GATED (frozen)",
+      "raw_m": 5.133,
+      "shM": 4.435,
+      "shG": 3.421,
+      "dDD": 5.52,
+      "max_yrDD": 9.96,
+      "worst_day": -9.63,
+      "sh": 2.398,
+      "dsr": 0.9837,
+      "yp": 4,
+      "yr_pnl": [
+        56.26,
+        65.0,
+        104.13,
+        21.0
+      ]
+    },
+    {
+      "label": "GHOST_w60_hi0.6_c10",
+      "raw_m": 3.703,
+      "shM": 3.229,
+      "shG": 2.946,
+      "dDD": 5.78,
+      "max_yrDD": 8.72,
+      "worst_day": -8.42,
+      "sh": 2.277,
+      "dsr": 0.9422,
+      "yp": 4,
+      "yr_pnl": [
+        52.11,
+        37.66,
+        70.16,
+        17.84
+      ],
+      "gate_stats": {
+        "n_pauses": 115,
+        "paused_pct_of_sleeve_days": 15.43
+      }
+    },
+    {
+      "label": "GHOST_w60_hi0.5_c15",
+      "raw_m": 3.069,
+      "shM": 2.446,
+      "shG": 2.493,
+      "dDD": 7.04,
+      "max_yrDD": 9.78,
+      "worst_day": -5.49,
+      "sh": 2.064,
+      "dsr": 0.8702,
+      "yp": 4,
+      "yr_pnl": [
+        48.9,
+        19.84,
+        62.55,
+        16.01
+      ],
+      "gate_stats": {
+        "n_pauses": 130,
+        "paused_pct_of_sleeve_days": 22.27
+      }
+    },
+    {
+      "label": "GHOST_w60_hi0.4_c20",
+      "raw_m": 2.477,
+      "shM": 2.06,
+      "shG": 2.223,
+      "dDD": 5.98,
+      "max_yrDD": 9.53,
+      "worst_day": -5.16,
+      "sh": 1.828,
+      "dsr": 0.6418,
+      "yp": 4,
+      "yr_pnl": [
+        46.07,
+        17.47,
+        43.33,
+        12.02
+      ],
+      "gate_stats": {
+        "n_pauses": 141,
+        "paused_pct_of_sleeve_days": 28.65
+      }
+    },
+    {
+      "label": "CLUSTER_HALF_STR_YJ (same mult)",
+      "raw_m": 4.846,
+      "shM": 4.208,
+      "shG": 3.304,
+      "dDD": 4.68,
+      "max_yrDD": 8.38,
+      "worst_day": -7.07,
+      "sh": 2.489,
+      "dsr": 0.9891,
+      "yp": 4,
+      "yr_pnl": [
+        54.22,
+        61.53,
+        97.99,
+        18.88
+      ]
+    },
+    {
+      "label": "CLUSTER_HALF_STR_YJ (yrDD<=9.95, x1.206)",
+      "raw_m": 5.843,
+      "shM": 5.073,
+      "shG": 3.66,
+      "dDD": 5.46,
+      "max_yrDD": 9.95,
+      "worst_day": -8.52,
+      "sh": 2.489,
+      "dsr": 0.9891,
+      "yp": 4,
+      "yr_pnl": [
+        65.37,
+        74.18,
+        118.14,
+        22.76
+      ]
+    },
+    {
+      "label": "PAIR_ONLY_GHOST_STR_YJ",
+      "raw_m": 5.023,
+      "shM": 4.321,
+      "shG": 3.36,
+      "dDD": 4.87,
+      "max_yrDD": 8.27,
+      "worst_day": -7.76,
+      "sh": 2.44,
+      "dsr": 0.9853,
+      "yp": 4,
+      "yr_pnl": [
+        56.26,
+        61.41,
+        104.38,
+        19.06
+      ],
+      "gate_stats": {
+        "n_pauses": 3,
+        "paused_pct_of_sleeve_days": 27.07
+      }
+    }
+  ]
+}

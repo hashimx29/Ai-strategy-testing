@@ -36,12 +36,14 @@ def main() -> None:
     v2 = json.loads((REPO_ROOT / "reports" / "val_blind_wf_v2_2022_2023.json").read_text())
     v3 = json.loads((REPO_ROOT / "reports" / "val_blind_wf_v3_2022_2023.json").read_text())
     rs = json.loads((REPO_ROOT / "reports" / "val_blind_rocksolid_2022_2023.json").read_text())
+    rs_ch_path = REPO_ROOT / "reports" / "val_blind_rs_ch_2022_2023.json"
+    rs_ch = json.loads(rs_ch_path.read_text()) if rs_ch_path.exists() else None
 
     rows = [
         ("AW22_EW",        aw["AW22 EW 1/22  (0.71x)"]["ho_1x_mo"], aw["AW22 EW 1/22  (0.71x)"]["ho_2x_mo"], aw["AW22 EW 1/22  (0.71x)"]["norm_6yr_1x"]["shave_med_mo"], aw["AW22 EW 1/22  (0.71x)"]["norm_6yr_2x"]["shave_med_mo"], aw["AW22 EW 1/22  (0.71x)"]["dd_6yr_2x"], aw["AW22 EW 1/22  (0.71x)"]["norm_6yr_1x"]["yrs_pos"], 47.2),
         ("AW22_Cri12",     aw["AW22 Crisis12 (1.06x)"]["ho_1x_mo"], aw["AW22 Crisis12 (1.06x)"]["ho_2x_mo"], aw["AW22 Crisis12 (1.06x)"]["norm_6yr_1x"]["shave_med_mo"], aw["AW22 Crisis12 (1.06x)"]["norm_6yr_2x"]["shave_med_mo"], aw["AW22 Crisis12 (1.06x)"]["dd_6yr_2x"], aw["AW22 Crisis12 (1.06x)"]["norm_6yr_1x"]["yrs_pos"], 47.2),
     ]
-    for lbl, d in [
+    items = [
         ("WF_V2_EW24",   v2["portfolios"]["ports_max_yrdd_995"]["WF_V2_EW_24"]),
         ("WF_V2_IV24",   v2["portfolios"]["ports_max_yrdd_995"]["WF_V2_IV_24"]),
         ("WF_V2_ZSW12",  v2["portfolios"]["ports_max_yrdd_995"]["WF_V2_ZERO_SWAP_12"]),
@@ -51,7 +53,13 @@ def main() -> None:
         ("RS_IV21",      rs["portfolios"]["RS_IV_21"]),
         ("RS_EW21",      rs["portfolios"]["RS_EW_21"]),
         ("RS_ZSW_IV14",  rs["portfolios"]["RS_ZSW_IV_14"]),
-    ]:
+    ]
+    if rs_ch is not None:
+        items.extend([
+            ("RS_CH_IV21",  rs_ch["portfolios"]["RS_CH_IV_21"]),
+            ("RS_CH_ZSW14", rs_ch["portfolios"]["RS_CH_ZSW_IV_14"]),
+        ])
+    for lbl, d in items:
         swp = d["val_cost_1x"]["swap_pct_fric"] if "val_cost_1x" in d else d["val_swap_pct_fric"]
         rows.append((lbl, d["ho_1x"]["raw_m"], d["ho_2x"]["raw_m"], d["full_1x"]["sh_med_m"], d["full_2x"]["sh_med_m"], d["full_2x"]["dDD"], d["full_1x"]["yp"], swp))
 
