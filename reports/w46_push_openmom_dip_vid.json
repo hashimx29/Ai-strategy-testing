@@ -1,0 +1,148 @@
+{
+  "period": "2021-01-01..2026-07-16",
+  "rows": [
+    {
+      "label": "NYOM_20m_z1.5_2.8_b0.65_sl0.5_tpNone_all",
+      "tr_yr": 35.1,
+      "ret_pct": 35.83,
+      "dd_pct": 12.11,
+      "calmar": 0.54,
+      "pf": 1.53,
+      "wr": 54.6,
+      "wl": 1.27,
+      "gr_mo": 58.2
+    },
+    {
+      "label": "NYOM_20m_z1.5_2.8_b0.7_sl0.5_tpNone_all",
+      "tr_yr": 27.8,
+      "ret_pct": 28.01,
+      "dd_pct": 8.53,
+      "calmar": 0.59,
+      "pf": 1.52,
+      "wr": 54.5,
+      "wl": 1.27,
+      "gr_mo": 55.2
+    },
+    {
+      "label": "NYOM_20m_z1.4_2.8_b0.7_sl0.6_tpNone_all",
+      "tr_yr": 29.7,
+      "ret_pct": 24.35,
+      "dd_pct": 9.32,
+      "calmar": 0.47,
+      "pf": 1.51,
+      "wr": 56.1,
+      "wl": 1.18,
+      "gr_mo": 58.2
+    },
+    {
+      "label": "NYOM_30m_z1.4_2.8_b0.65_sl0.6_tpNone_all",
+      "tr_yr": 35.1,
+      "ret_pct": 12.15,
+      "dd_pct": 6.4,
+      "calmar": 0.34,
+      "pf": 1.2,
+      "wr": 54.6,
+      "wl": 0.99,
+      "gr_mo": 47.8
+    },
+    {
+      "label": "NYOM_30m_z1.5_3.0_b0.7_sl0.6_tpNone_all",
+      "tr_yr": 30.0,
+      "ret_pct": 14.21,
+      "dd_pct": 5.52,
+      "calmar": 0.47,
+      "pf": 1.29,
+      "wr": 56.0,
+      "wl": 1.01,
+      "gr_mo": 50.7
+    },
+    {
+      "label": "NYOM_20m_z1.5_3.0_b0.65_sl0.6_tpNone_gap",
+      "tr_yr": 20.6,
+      "ret_pct": 20.88,
+      "dd_pct": 6.67,
+      "calmar": 0.57,
+      "pf": 1.7,
+      "wr": 60.5,
+      "wl": 1.11,
+      "gr_mo": 52.2
+    },
+    {
+      "label": "NYOM_20m_z1.4_2.8_b0.7_sl0.6_tp2.5_all",
+      "tr_yr": 29.7,
+      "ret_pct": 22.85,
+      "dd_pct": 9.32,
+      "calmar": 0.44,
+      "pf": 1.48,
+      "wr": 56.1,
+      "wl": 1.15,
+      "gr_mo": 58.2
+    },
+    {
+      "label": "NYOM_30m_z1.4_3.0_b0.7_sl0.6_tp2.5_all",
+      "tr_yr": 31.3,
+      "ret_pct": 14.47,
+      "dd_pct": 5.52,
+      "calmar": 0.47,
+      "pf": 1.28,
+      "wr": 56.1,
+      "wl": 1.0,
+      "gr_mo": 50.7
+    },
+    {
+      "label": "DIP_d0.7_h6_e0_sl3.0",
+      "tr_yr": 19.5,
+      "ret_pct": 2.66,
+      "dd_pct": 6.57,
+      "calmar": 0.07,
+      "pf": 1.1,
+      "wr": 53.7,
+      "wl": 0.94,
+      "gr_mo": 50.7
+    },
+    {
+      "label": "DIP_d0.8_h6_e0_sl3.5",
+      "tr_yr": 17.0,
+      "ret_pct": 6.86,
+      "dd_pct": 4.25,
+      "calmar": 0.29,
+      "pf": 1.36,
+      "wr": 59.6,
+      "wl": 0.93,
+      "gr_mo": 50.7
+    },
+    {
+      "label": "DIP_d0.9_h6_e0_sl3.5",
+      "tr_yr": 15.4,
+      "ret_pct": 9.61,
+      "dd_pct": 3.56,
+      "calmar": 0.49,
+      "pf": 1.59,
+      "wr": 63.5,
+      "wl": 0.91,
+      "gr_mo": 53.7
+    },
+    {
+      "label": "DIP_d0.7_h6_e200_sl3.5",
+      "tr_yr": 14.6,
+      "ret_pct": 3.57,
+      "dd_pct": 2.96,
+      "calmar": 0.22,
+      "pf": 1.22,
+      "wr": 53.1,
+      "wl": 1.08,
+      "gr_mo": 41.8
+    },
+    {
+      "label": "DIP_d0.8_h6_e200_sl3.5",
+      "tr_yr": 13.0,
+      "ret_pct": 4.71,
+      "dd_pct": 2.74,
+      "calmar": 0.31,
+      "pf": 1.33,
+      "wr": 59.7,
+      "wl": 0.9,
+      "gr_mo": 38.8
+    }
+  ]
+}
