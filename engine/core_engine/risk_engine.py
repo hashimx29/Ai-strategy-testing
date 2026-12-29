@@ -326,8 +326,40 @@ class UnifiedRegimeRiskConfig:
     bb_overext_er_thr: float = 0.50
     bb_overext_mult: float = 1.00
 
+    # 9) Top-quartile panic-vol guard for Gold breakout (D90_1_Gold_BO_H14):
+    #    same physics as use_nq_vol_regime (avoid whipsaw blow-off vol >= 75th pctile -> 0.25x).
+    use_gold_panic_vol_guard: bool = False
+    gold_vol_high_pctile: float = 0.75
+    gold_vol_high_mult: float = 0.25
+
     # Hard cap
     max_mult: float = 1.50
+
+    @classmethod
+    def champion_v3(cls, base_capital: float = 10000.0) -> "UnifiedRegimeRiskConfig":
+        """Verified 05_C10_FULL_V3 production configuration (w156 Holdout #8)."""
+        return cls(
+            base_capital=base_capital,
+            trend_ma_col="above_sma200",
+            hostile_mult=0.0,
+            neutral_mult=1.0,
+            prime_mult=1.0,
+            use_dd_throttle=True,
+            dd_tiers=((4.0, 0.50), (8.0, 0.25)),
+            dd_hysteresis_pct=0.75,
+            use_corr_guard=False,
+            use_nq_vol_regime=True,
+            use_lon_active_hrs=True,
+            dd_freeze_at_entry=True,
+            use_bb_coiled_er_regime=True,
+            bb_coiled_er_thr=0.20,
+            bb_coiled_mult=1.50,
+            bb_overext_er_thr=0.50,
+            bb_overext_mult=0.50,
+            use_gold_panic_vol_guard=True,
+            gold_vol_high_pctile=0.75,
+            gold_vol_high_mult=0.25,
+        )
 
 
 class RegimeRiskEngine:
@@ -486,6 +518,13 @@ class RegimeRiskEngine:
                 if cfg.bb_overext_mult != 1.0 and col in ("BB_H2_US100", "BB_H4_US100"):
                     cm_s.loc[er.notna() & (er >= cfg.bb_overext_er_thr)] = cfg.bb_overext_mult
                 m[col] = m[col] * cm_s
+
+            if cfg.use_gold_panic_vol_guard and col == "D90_1_Gold_BO_H14" and "XAUUSD" in regimes:
+                r = regimes["XAUUSD"].reindex(idx, method="ffill")
+                atrp = r["atr_pctile"]
+                gm_v = pd.Series(1.0, index=idx, dtype=float)
+                gm_v.loc[atrp.notna() & (atrp >= cfg.gold_vol_high_pctile)] = cfg.gold_vol_high_mult
+                m[col] = m[col] * gm_v
 
         return m
 

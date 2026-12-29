@@ -5,7 +5,7 @@
   "target_end_utc": "2026-12-29T21:28:26Z",
   "holdout_max": 8,
   "holdout_reserved_emergency": 1,
-  "holdout_used": 7,
+  "holdout_used": 8,
   "holdout_log": [
     {
       "try": 1,
@@ -49,6 +49,12 @@
       "script": "w146_holdout7_c10_bb_h2_h4_2018_2026.py",
       "purpose": "Checkpoint 7 (7/8): verify multi-TF BB_US100 (H2+H4 / H1+H2) inside C9_BBH2 across 2018-Jul 2026",
       "note": "First attempt at 20:38:39Z crashed on tuple unpack ValueError before printing/saving any holdout metrics"
+    },
+    {
+      "try": 8,
+      "utc": "2026-12-29T20:51:45Z",
+      "script": "w156_holdout8_final_production_2018_2026.py",
+      "purpose": "Checkpoint 8 (8/8): final production RiskEngine v3 (dd_freeze_at_entry + BB coiled ER20 + optional overext/Gold panic vol) across 2018-Jul 2026"
     }
   ],
   "bonus_trials_granted": 5
