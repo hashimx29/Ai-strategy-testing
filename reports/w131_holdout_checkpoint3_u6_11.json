@@ -1,0 +1,115 @@
+{
+  "holdout_try": 3,
+  "results": {
+    "00_U6_CORE8": {
+      "ho_1x": {
+        "ret_pct": 44.0,
+        "mo_pct": 1.22,
+        "dd_pct": 6.2,
+        "calmar": 2.36,
+        "sharpe": 1.68,
+        "pf": 1.5,
+        "gr_mo_pct": 66.7,
+        "worst_mo_pct": -2.49
+      },
+      "ho_2x": {
+        "ret_pct": 15.1,
+        "mo_pct": 0.42,
+        "dd_pct": 8.9,
+        "calmar": 0.56,
+        "sharpe": 0.83,
+        "pf": 1.18,
+        "gr_mo_pct": 52.8,
+        "worst_mo_pct": -2.19
+      }
+    },
+    "01_PLUS_BB_H2_NQ": {
+      "ho_1x": {
+        "ret_pct": 42.6,
+        "mo_pct": 1.18,
+        "dd_pct": 7.0,
+        "calmar": 2.02,
+        "sharpe": 1.53,
+        "pf": 1.46,
+        "gr_mo_pct": 69.4,
+        "worst_mo_pct": -2.49
+      },
+      "ho_2x": {
+        "ret_pct": 12.0,
+        "mo_pct": 0.33,
+        "dd_pct": 9.6,
+        "calmar": 0.42,
+        "sharpe": 0.62,
+        "pf": 1.15,
+        "gr_mo_pct": 47.2,
+        "worst_mo_pct": -2.0
+      }
+    },
+    "02_PLUS_RYS": {
+      "ho_1x": {
+        "ret_pct": 44.5,
+        "mo_pct": 1.24,
+        "dd_pct": 6.6,
+        "calmar": 2.26,
+        "sharpe": 1.65,
+        "pf": 1.5,
+        "gr_mo_pct": 69.4,
+        "worst_mo_pct": -3.01
+      },
+      "ho_2x": {
+        "ret_pct": 14.3,
+        "mo_pct": 0.4,
+        "dd_pct": 8.8,
+        "calmar": 0.54,
+        "sharpe": 0.76,
+        "pf": 1.17,
+        "gr_mo_pct": 58.3,
+        "worst_mo_pct": -2.68
+      }
+    },
+    "03_PLUS_HSTR": {
+      "ho_1x": {
+        "ret_pct": 47.4,
+        "mo_pct": 1.32,
+        "dd_pct": 5.8,
+        "calmar": 2.74,
+        "sharpe": 1.74,
+        "pf": 1.53,
+        "gr_mo_pct": 66.7,
+        "worst_mo_pct": -2.44
+      },
+      "ho_2x": {
+        "ret_pct": 16.0,
+        "mo_pct": 0.45,
+        "dd_pct": 8.8,
+        "calmar": 0.61,
+        "sharpe": 0.86,
+        "pf": 1.2,
+        "gr_mo_pct": 41.7,
+        "worst_mo_pct": -2.16
+      }
+    },
+    "04_U6_11_NO_US30": {
+      "ho_1x": {
+        "ret_pct": 49.8,
+        "mo_pct": 1.38,
+        "dd_pct": 6.3,
+        "calmar": 2.63,
+        "sharpe": 1.68,
+        "pf": 1.52,
+        "gr_mo_pct": 69.4,
+        "worst_mo_pct": -2.31
+      },
+      "ho_2x": {
+        "ret_pct": 17.3,
+        "mo_pct": 0.48,
+        "dd_pct": 9.1,
+        "calmar": 0.64,
+        "sharpe": 0.83,
+        "pf": 1.19,
+        "gr_mo_pct": 58.3,
+        "worst_mo_pct": -2.17
+      }
+    }
+  }
+}

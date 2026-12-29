@@ -3,8 +3,28 @@
   "end_epoch": 1798577606.9111583,
   "start_utc": "2026-12-29T19:53:26Z",
   "target_end_utc": "2026-12-29T20:53:26Z",
-  "holdout_max": 3,
+  "holdout_max": 5,
   "holdout_reserved_emergency": 1,
-  "holdout_used": 0,
-  "holdout_log": []
+  "holdout_used": 3,
+  "holdout_log": [
+    {
+      "try": 1,
+      "utc": "2026-12-29T19:59:44Z",
+      "script": "w121_holdout_checkpoint1_u6.py",
+      "purpose": "Checkpoint 1: verify U6_CAND_A, U6_CAND_B, U6_CAND_E (H4 Gold), and single-rule deltas vs U5_PARSIMONIOUS"
+    },
+    {
+      "try": 2,
+      "utc": "2026-12-29T20:03:36Z",
+      "script": "w124_holdout_checkpoint2_u6.py",
+      "purpose": "Checkpoint 2: verify GOLD_H4, LON_ADR25_ACTIVE, YEN_H2 individually & combined vs U5_PARSIMONIOUS"
+    },
+    {
+      "try": 3,
+      "utc": "2026-12-29T20:12:33Z",
+      "script": "w131_holdout_checkpoint3_u6_11.py",
+      "purpose": "Checkpoint 3 (3/5): verify BB_H2_US100, RYS_SH_UJ_L_5d, H0_STR_YJ_US30_2d on top of U6_CORE8"
+    }
+  ],
+  "bonus_trials_granted": 2
 }
