@@ -1,0 +1,60 @@
+{
+  "latency_tests": [
+    {
+      "sleeve": "ZAR_NY_US100",
+      "pf2_0m": 1.171,
+      "pf2_15m": 0.995,
+      "pf2_30m": 1.108,
+      "verdict": "LATENCY_SENS"
+    },
+    {
+      "sleeve": "S10_NY30_US100_b60",
+      "pf2_0m": 1.506,
+      "pf2_15m": 1.399,
+      "pf2_30m": 1.436,
+      "verdict": "ROCK-SOLID"
+    },
+    {
+      "sleeve": "S10_NY60_US30_b70",
+      "pf2_0m": 1.218,
+      "pf2_15m": 1.124,
+      "pf2_30m": 1.01,
+      "verdict": "SURVIVES +15m"
+    },
+    {
+      "sleeve": "TTUE_LS_US100",
+      "pf2_0m": 1.702,
+      "pf2_15m": 2.02,
+      "pf2_30m": 2.203,
+      "verdict": "ROCK-SOLID"
+    },
+    {
+      "sleeve": "TTUE_LS_US30",
+      "pf2_0m": 1.573,
+      "pf2_15m": 1.281,
+      "pf2_30m": 1.261,
+      "verdict": "ROCK-SOLID"
+    },
+    {
+      "sleeve": "OUTD_US30_s10_h1",
+      "pf2_0m": 1.429,
+      "pf2_15m": 1.354,
+      "pf2_30m": 1.255,
+      "verdict": "ROCK-SOLID"
+    },
+    {
+      "sleeve": "OUTD_XAUUSD_s10_h2",
+      "pf2_0m": 1.185,
+      "pf2_15m": 1.131,
+      "pf2_30m": 1.13,
+      "verdict": "ROCK-SOLID"
+    },
+    {
+      "sleeve": "OUTD_EURGBP_s10_h1",
+      "pf2_0m": 1.226,
+      "pf2_15m": 1.118,
+      "pf2_30m": 1.077,
+      "verdict": "ROCK-SOLID"
+    }
+  ]
+}
