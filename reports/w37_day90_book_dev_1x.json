@@ -1,0 +1,102 @@
+{
+  "dev_period": "2018-01-01..2021-12-31",
+  "cost_mult": 1.0,
+  "static_base_usd": 100.0,
+  "results": {
+    "1_Gold_BO_3TF": {
+      "trades": 1652,
+      "trades_per_yr": 413.0,
+      "return_pct": -39.6,
+      "pf": 0.86,
+      "max_dd_pct": 45.82,
+      "win_rate_pct": 35.2,
+      "avg_win_loss": 1.58,
+      "green_months_pct": 31.2
+    },
+    "2_Yen_BO_H1": {
+      "trades": 316,
+      "trades_per_yr": 79.0,
+      "return_pct": -1.58,
+      "pf": 0.99,
+      "max_dd_pct": 32.84,
+      "win_rate_pct": 37.3,
+      "avg_win_loss": 1.67,
+      "green_months_pct": 50.0
+    },
+    "3_London_BO_M15": {
+      "trades": 573,
+      "trades_per_yr": 143.2,
+      "return_pct": -5.16,
+      "pf": 0.97,
+      "max_dd_pct": 19.75,
+      "win_rate_pct": 43.6,
+      "avg_win_loss": 1.26,
+      "green_months_pct": 50.0
+    },
+    "4_NY_OpenMom_M5": {
+      "trades": 165,
+      "trades_per_yr": 41.2,
+      "return_pct": 15.7,
+      "pf": 1.24,
+      "max_dd_pct": 9.38,
+      "win_rate_pct": 54.5,
+      "avg_win_loss": 1.04,
+      "green_months_pct": 50.0
+    },
+    "5_Nasdaq_Dip_D1": {
+      "trades": 32,
+      "trades_per_yr": 8.0,
+      "return_pct": -3.93,
+      "pf": 0.74,
+      "max_dd_pct": 5.61,
+      "win_rate_pct": 46.9,
+      "avg_win_loss": 0.84,
+      "green_months_pct": 27.1
+    },
+    "6_Gold_FR_H1": {
+      "trades": 1441,
+      "trades_per_yr": 360.2,
+      "return_pct": -26.7,
+      "pf": 0.83,
+      "max_dd_pct": 30.8,
+      "win_rate_pct": 44.5,
+      "avg_win_loss": 1.03,
+      "green_months_pct": 37.5
+    },
+    "7_Yen_FR_H1": {
+      "trades": 1594,
+      "trades_per_yr": 398.5,
+      "return_pct": -98.03,
+      "pf": 0.55,
+      "max_dd_pct": 99.62,
+      "win_rate_pct": 41.2,
+      "avg_win_loss": 0.79,
+      "green_months_pct": 22.9
+    },
+    "BOOK_EQUAL_7": {
+      "trades": 5773,
+      "return_pct": -159.31,
+      "max_dd_pct": 167.4,
+      "calmar": -0.24,
+      "green_months_pct": 33.3,
+      "worst_month_pct": -16.18
+    },
+    "BOOK_BALANCED_7": {
+      "trades": 5773,
+      "return_pct": -33.38,
+      "max_dd_pct": 44.39,
+      "calmar": -0.19,
+      "green_months_pct": 43.8,
+      "worst_month_pct": -12.63
+    }
+  },
+  "balanced_weights": {
+    "1_Gold_BO_3TF": 0.35505457153858183,
+    "2_Yen_BO_H1": 0.4953897828227106,
+    "3_London_BO_M15": 0.8237266059695098,
+    "4_NY_OpenMom_M5": 1.7343923739763132,
+    "5_Nasdaq_Dip_D1": 2.899928782156474,
+    "6_Gold_FR_H1": 0.5282013138927862,
+    "7_Yen_FR_H1": 0.16330656964362394
+  }
+}
