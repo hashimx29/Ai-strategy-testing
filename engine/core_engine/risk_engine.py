@@ -309,6 +309,10 @@ class UnifiedRegimeRiskConfig:
     # 5) Gold breakout aligned-bull scale-up (D90_1_Gold_BO_H14)
     gold_prime_mult: float = 1.00
 
+    # 6) Institutional FX session liquidity filter for London breakout (D90_3_Lon_BO_r30):
+    #    trade London Open (07-09 UTC) & London/NY Overlap (12-13 UTC); skip dead lunch (10-11) & late fade (14+).
+    use_lon_active_hrs: bool = False
+
     # Hard cap
     max_mult: float = 1.50
 
@@ -489,6 +493,10 @@ class RegimeRiskEngine:
                 d_in = et.tz_convert(None).normalize() if et.tz is not None else et.normalize()
                 d_out = xt.tz_convert(None).normalize() if xt.tz is not None else xt.normalize()
                 mult_in = float(gm.loc[d_in]) if d_in in gm.index else cfg.neutral_mult
+                if cfg.use_lon_active_hrs and col == "D90_3_Lon_BO_r30":
+                    et_utc = et.tz_convert("UTC") if et.tz is not None else et
+                    if et_utc.hour in (10, 11) or et_utc.hour >= 14:
+                        mult_in = 0.0
                 if d_out in entry_gated.index:
                     entry_gated.loc[d_out, col] += float(t.net_pnl_usd) * scale * mult_in
 
