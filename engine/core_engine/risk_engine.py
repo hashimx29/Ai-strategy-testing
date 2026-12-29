@@ -313,6 +313,19 @@ class UnifiedRegimeRiskConfig:
     #    trade London Open (07-09 UTC) & London/NY Overlap (12-13 UTC); skip dead lunch (10-11) & late fade (14+).
     use_lon_active_hrs: bool = False
 
+    # 7) Chronological live-trading DD throttle parity: when True, freeze the portfolio DD tier
+    #    at each trade's ENTRY timestamp using only closed equity realized up to that entry.
+    dd_freeze_at_entry: bool = False
+
+    # 8) Universal BB(3.6) coiled-range breakout scaling (D90_2_Yen_BO, BB_H2_US100, BB_H4_US100, BB_US30_120m):
+    #    3.6-sigma breakouts erupt strongest out of coiled low-efficiency ranges (ER20 < 0.20 -> 1.50x).
+    #    Optional US100 climax exhaustion guard (ER20 >= 0.50 -> bb_overext_mult).
+    use_bb_coiled_er_regime: bool = False
+    bb_coiled_er_thr: float = 0.20
+    bb_coiled_mult: float = 1.50
+    bb_overext_er_thr: float = 0.50
+    bb_overext_mult: float = 1.00
+
     # Hard cap
     max_mult: float = 1.50
 
@@ -459,6 +472,21 @@ class RegimeRiskEngine:
                 bm.loc[er.notna() & (er < cfg.brent_er_thr)] = cfg.brent_chop_mult
                 m[col] = m[col] * bm
 
+            bb_asset_map = {
+                "D90_2_Yen_BO": "USDJPY",
+                "BB_H2_US100": "US100",
+                "BB_H4_US100": "US100",
+                "BB_US30_120m": "US30",
+            }
+            if cfg.use_bb_coiled_er_regime and col in bb_asset_map and bb_asset_map[col] in regimes:
+                r = regimes[bb_asset_map[col]].reindex(idx, method="ffill")
+                er = r["er20"]
+                cm_s = pd.Series(1.0, index=idx, dtype=float)
+                cm_s.loc[er.notna() & (er < cfg.bb_coiled_er_thr)] = cfg.bb_coiled_mult
+                if cfg.bb_overext_mult != 1.0 and col in ("BB_H2_US100", "BB_H4_US100"):
+                    cm_s.loc[er.notna() & (er >= cfg.bb_overext_er_thr)] = cfg.bb_overext_mult
+                m[col] = m[col] * cm_s
+
         return m
 
     def apply_trades(
@@ -499,6 +527,60 @@ class RegimeRiskEngine:
                         mult_in = 0.0
                 if d_out in entry_gated.index:
                     entry_gated.loc[d_out, col] += float(t.net_pnl_usd) * scale * mult_in
+
+        if cfg.dd_freeze_at_entry and cfg.use_dd_throttle and not cfg.use_corr_guard:
+            events = []  # (entry_ts, exit_ts, col, base_pnl)
+            for col in cols:
+                trades, scale = trades_by_sleeve[col]
+                gm = reg_m[col]
+                for t in trades:
+                    xt = pd.Timestamp(t.exit_time)
+                    if not (t_start_utc <= xt <= t_end_utc):
+                        continue
+                    et = pd.Timestamp(t.entry_time)
+                    d_in = et.tz_convert(None).normalize() if et.tz is not None else et.normalize()
+                    mult_in = float(gm.loc[d_in]) if d_in in gm.index else cfg.neutral_mult
+                    if cfg.use_lon_active_hrs and col == "D90_3_Lon_BO_r30":
+                        et_utc = et.tz_convert("UTC") if et.tz is not None else et
+                        if et_utc.hour in (10, 11) or et_utc.hour >= 14:
+                            mult_in = 0.0
+                    if mult_in <= 0.0:
+                        continue
+                    events.append((et, xt, col, float(t.net_pnl_usd) * scale * mult_in))
+
+            entries = sorted(range(len(events)), key=lambda i: events[i][0])
+            exits = sorted(range(len(events)), key=lambda i: events[i][1])
+            size_m = np.ones(len(events), dtype=float)
+            eq = 0.0
+            peak = 0.0
+            tier_idx = -1
+            tiers = sorted(cfg.dd_tiers, key=lambda x: x[0])
+            ex_ptr = 0
+            for ei in entries:
+                et = events[ei][0]
+                while ex_ptr < len(exits) and events[exits[ex_ptr]][1] <= et:
+                    xi = exits[ex_ptr]
+                    eq += events[xi][3] * size_m[xi]
+                    if eq > peak:
+                        peak = eq
+                    ex_ptr += 1
+                dd_pct = max(peak - eq, 0.0) / cfg.base_capital * 100.0
+                new_idx = tier_idx
+                for k, (thr, _) in enumerate(tiers):
+                    if dd_pct >= thr:
+                        new_idx = max(new_idx, k)
+                while new_idx >= 0 and dd_pct < tiers[new_idx][0] - cfg.dd_hysteresis_pct:
+                    new_idx -= 1
+                tier_idx = new_idx
+                size_m[ei] = 1.0 if tier_idx < 0 else tiers[tier_idx][1]
+
+            final_df = pd.DataFrame(0.0, index=idx, columns=cols, dtype=float)
+            for i, (_, xt, col, pnl) in enumerate(events):
+                d_out = xt.tz_convert(None).normalize() if xt.tz is not None else xt.normalize()
+                if d_out in final_df.index:
+                    final_df.loc[d_out, col] += pnl * size_m[i]
+            scaled = final_df.sum(axis=1)
+            return scaled, final_df, reg_m
 
         overlay_cfg = RiskEngineConfig(
             min_mult=0.0,

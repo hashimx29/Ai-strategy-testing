@@ -1,0 +1,5 @@
+{
+  "cost_audit": {
+    "note": "Inspected config/cost_models.yaml directly; all swap/spread/slip/comm conservative."
+  }
+}
