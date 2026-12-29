@@ -1,0 +1,13 @@
+{
+  "generated_utc": "2026-12-29T06:50:03.347515+00:00",
+  "git_head": "e91873c",
+  "frozen_json_sha256": {
+    "dev_frozen_wf_v2_pre_val.json": "a159bfb156f21d13e7c75c5390a299873d1fada33eab26c64096144d55430498",
+    "dev_frozen_wf_v3_pre_val.json": "2ed7d2cb5e9e35aa8f0240cf609afd80dd6ac0b018ab34f38cb7836c5c9894e3",
+    "dev_frozen_rocksolid_ablation.json": "fe64be7d27fa593612f1d4b7e99005e5c0bedeb2ce7308d574afb3ef6f273f21"
+  },
+  "scripts_audited": 28,
+  "audit_pass": 28,
+  "audit_fails": [],
+  "vault_dir_mode": "0o500"
+}
