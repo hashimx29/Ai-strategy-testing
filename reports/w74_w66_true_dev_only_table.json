@@ -1,0 +1,160 @@
+{
+  "period": "2021-01-03..2023-12-29",
+  "years": 2.98,
+  "sleeves": {
+    "1_Gold_BO_3TF": {
+      "risk_scale": 1.0,
+      "ours": {
+        "tr_yr": 164.0,
+        "pf": 1.08,
+        "wr": 30.5,
+        "wl": 2.47,
+        "ret_pct_3yr": 28.7,
+        "ret_yr": 9.6,
+        "dd_pct": 38.5,
+        "cal": 0.25
+      },
+      "video": {
+        "tr_yr": 185.0,
+        "pf": 1.33,
+        "wr": 30.0,
+        "wl": 3.07,
+        "ret_yr": 38.4,
+        "dd": 46.7,
+        "cal": 0.82
+      }
+    },
+    "2_Yen_BO_H1": {
+      "risk_scale": 0.6,
+      "ours": {
+        "tr_yr": 60.4,
+        "pf": 1.65,
+        "wr": 46.7,
+        "wl": 1.89,
+        "ret_pct_3yr": 39.0,
+        "ret_yr": 13.1,
+        "dd_pct": 5.2,
+        "cal": 2.53
+      },
+      "video": {
+        "tr_yr": 40.0,
+        "pf": 1.84,
+        "wr": 49.0,
+        "wl": 1.89,
+        "ret_yr": 10.8,
+        "dd": 4.5,
+        "cal": 2.39
+      }
+    },
+    "3_London_BO_M15": {
+      "risk_scale": 1.0,
+      "ours": {
+        "tr_yr": 92.6,
+        "pf": 1.27,
+        "wr": 45.3,
+        "wl": 1.53,
+        "ret_pct_3yr": 38.2,
+        "ret_yr": 12.8,
+        "dd_pct": 14.5,
+        "cal": 0.88
+      },
+      "video": {
+        "tr_yr": null,
+        "pf": null,
+        "wr": 45.0,
+        "wl": null,
+        "ret_yr": 18.8,
+        "dd": 20.4,
+        "cal": 0.92
+      }
+    },
+    "4_NY_OpenMom_M5": {
+      "risk_scale": 1.0,
+      "ours": {
+        "tr_yr": 26.8,
+        "pf": 1.96,
+        "wr": 55.0,
+        "wl": 1.6,
+        "ret_pct_3yr": 36.2,
+        "ret_yr": 12.1,
+        "dd_pct": 4.2,
+        "cal": 2.89
+      },
+      "video": {
+        "tr_yr": 37.0,
+        "pf": 2.88,
+        "wr": 70.0,
+        "wl": 1.26,
+        "ret_yr": 11.6,
+        "dd": 3.5,
+        "cal": 3.32
+      }
+    },
+    "5_Nasdaq_Dip_D1": {
+      "risk_scale": 1.0,
+      "ours": {
+        "tr_yr": 13.4,
+        "pf": 1.73,
+        "wr": 60.0,
+        "wl": 1.15,
+        "ret_pct_3yr": 4.8,
+        "ret_yr": 1.6,
+        "dd_pct": 3.0,
+        "cal": 0.54
+      },
+      "video": {
+        "tr_yr": 22.0,
+        "pf": 1.69,
+        "wr": null,
+        "wl": null,
+        "ret_yr": 2.1,
+        "dd": null,
+        "cal": null
+      }
+    },
+    "6_Gold_FR_H1+M5": {
+      "risk_scale": 1.0,
+      "ours": {
+        "tr_yr": 222.0,
+        "pf": 1.78,
+        "wr": 79.3,
+        "wl": 0.46,
+        "ret_pct_3yr": 31.1,
+        "ret_yr": 10.4,
+        "dd_pct": 7.2,
+        "cal": 1.45
+      },
+      "video": {
+        "tr_yr": 682.0,
+        "pf": 1.98,
+        "wr": 81.3,
+        "wl": 0.46,
+        "ret_yr": 30.9,
+        "dd": 7.9,
+        "cal": 3.91
+      }
+    },
+    "7_Yen_FR_H1+M15": {
+      "risk_scale": 0.12,
+      "ours": {
+        "tr_yr": 406.8,
+        "pf": 1.45,
+        "wr": 81.2,
+        "wl": 0.34,
+        "ret_pct_3yr": 9.4,
+        "ret_yr": 3.1,
+        "dd_pct": 3.5,
+        "cal": 0.89
+      },
+      "video": {
+        "tr_yr": 609.0,
+        "pf": 1.49,
+        "wr": 81.6,
+        "wl": 0.35,
+        "ret_yr": 3.5,
+        "dd": 3.48,
+        "cal": 1.01
+      }
+    }
+  }
+}
