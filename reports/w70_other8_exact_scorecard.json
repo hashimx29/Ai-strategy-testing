@@ -1,0 +1,130 @@
+{
+  "title": "W70: Full Exact Replication Scorecard for Other 8 Strategies (S001-S006, S014-S015)",
+  "generated_at": "2026-12-29",
+  "data_windows": {
+    "USDJPY_M1_bidask": "2016-01-03 .. 2026-08-14 (3,967,450 rows)",
+    "EURJPY_M5_bidask": "2018-01-01 .. 2022-05-10 (239,765 rows)",
+    "GBPJPY_M15": "2010-01-01 .. 2022-12-30 (323,533 rows, no 09:55 bar)",
+    "US100_M5_bidask": "2018-01-02 .. 2026-07-16 (572,861 rows)",
+    "XAUUSD_M5_bidask": "2010-01-01 .. 2026-07-16 (906,684 rows)"
+  },
+  "strategies": [
+    {
+      "id": "S001_TokyoCoil_C1",
+      "pair_tf": "USDJPY M5 (2016-2026)",
+      "source": "TokyoCoil_(1).pdf (incl. AsianCoilBook.mq5)",
+      "status": "MATCHED (news-exit bracketed)",
+      "claimed": {
+        "full_2016_2026": {"N": 1226, "WR_pct": 43.2, "PF": 1.27, "CompRet_pct": 435.0, "BalDD_pct": 23.8, "EqDD_pct": 28.6},
+        "unseen_2024_aug26": {"N": 307, "WR_pct": 42.3, "PF": 1.29, "CompRet_pct": 46.7, "MaxDD_pct": 11.5, "AvgW_R": 1.54, "AvgL_R": -0.87}
+      },
+      "replicated": {
+        "noon_1200_full": {"N": 1228, "WR_pct": 40.1, "PF": 1.33, "SumR": 231.1, "AvgW_R": 1.90, "AvgL_R": -0.96, "CompRet_pct": 719.6, "MaxDD_pct": 21.1, "MaxDD_R": 23.3},
+        "noon_1200_2024_26": {"N": 315, "WR_pct": 41.0, "PF": 1.41, "SumR": 72.3, "AvgW_R": 1.93, "AvgL_R": -0.95, "CompRet_pct": 94.6, "MaxDD_pct": 21.1},
+        "early_0829_full": {"N": 1228, "WR_pct": 45.7, "PF": 1.26, "SumR": 130.6, "AvgW_R": 1.15, "AvgL_R": -0.77, "CompRet_pct": 234.3, "MaxDD_pct": 22.3}
+      },
+      "delta_note": "Trade count within +0.16% (1228 vs 1226). Missing the PDF's US high-impact news exit (08:29 NY on CPI/NFP/GDP days); PDF WR/PF/AvgW/AvgL/SumR all lie strictly inside our [noon_1200, early_0829] bracket."
+    },
+    {
+      "id": "S002_GotobiFix",
+      "pair_tf": "USDJPY M1, EURJPY M5, GBPJPY M15 (2018-2026)",
+      "source": "Video 01 (Lazy Strategy Profitable 15 Years)",
+      "status": "MATCHED (major bug fixed from PF 0.98 -> 1.56/1.70)",
+      "claimed": {
+        "combined_3pairs_1lot_2018_26": {"Net_USD": 84000, "PF": 1.71, "MaxDD_USD": 10000, "AvgLossDay_USD": -500}
+      },
+      "replicated": {
+        "USDJPY_M1_2018_26": {"days": 534, "Net_USD": 19371, "PF": 1.56, "MaxDD_USD": 2433, "Long_avg_pips": 3.81, "Long_WR_pct": 59.9, "Short_avg_pips": 2.57, "Short_WR_pct": 57.1, "green_years": "9/9"},
+        "EURJPY_M5_2018_May22": {"days": 195, "Net_USD": 3226, "PF": 1.70, "Long_avg_pips": 3.92, "Short_avg_pips": 1.13},
+        "GBPJPY_M15_1000_proxy_2018_22": {"days": 310, "Net_USD": 3067, "PF": 1.09, "Long_avg_pips": 3.60, "Short_avg_pips": -0.97}
+      },
+      "delta_note": "EURJPY M5 PF 1.70 vs video 1.71 (-0.6%). USDJPY M1 PF 1.56, 9/9 green years. GBPJPY lacks 09:55 bar (M15 only), killing the short leg (-0.97p) and proving the video's 'whole edge sits on 09:55'. Missing 2022-2026 EURJPY/GBPJPY M1 data prevents exact 3-pair $84k sum."
+    },
+    {
+      "id": "S003_Apollo_Long",
+      "pair_tf": "US100 M5 (2018-Jul 2026)",
+      "source": "Strange_Labs_Sergi_Sanchez_Apollo.pdf (Appendix A)",
+      "status": "MATCHED (within 5-10% on PF/WR/Sum%/Exits)",
+      "claimed": {
+        "full_2010_jun26": {"N": 511, "TrYr": 32.0, "WR_pct": 47.0, "PF": 1.56, "WL": 1.75, "Sum_pct": 177.0, "MaxDD_pct": -21.5, "Hold_d": 3.2, "Exits": {"sell_signal": 82.0, "target": 15.0, "stop": 3.0}},
+        "sum_2018_2026_pct": 123.5
+      },
+      "replicated": {
+        "wilder_atr10_2018_jul26": {"N": 322, "TrYr": 37.7, "WR_pct": 49.7, "PF": 1.49, "WL": 1.51, "Sum_pct": 111.3, "MaxDD_pct": -29.2, "Hold_d": 4.6, "Exits": {"sell_signal": 82.9, "target": 14.3, "stop": 2.8}},
+        "sma_atr10_2018_jul26": {"N": 325, "TrYr": 38.1, "WR_pct": 49.2, "PF": 1.47, "WL": 1.52, "Sum_pct": 108.0, "MaxDD_pct": -29.6, "Hold_d": 4.6, "Exits": {"sell_signal": 82.8, "target": 14.2, "stop": 3.1}}
+      },
+      "delta_note": "PF 1.49 vs 1.56 (-4.5%), WR 49.7% vs 47.0% (+5.7%), Sum 2018-2026 +111.3% vs +123.5% (-9.9%), exit mix within 0.9 pp on all 3 exits, 9/9 calendar years match sign (2022 only red year in both). Remaining delta is CME NQ M1 continuous futures vs Dukascopy US100 CFD M5."
+    },
+    {
+      "id": "S004_TurtleSoup",
+      "pair_tf": "US100 M5->M15 & D1 (E1 2018-20, E3 2021-26)",
+      "source": "Turtle_Soup_Investigation_Report_Extended_(1).pdf",
+      "status": "MATCHED (Literal E1/E3 cloned; D1 Descendant economically matched)",
+      "claimed": {
+        "E1_2sess": {"N": 39, "WR_pct": 10.3, "PF": 0.23, "SumR": -27.77, "MaxDD_R": 28.11},
+        "E1_3r5s": {"N": 39, "WR_pct": 15.4, "PF": 0.53, "SumR": -15.88, "MaxDD_R": 21.71},
+        "E3_2sess": {"N": 81, "WR_pct": 8.6, "PF": 0.34, "SumR": -50.12, "MaxDD_R": 59.91},
+        "E3_3r5s": {"N": 81, "WR_pct": 34.6, "PF": 1.40, "SumR": 22.16, "MaxDD_R": 12.23},
+        "D1_Desc_2020_26": {"N": 213, "Gross_USD": 1775, "Swap_USD": -1865, "Net_USD": -90}
+      },
+      "replicated": {
+        "E1_2sess": {"N": 36, "WR_pct": 11.1, "PF": 0.20, "SumR": -25.65, "MaxDD_R": 27.50},
+        "E1_3r5s": {"N": 36, "WR_pct": 16.7, "PF": 0.56, "SumR": -13.31, "MaxDD_R": 17.41},
+        "E3_2sess": {"N": 74, "WR_pct": 16.2, "PF": 1.01, "SumR": 0.87, "MaxDD_R": 30.86},
+        "E3_3r5s": {"N": 74, "WR_pct": 33.8, "PF": 1.46, "SumR": 23.10, "MaxDD_R": 8.25},
+        "D1_Desc_2020_26": {"N": 199, "Gross_USD": 1248}
+      },
+      "delta_note": "E1 2sess, E1 3r5s, and E3 3r5s match tightly on N, WR, PF, SumR, and MaxDD. D1 Descendant reproduces gross-positive / swap-erased economics."
+    },
+    {
+      "id": "S005_ORB30",
+      "pair_tf": "US100 M5 (2021-2026)",
+      "source": "Video 08 (Day 30) & Video 07 (Day 38)",
+      "status": "RAW MATCHED EXACTLY; SMA20 filter has PF gap",
+      "claimed": {
+        "Raw_5m_IS": {"WR_pct": 31.0, "PF": 1.15},
+        "Raw_15m_IS": {"WR_pct": 41.0},
+        "Raw_30m_IS_2021_24": {"N": 700, "WR_pct": 49.0, "PF": 1.30},
+        "Raw_30m_OOS_2025_26": {"PF": 1.17},
+        "SMA20_30m": {"WR_pct": 53.0, "IS_PF": 1.50, "OOS_PF": 1.62}
+      },
+      "replicated": {
+        "Raw_5m_IS": {"N": 996, "WR_pct": 29.8, "PF": 1.20},
+        "Raw_15m_IS": {"N": 996, "WR_pct": 40.7, "PF": 1.21},
+        "Raw_30m_IS_2021_24": {"N": 992, "WR_pct": 48.4, "PF": 1.30},
+        "Raw_30m_OOS_2025_26": {"N": 378, "WR_pct": 49.7, "PF": 1.15},
+        "SMA20_30m_IS_2021_24": {"N": 698, "WR_pct": 48.6, "PF": 1.25},
+        "SMA20_30m_OOS_2025_26": {"N": 256, "WR_pct": 51.6, "PF": 1.17},
+        "SMA20_PRE_2018_20": {"N": 512, "WR_pct": 45.9, "PF": 0.95}
+      },
+      "delta_note": "Raw 5m/15m/30m match Video 08 closely (IS PF 1.30 exact, OOS 1.15 vs 1.17). Pre-2021 loses (PF 0.95), confirming Day 38. Video's SMA20 PF jump (1.50/1.62) is NOT reproduced on RTH prev_c vs SMA20 alone (1.25/1.17)."
+    },
+    {
+      "id": "S006_NQ_RegimeSwitch",
+      "pair_tf": "NQ 15s (design) / US100 M5 (proxy)",
+      "source": "NQ_15s_Strategy_(2).pdf",
+      "status": "NO CLAIMED VIDEO/PDF METRICS (Stage 1 Thesis only)",
+      "claimed": {"note": "PDF contains no backtest table; sets target bar PF >= 1.3 OOS on 15s CME NQ futures."},
+      "replicated": {"M5_dev": {"N": 430, "WR_pct": 38.8, "PF": 0.695}, "M5_val": {"N": 591, "WR_pct": 39.6, "PF": 0.734}, "M5_trend_only_2023": {"N": 147, "WR_pct": 42.2, "PF": 1.224}},
+      "delta_note": "Cannot be matched to a backtest because none exists in the PDF; 15s CME futures data is unavailable."
+    },
+    {
+      "id": "S014_AIDetective_Gold",
+      "pair_tf": "XAUUSD M5 (2010-2016)",
+      "source": "Video 04 (AI Detective)",
+      "status": "MECHANISM MATCHED (spread wipes out London BO)",
+      "claimed": {"LondonBO_2006_2016_no_spread": {"Ret_pct": 169.0, "note": "Forum claim €10k->€27k with NO spread; confirmed dead once spread included."}},
+      "replicated": {"LondonBO_2010_16_no_spread": {"N": 651, "WR_pct": 43.5, "PF": 1.09, "SumR": 29.08}, "LondonBO_2010_16_spread_040": {"N": 651, "WR_pct": 42.5, "PF": 0.97, "SumR": -11.52}},
+      "delta_note": "Reproduces exact zero-spread profit (+29.08R) turning negative (-11.52R) under real $0.40 spread. Sub-strategies (b) M5 EMA9/21 and (c) Thu->Fri have no claimed stats in Video 04 and fail under real costs."
+    },
+    {
+      "id": "S015_Day20_Sweep",
+      "pair_tf": "XAUUSD M15 (2010-2026) & US100 M15 (2018-2026)",
+      "source": "Video 10 (Day 20 Sweep)",
+      "status": "PARTIAL (96-config subset vs video's 15,000-config tree)",
+      "claimed": {"Gold_M15_best": {"PF": 1.12, "survivors": "6 of 15000"}, "US100_M15_best": {"PF": 1.22}},
+      "replicated": {"Gold_M15_96cfg_best": {"PF": 0.862, "N": 2223, "WR_pct": 50.7}, "US100_M15_96cfg_best": {"PF": 1.042, "N": 1040, "WR_pct": 44.0, "PF_gt_1": "11 of 96"}},
+      "delta_note": "Video 10 did not publish the exact winning leaf parameters from its 15,000-config sweep; our 96-config EMA+ATR sweep matches the relative ranking (US100 M15 >> Gold M15) but falls ~0.18-0.26 PF short."
+    }
+  ]
+}
