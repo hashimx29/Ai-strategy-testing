@@ -1,0 +1,278 @@
+{
+  "period": "2018-01-01..2020-12-31",
+  "frozen_no_tuning": true,
+  "summary": {
+    "RAW_BASE (V6_CLEAN_9)": {
+      "1x": {
+        "ret_pct": 11.8,
+        "mo_pct": 0.33,
+        "dd_pct": 12.2,
+        "calmar": 0.32,
+        "sharpe": 0.71,
+        "pf": 1.11,
+        "gr_mo_pct": 61.1,
+        "worst_mo_pct": -3.62
+      },
+      "2x": {
+        "ret_pct": -17.0,
+        "mo_pct": -0.47,
+        "dd_pct": 25.1,
+        "calmar": -0.23,
+        "sharpe": -0.99,
+        "pf": 0.86,
+        "gr_mo_pct": 44.4,
+        "worst_mo_pct": -4.66
+      }
+    },
+    "UNIFIED_REGIME_RISK_ENGINE": {
+      "1x": {
+        "ret_pct": 20.7,
+        "mo_pct": 0.57,
+        "dd_pct": 4.9,
+        "calmar": 1.42,
+        "sharpe": 1.69,
+        "pf": 1.29,
+        "gr_mo_pct": 66.7,
+        "worst_mo_pct": -1.23
+      },
+      "2x": {
+        "ret_pct": -0.6,
+        "mo_pct": -0.02,
+        "dd_pct": 7.1,
+        "calmar": -0.03,
+        "sharpe": -0.08,
+        "pf": 0.99,
+        "gr_mo_pct": 47.2,
+        "worst_mo_pct": -1.46
+      }
+    }
+  },
+  "by_year": {
+    "RAW_BASE (V6_CLEAN_9)": {
+      "1x": {
+        "2018": {
+          "ret_pct": 10.9,
+          "mo_pct": 0.9
+        },
+        "2019": {
+          "ret_pct": -8.5,
+          "mo_pct": -0.7
+        },
+        "2020": {
+          "ret_pct": 9.4,
+          "mo_pct": 0.79
+        }
+      },
+      "2x": {
+        "2018": {
+          "ret_pct": 1.1,
+          "mo_pct": 0.1
+        },
+        "2019": {
+          "ret_pct": -19.7,
+          "mo_pct": -1.64
+        },
+        "2020": {
+          "ret_pct": 1.5,
+          "mo_pct": 0.13
+        }
+      }
+    },
+    "UNIFIED_REGIME_RISK_ENGINE": {
+      "1x": {
+        "2018": {
+          "ret_pct": 12.0,
+          "mo_pct": 1.0
+        },
+        "2019": {
+          "ret_pct": -2.5,
+          "mo_pct": -0.21
+        },
+        "2020": {
+          "ret_pct": 11.2,
+          "mo_pct": 0.93
+        }
+      },
+      "2x": {
+        "2018": {
+          "ret_pct": 3.9,
+          "mo_pct": 0.32
+        },
+        "2019": {
+          "ret_pct": -6.1,
+          "mo_pct": -0.51
+        },
+        "2020": {
+          "ret_pct": 1.6,
+          "mo_pct": 0.14
+        }
+      }
+    }
+  },
+  "sleeves_1x": {
+    "D90_2_Yen_BO": {
+      "raw": {
+        "pnl": -494.0,
+        "dd": 662.0,
+        "pf": 0.73
+      },
+      "engine": {
+        "pnl": 71.0,
+        "dd": 170.0,
+        "pf": 1.16
+      },
+      "delta_usd": 565.0
+    },
+    "D90_3_Lon_BO_r30": {
+      "raw": {
+        "pnl": 128.0,
+        "dd": 104.0,
+        "pf": 1.35
+      },
+      "engine": {
+        "pnl": 125.0,
+        "dd": 66.0,
+        "pf": 1.44
+      },
+      "delta_usd": -3.0
+    },
+    "D90_7_Yen_FR_nWed": {
+      "raw": {
+        "pnl": -642.0,
+        "dd": 663.0,
+        "pf": 0.48
+      },
+      "engine": {
+        "pnl": -246.0,
+        "dd": 260.0,
+        "pf": 0.62
+      },
+      "delta_usd": 396.0
+    },
+    "S003_Apollo_NQ": {
+      "raw": {
+        "pnl": 320.0,
+        "dd": 243.0,
+        "pf": 1.39
+      },
+      "engine": {
+        "pnl": 334.0,
+        "dd": 56.0,
+        "pf": 1.95
+      },
+      "delta_usd": 14.0
+    },
+    "S005_ORB30_24h": {
+      "raw": {
+        "pnl": 733.0,
+        "dd": 897.0,
+        "pf": 1.09
+      },
+      "engine": {
+        "pnl": 674.0,
+        "dd": 591.0,
+        "pf": 1.11
+      },
+      "delta_usd": -59.0
+    },
+    "D90_5_NQ_Dip": {
+      "raw": {
+        "pnl": 319.0,
+        "dd": 105.0,
+        "pf": 1.56
+      },
+      "engine": {
+        "pnl": 361.0,
+        "dd": 74.0,
+        "pf": 2.37
+      },
+      "delta_usd": 42.0
+    },
+    "D90_1_Gold_BO_H14": {
+      "raw": {
+        "pnl": 161.0,
+        "dd": 381.0,
+        "pf": 1.14
+      },
+      "engine": {
+        "pnl": 249.0,
+        "dd": 160.0,
+        "pf": 1.39
+      },
+      "delta_usd": 88.0
+    },
+    "ROFF_AU_L_z125_h5": {
+      "raw": {
+        "pnl": 263.0,
+        "dd": 72.0,
+        "pf": 3.05
+      },
+      "engine": {
+        "pnl": 194.0,
+        "dd": 43.0,
+        "pf": 3.45
+      },
+      "delta_usd": -69.0
+    },
+    "H0_RISK_S_BR_2d": {
+      "raw": {
+        "pnl": 396.0,
+        "dd": 105.0,
+        "pf": 1.79
+      },
+      "engine": {
+        "pnl": 307.0,
+        "dd": 92.0,
+        "pf": 1.79
+      },
+      "delta_usd": -89.0
+    }
+  },
+  "multiplier_dist": {
+    "D90_2_Yen_BO": {
+      "avg_m": 0.36,
+      "pct_off": 56.8,
+      "pct_boost": 7.1
+    },
+    "D90_3_Lon_BO_r30": {
+      "avg_m": 0.76,
+      "pct_off": 0.0,
+      "pct_boost": 0.0
+    },
+    "D90_7_Yen_FR_nWed": {
+      "avg_m": 0.58,
+      "pct_off": 29.1,
+      "pct_boost": 11.9
+    },
+    "S003_Apollo_NQ": {
+      "avg_m": 0.6,
+      "pct_off": 28.5,
+      "pct_boost": 18.0
+    },
+    "S005_ORB30_24h": {
+      "avg_m": 0.76,
+      "pct_off": 0.0,
+      "pct_boost": 0.0
+    },
+    "D90_5_NQ_Dip": {
+      "avg_m": 0.6,
+      "pct_off": 28.5,
+      "pct_boost": 18.0
+    },
+    "D90_1_Gold_BO_H14": {
+      "avg_m": 0.48,
+      "pct_off": 39.2,
+      "pct_boost": 8.5
+    },
+    "ROFF_AU_L_z125_h5": {
+      "avg_m": 0.76,
+      "pct_off": 0.0,
+      "pct_boost": 0.0
+    },
+    "H0_RISK_S_BR_2d": {
+      "avg_m": 0.76,
+      "pct_off": 0.0,
+      "pct_boost": 0.0
+    }
+  }
+}
