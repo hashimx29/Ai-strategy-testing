@@ -1,0 +1,809 @@
+{
+  "dev_period": "2021-01-01..2023-12-31",
+  "val_period": "2024-01-01..2026-07-16",
+  "holdout_locked": "2018-2020",
+  "upgraded_4_full_cost_audit": [
+    {
+      "sleeve": "S001_TokyoCoil",
+      "trades": 655,
+      "total_nights": 0,
+      "avg_nights": 0.0,
+      "gross_usd": 12056.29,
+      "spread_usd": 2903.61,
+      "commission_usd": 2897.18,
+      "slippage_usd": 2446.41,
+      "swap_usd": 0.0,
+      "total_cost_usd": 8247.2,
+      "net_usd": 3809.09,
+      "spread_pct": 35.2,
+      "commission_pct": 35.1,
+      "slippage_pct": 29.7,
+      "swap_pct": 0.0,
+      "cost_pct_of_gross": 68.4,
+      "net_2x_usd": -4438.11
+    },
+    {
+      "sleeve": "S003_Apollo_NQ",
+      "trades": 216,
+      "total_nights": 989,
+      "avg_nights": 4.58,
+      "gross_usd": 6601.9,
+      "spread_usd": 193.36,
+      "commission_usd": 65.98,
+      "slippage_usd": 131.96,
+      "swap_usd": 1761.23,
+      "total_cost_usd": 2152.53,
+      "net_usd": 4449.37,
+      "spread_pct": 9.0,
+      "commission_pct": 3.1,
+      "slippage_pct": 6.1,
+      "swap_pct": 81.8,
+      "cost_pct_of_gross": 32.6,
+      "net_2x_usd": 2296.83
+    },
+    {
+      "sleeve": "S004_Turtle_3R",
+      "trades": 74,
+      "total_nights": 63,
+      "avg_nights": 0.85,
+      "gross_usd": 2467.9,
+      "spread_usd": 275.84,
+      "commission_usd": 94.58,
+      "slippage_usd": 189.17,
+      "swap_usd": 139.12,
+      "total_cost_usd": 698.71,
+      "net_usd": 1769.19,
+      "spread_pct": 39.5,
+      "commission_pct": 13.5,
+      "slippage_pct": 27.1,
+      "swap_pct": 19.9,
+      "cost_pct_of_gross": 28.3,
+      "net_2x_usd": 1070.48
+    },
+    {
+      "sleeve": "S005_ORB30_24h",
+      "trades": 1004,
+      "total_nights": 0,
+      "avg_nights": 0.0,
+      "gross_usd": 22627.42,
+      "spread_usd": 1587.61,
+      "commission_usd": 543.01,
+      "slippage_usd": 1086.03,
+      "swap_usd": 0.0,
+      "total_cost_usd": 3216.65,
+      "net_usd": 19410.76,
+      "spread_pct": 49.4,
+      "commission_pct": 16.9,
+      "slippage_pct": 33.8,
+      "swap_pct": 0.0,
+      "cost_pct_of_gross": 14.2,
+      "net_2x_usd": 16194.11
+    }
+  ],
+  "results": {
+    "V0_OLD_13": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 96.6,
+          "mo_pct": 2.69,
+          "dd_pct": 3.2,
+          "calmar": 10.2,
+          "sharpe": 4.78,
+          "pf": 1.9,
+          "gr_mo_pct": 91.7,
+          "worst_mo_pct": -0.54
+        },
+        "2x": {
+          "ret_pct": 71.6,
+          "mo_pct": 1.99,
+          "dd_pct": 4.9,
+          "calmar": 4.91,
+          "sharpe": 3.53,
+          "pf": 1.61,
+          "gr_mo_pct": 75.0,
+          "worst_mo_pct": -1.39
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 76.7,
+          "mo_pct": 2.52,
+          "dd_pct": 3.6,
+          "calmar": 8.3,
+          "sharpe": 3.25,
+          "pf": 1.81,
+          "gr_mo_pct": 83.9,
+          "worst_mo_pct": -1.81
+        },
+        "2x": {
+          "ret_pct": 57.0,
+          "mo_pct": 1.87,
+          "dd_pct": 4.2,
+          "calmar": 5.3,
+          "sharpe": 2.44,
+          "pf": 1.55,
+          "gr_mo_pct": 74.2,
+          "worst_mo_pct": -2.62
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 173.2,
+          "mo_pct": 2.61,
+          "dd_pct": 3.6,
+          "calmar": 8.6,
+          "sharpe": 3.93,
+          "pf": 1.86,
+          "gr_mo_pct": 88.1,
+          "worst_mo_pct": -1.81
+        },
+        "2x": {
+          "ret_pct": 128.5,
+          "mo_pct": 1.94,
+          "dd_pct": 4.9,
+          "calmar": 4.77,
+          "sharpe": 2.94,
+          "pf": 1.58,
+          "gr_mo_pct": 74.6,
+          "worst_mo_pct": -2.62
+        }
+      }
+    },
+    "V1_FULLCOST_13": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 85.0,
+          "mo_pct": 2.36,
+          "dd_pct": 3.4,
+          "calmar": 8.27,
+          "sharpe": 4.28,
+          "pf": 1.75,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -0.89
+        },
+        "2x": {
+          "ret_pct": 48.4,
+          "mo_pct": 1.35,
+          "dd_pct": 6.5,
+          "calmar": 2.5,
+          "sharpe": 2.44,
+          "pf": 1.37,
+          "gr_mo_pct": 72.2,
+          "worst_mo_pct": -2.1
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 68.3,
+          "mo_pct": 2.24,
+          "dd_pct": 3.9,
+          "calmar": 6.91,
+          "sharpe": 2.91,
+          "pf": 1.71,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -2.18
+        },
+        "2x": {
+          "ret_pct": 40.1,
+          "mo_pct": 1.32,
+          "dd_pct": 5.4,
+          "calmar": 2.9,
+          "sharpe": 1.72,
+          "pf": 1.37,
+          "gr_mo_pct": 67.7,
+          "worst_mo_pct": -3.37
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 153.3,
+          "mo_pct": 2.31,
+          "dd_pct": 3.9,
+          "calmar": 7.11,
+          "sharpe": 3.52,
+          "pf": 1.73,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -2.18
+        },
+        "2x": {
+          "ret_pct": 88.6,
+          "mo_pct": 1.33,
+          "dd_pct": 6.5,
+          "calmar": 2.47,
+          "sharpe": 2.05,
+          "pf": 1.37,
+          "gr_mo_pct": 70.1,
+          "worst_mo_pct": -3.37
+        }
+      }
+    },
+    "V2_DROP_S002": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 82.5,
+          "mo_pct": 2.29,
+          "dd_pct": 4.0,
+          "calmar": 6.88,
+          "sharpe": 4.24,
+          "pf": 1.73,
+          "gr_mo_pct": 86.1,
+          "worst_mo_pct": -1.29
+        },
+        "2x": {
+          "ret_pct": 52.4,
+          "mo_pct": 1.46,
+          "dd_pct": 6.6,
+          "calmar": 2.66,
+          "sharpe": 2.71,
+          "pf": 1.41,
+          "gr_mo_pct": 75.0,
+          "worst_mo_pct": -2.31
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 66.7,
+          "mo_pct": 2.19,
+          "dd_pct": 4.1,
+          "calmar": 6.43,
+          "sharpe": 3.09,
+          "pf": 1.71,
+          "gr_mo_pct": 77.4,
+          "worst_mo_pct": -1.99
+        },
+        "2x": {
+          "ret_pct": 43.6,
+          "mo_pct": 1.43,
+          "dd_pct": 5.5,
+          "calmar": 3.15,
+          "sharpe": 2.04,
+          "pf": 1.41,
+          "gr_mo_pct": 71.0,
+          "worst_mo_pct": -3.02
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 149.2,
+          "mo_pct": 2.25,
+          "dd_pct": 4.1,
+          "calmar": 6.59,
+          "sharpe": 3.63,
+          "pf": 1.72,
+          "gr_mo_pct": 82.1,
+          "worst_mo_pct": -1.99
+        },
+        "2x": {
+          "ret_pct": 96.0,
+          "mo_pct": 1.44,
+          "dd_pct": 6.6,
+          "calmar": 2.64,
+          "sharpe": 2.36,
+          "pf": 1.41,
+          "gr_mo_pct": 73.1,
+          "worst_mo_pct": -3.02
+        }
+      }
+    },
+    "V3_DROP_S004": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 79.6,
+          "mo_pct": 2.21,
+          "dd_pct": 2.9,
+          "calmar": 9.24,
+          "sharpe": 4.38,
+          "pf": 1.76,
+          "gr_mo_pct": 86.1,
+          "worst_mo_pct": -0.42
+        },
+        "2x": {
+          "ret_pct": 45.2,
+          "mo_pct": 1.26,
+          "dd_pct": 5.4,
+          "calmar": 2.79,
+          "sharpe": 2.47,
+          "pf": 1.37,
+          "gr_mo_pct": 75.0,
+          "worst_mo_pct": -1.46
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 63.8,
+          "mo_pct": 2.1,
+          "dd_pct": 3.9,
+          "calmar": 6.53,
+          "sharpe": 2.9,
+          "pf": 1.7,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -1.57
+        },
+        "2x": {
+          "ret_pct": 37.4,
+          "mo_pct": 1.23,
+          "dd_pct": 5.1,
+          "calmar": 2.88,
+          "sharpe": 1.71,
+          "pf": 1.36,
+          "gr_mo_pct": 61.3,
+          "worst_mo_pct": -2.72
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 143.4,
+          "mo_pct": 2.16,
+          "dd_pct": 3.9,
+          "calmar": 6.72,
+          "sharpe": 3.55,
+          "pf": 1.73,
+          "gr_mo_pct": 83.6,
+          "worst_mo_pct": -1.57
+        },
+        "2x": {
+          "ret_pct": 82.6,
+          "mo_pct": 1.24,
+          "dd_pct": 5.7,
+          "calmar": 2.61,
+          "sharpe": 2.04,
+          "pf": 1.37,
+          "gr_mo_pct": 68.7,
+          "worst_mo_pct": -2.72
+        }
+      }
+    },
+    "V4_DROP_S002_S004": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 77.1,
+          "mo_pct": 2.14,
+          "dd_pct": 2.9,
+          "calmar": 8.99,
+          "sharpe": 4.36,
+          "pf": 1.74,
+          "gr_mo_pct": 86.1,
+          "worst_mo_pct": -0.67
+        },
+        "2x": {
+          "ret_pct": 49.2,
+          "mo_pct": 1.37,
+          "dd_pct": 5.7,
+          "calmar": 2.88,
+          "sharpe": 2.78,
+          "pf": 1.42,
+          "gr_mo_pct": 77.8,
+          "worst_mo_pct": -1.63
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 62.2,
+          "mo_pct": 2.04,
+          "dd_pct": 3.8,
+          "calmar": 6.42,
+          "sharpe": 3.01,
+          "pf": 1.7,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -1.38
+        },
+        "2x": {
+          "ret_pct": 40.8,
+          "mo_pct": 1.34,
+          "dd_pct": 5.2,
+          "calmar": 3.09,
+          "sharpe": 1.99,
+          "pf": 1.41,
+          "gr_mo_pct": 64.5,
+          "worst_mo_pct": -2.37
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 139.3,
+          "mo_pct": 2.1,
+          "dd_pct": 3.8,
+          "calmar": 6.59,
+          "sharpe": 3.62,
+          "pf": 1.72,
+          "gr_mo_pct": 83.6,
+          "worst_mo_pct": -1.38
+        },
+        "2x": {
+          "ret_pct": 90.0,
+          "mo_pct": 1.35,
+          "dd_pct": 5.7,
+          "calmar": 2.85,
+          "sharpe": 2.35,
+          "pf": 1.42,
+          "gr_mo_pct": 71.6,
+          "worst_mo_pct": -2.37
+        }
+      }
+    },
+    "V5_DEDUP_BRENT": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 84.5,
+          "mo_pct": 2.35,
+          "dd_pct": 3.4,
+          "calmar": 8.22,
+          "sharpe": 4.44,
+          "pf": 1.74,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -0.89
+        },
+        "2x": {
+          "ret_pct": 48.1,
+          "mo_pct": 1.34,
+          "dd_pct": 6.5,
+          "calmar": 2.48,
+          "sharpe": 2.53,
+          "pf": 1.37,
+          "gr_mo_pct": 72.2,
+          "worst_mo_pct": -2.1
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 67.3,
+          "mo_pct": 2.21,
+          "dd_pct": 3.9,
+          "calmar": 6.81,
+          "sharpe": 2.83,
+          "pf": 1.7,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -2.18
+        },
+        "2x": {
+          "ret_pct": 39.3,
+          "mo_pct": 1.29,
+          "dd_pct": 5.4,
+          "calmar": 2.84,
+          "sharpe": 1.66,
+          "pf": 1.36,
+          "gr_mo_pct": 67.7,
+          "worst_mo_pct": -3.37
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 151.7,
+          "mo_pct": 2.28,
+          "dd_pct": 3.9,
+          "calmar": 7.04,
+          "sharpe": 3.51,
+          "pf": 1.72,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -2.18
+        },
+        "2x": {
+          "ret_pct": 87.4,
+          "mo_pct": 1.32,
+          "dd_pct": 6.5,
+          "calmar": 2.44,
+          "sharpe": 2.03,
+          "pf": 1.36,
+          "gr_mo_pct": 70.1,
+          "worst_mo_pct": -3.37
+        }
+      }
+    },
+    "V6_CLEAN_10": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 76.6,
+          "mo_pct": 2.13,
+          "dd_pct": 2.9,
+          "calmar": 8.93,
+          "sharpe": 4.5,
+          "pf": 1.74,
+          "gr_mo_pct": 88.9,
+          "worst_mo_pct": -0.67
+        },
+        "2x": {
+          "ret_pct": 48.8,
+          "mo_pct": 1.36,
+          "dd_pct": 5.4,
+          "calmar": 3.05,
+          "sharpe": 2.87,
+          "pf": 1.42,
+          "gr_mo_pct": 77.8,
+          "worst_mo_pct": -1.63
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 61.2,
+          "mo_pct": 2.01,
+          "dd_pct": 3.8,
+          "calmar": 6.32,
+          "sharpe": 2.93,
+          "pf": 1.68,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -1.38
+        },
+        "2x": {
+          "ret_pct": 40.0,
+          "mo_pct": 1.31,
+          "dd_pct": 5.2,
+          "calmar": 3.03,
+          "sharpe": 1.92,
+          "pf": 1.4,
+          "gr_mo_pct": 67.7,
+          "worst_mo_pct": -2.37
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 137.8,
+          "mo_pct": 2.07,
+          "dd_pct": 3.8,
+          "calmar": 6.52,
+          "sharpe": 3.6,
+          "pf": 1.71,
+          "gr_mo_pct": 85.1,
+          "worst_mo_pct": -1.38
+        },
+        "2x": {
+          "ret_pct": 88.8,
+          "mo_pct": 1.34,
+          "dd_pct": 5.4,
+          "calmar": 3.0,
+          "sharpe": 2.33,
+          "pf": 1.41,
+          "gr_mo_pct": 73.1,
+          "worst_mo_pct": -2.37
+        }
+      }
+    },
+    "V7_ASSET_EQ_DEV": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 74.7,
+          "mo_pct": 2.08,
+          "dd_pct": 4.8,
+          "calmar": 5.21,
+          "sharpe": 2.69,
+          "pf": 1.71,
+          "gr_mo_pct": 80.6,
+          "worst_mo_pct": -2.12
+        },
+        "2x": {
+          "ret_pct": 36.4,
+          "mo_pct": 1.01,
+          "dd_pct": 7.5,
+          "calmar": 1.62,
+          "sharpe": 1.32,
+          "pf": 1.3,
+          "gr_mo_pct": 61.1,
+          "worst_mo_pct": -3.38
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 76.4,
+          "mo_pct": 2.51,
+          "dd_pct": 3.5,
+          "calmar": 8.57,
+          "sharpe": 3.21,
+          "pf": 1.9,
+          "gr_mo_pct": 87.1,
+          "worst_mo_pct": -3.03
+        },
+        "2x": {
+          "ret_pct": 46.3,
+          "mo_pct": 1.52,
+          "dd_pct": 5.1,
+          "calmar": 3.54,
+          "sharpe": 1.98,
+          "pf": 1.47,
+          "gr_mo_pct": 71.0,
+          "worst_mo_pct": -3.87
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 151.1,
+          "mo_pct": 2.27,
+          "dd_pct": 4.8,
+          "calmar": 5.7,
+          "sharpe": 2.94,
+          "pf": 1.8,
+          "gr_mo_pct": 83.6,
+          "worst_mo_pct": -3.03
+        },
+        "2x": {
+          "ret_pct": 82.6,
+          "mo_pct": 1.24,
+          "dd_pct": 7.5,
+          "calmar": 1.99,
+          "sharpe": 1.63,
+          "pf": 1.37,
+          "gr_mo_pct": 65.7,
+          "worst_mo_pct": -3.87
+        }
+      }
+    },
+    "V8_HRP_DEV": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 52.1,
+          "mo_pct": 1.45,
+          "dd_pct": 9.6,
+          "calmar": 1.82,
+          "sharpe": 1.33,
+          "pf": 1.68,
+          "gr_mo_pct": 72.2,
+          "worst_mo_pct": -7.49
+        },
+        "2x": {
+          "ret_pct": 21.9,
+          "mo_pct": 0.61,
+          "dd_pct": 13.0,
+          "calmar": 0.56,
+          "sharpe": 0.56,
+          "pf": 1.24,
+          "gr_mo_pct": 50.0,
+          "worst_mo_pct": -8.65
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 66.7,
+          "mo_pct": 2.19,
+          "dd_pct": 5.3,
+          "calmar": 4.94,
+          "sharpe": 2.12,
+          "pf": 2.01,
+          "gr_mo_pct": 71.0,
+          "worst_mo_pct": -2.8
+        },
+        "2x": {
+          "ret_pct": 41.8,
+          "mo_pct": 1.37,
+          "dd_pct": 9.3,
+          "calmar": 1.76,
+          "sharpe": 1.37,
+          "pf": 1.54,
+          "gr_mo_pct": 54.8,
+          "worst_mo_pct": -3.43
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 118.8,
+          "mo_pct": 1.79,
+          "dd_pct": 9.6,
+          "calmar": 2.24,
+          "sharpe": 1.68,
+          "pf": 1.83,
+          "gr_mo_pct": 71.6,
+          "worst_mo_pct": -7.49
+        },
+        "2x": {
+          "ret_pct": 63.7,
+          "mo_pct": 0.96,
+          "dd_pct": 13.0,
+          "calmar": 0.88,
+          "sharpe": 0.92,
+          "pf": 1.38,
+          "gr_mo_pct": 52.2,
+          "worst_mo_pct": -8.65
+        }
+      }
+    },
+    "V9_HRP_CLEAN10_DEV": {
+      "DEV (2021-2023)": {
+        "1x": {
+          "ret_pct": 54.2,
+          "mo_pct": 1.51,
+          "dd_pct": 6.8,
+          "calmar": 2.65,
+          "sharpe": 1.69,
+          "pf": 1.66,
+          "gr_mo_pct": 72.2,
+          "worst_mo_pct": -4.62
+        },
+        "2x": {
+          "ret_pct": 32.8,
+          "mo_pct": 0.91,
+          "dd_pct": 8.9,
+          "calmar": 1.23,
+          "sharpe": 1.03,
+          "pf": 1.35,
+          "gr_mo_pct": 66.7,
+          "worst_mo_pct": -5.48
+        }
+      },
+      "VAL (2024-Jul 2026)": {
+        "1x": {
+          "ret_pct": 68.6,
+          "mo_pct": 2.25,
+          "dd_pct": 5.4,
+          "calmar": 4.98,
+          "sharpe": 2.61,
+          "pf": 2.02,
+          "gr_mo_pct": 77.4,
+          "worst_mo_pct": -1.15
+        },
+        "2x": {
+          "ret_pct": 50.9,
+          "mo_pct": 1.67,
+          "dd_pct": 6.4,
+          "calmar": 3.15,
+          "sharpe": 1.99,
+          "pf": 1.67,
+          "gr_mo_pct": 71.0,
+          "worst_mo_pct": -1.48
+        }
+      },
+      "ALL (2021-Jul 2026)": {
+        "1x": {
+          "ret_pct": 122.7,
+          "mo_pct": 1.85,
+          "dd_pct": 6.8,
+          "calmar": 3.25,
+          "sharpe": 2.1,
+          "pf": 1.82,
+          "gr_mo_pct": 74.6,
+          "worst_mo_pct": -4.62
+        },
+        "2x": {
+          "ret_pct": 83.7,
+          "mo_pct": 1.26,
+          "dd_pct": 8.9,
+          "calmar": 1.7,
+          "sharpe": 1.46,
+          "pf": 1.5,
+          "gr_mo_pct": 68.7,
+          "worst_mo_pct": -5.48
+        }
+      }
+    }
+  },
+  "dev_fit_weights": {
+    "asset_eq": {
+      "ROFF_BR_S_z125_h5": 0.1448,
+      "H0_RISK_S_BR_2d": 0.1052,
+      "D90_5_NQ_Dip": 0.0894,
+      "S003_Apollo_NQ": 0.0974,
+      "S004_Turtle_3R": 0.0366,
+      "S005_ORB30_24h": 0.0266,
+      "S002_Gotobi_UJ_S": 0.0799,
+      "D90_2_Yen_BO": 0.0355,
+      "D90_3_Lon_BO_r30": 0.0494,
+      "D90_7_Yen_FR_nWed": 0.045,
+      "S001_TokyoCoil": 0.0403,
+      "D90_1_Gold_BO_H14": 0.0872,
+      "ROFF_AU_L_z125_h5": 0.1628
+    },
+    "hrp13": {
+      "S002_Gotobi_UJ_S": 0.0724,
+      "D90_2_Yen_BO": 0.0145,
+      "D90_3_Lon_BO_r30": 0.0223,
+      "D90_7_Yen_FR_nWed": 0.0222,
+      "D90_5_NQ_Dip": 0.0376,
+      "D90_1_Gold_BO_H14": 0.0625,
+      "ROFF_AU_L_z125_h5": 0.1758,
+      "ROFF_BR_S_z125_h5": 0.3251,
+      "H0_RISK_S_BR_2d": 0.1952,
+      "S001_TokyoCoil": 0.0148,
+      "S003_Apollo_NQ": 0.0446,
+      "S004_Turtle_3R": 0.0086,
+      "S005_ORB30_24h": 0.0044
+    },
+    "hrp10": {
+      "D90_2_Yen_BO": 0.0223,
+      "D90_3_Lon_BO_r30": 0.0422,
+      "D90_7_Yen_FR_nWed": 0.0327,
+      "D90_5_NQ_Dip": 0.0704,
+      "D90_1_Gold_BO_H14": 0.0964,
+      "ROFF_AU_L_z125_h5": 0.299,
+      "H0_RISK_S_BR_2d": 0.3147,
+      "S001_TokyoCoil": 0.0275,
+      "S003_Apollo_NQ": 0.0883,
+      "S005_ORB30_24h": 0.0064
+    }
+  }
+}
