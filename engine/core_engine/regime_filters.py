@@ -68,6 +68,30 @@ def compute_asset_regime(df_intraday: pd.DataFrame, target_idx: pd.DatetimeIndex
     path20 = c.diff().abs().rolling(20, min_periods=15).sum().replace(0.0, np.nan)
     er20 = (net20 / path20).clip(0.0, 1.0)
 
+    # Volatility term structure: short vs medium ATR (>1 expanding/shock, <1 compressing/coiling)
+    atr5 = tr.rolling(5, min_periods=4).mean()
+    atr20 = tr.rolling(20, min_periods=14).mean()
+    atr_ratio = atr5 / atr20.replace(0.0, np.nan)
+
+    # Pullback depth from 20-day high (in ATR14 units) & distance from SMA200 (in ATR14 units)
+    hh20 = h.rolling(20, min_periods=10).max()
+    dd20_atr = (hh20 - c) / atr14.replace(0.0, np.nan)
+    dist_sma200_atr = (c - sma200) / atr14.replace(0.0, np.nan)
+
+    # Prior completed day range relative to ATR14 (<0.7 narrow coil, >1.3 wide expansion)
+    prev_range_over_atr = (h - l) / atr14.replace(0.0, np.nan)
+
+    # Standard 14-day ADX (trend strength, direction-agnostic)
+    up_move = h.diff()
+    dn_move = -l.diff()
+    plus_dm = pd.Series(np.where((up_move > dn_move) & (up_move > 0), up_move, 0.0), index=d.index)
+    minus_dm = pd.Series(np.where((dn_move > up_move) & (dn_move > 0), dn_move, 0.0), index=d.index)
+    tr_s = tr.rolling(14, min_periods=10).mean().replace(0.0, np.nan)
+    plus_di = 100.0 * (plus_dm.rolling(14, min_periods=10).mean() / tr_s)
+    minus_di = 100.0 * (minus_dm.rolling(14, min_periods=10).mean() / tr_s)
+    dx = 100.0 * (plus_di - minus_di).abs() / (plus_di + minus_di).replace(0.0, np.nan)
+    adx14 = dx.rolling(14, min_periods=10).mean()
+
     feat = pd.DataFrame(
         {
             "close_prev": c.shift(1),
@@ -78,10 +102,16 @@ def compute_asset_regime(df_intraday: pd.DataFrame, target_idx: pd.DatetimeIndex
             "above_sma100": (c > sma100).shift(1),
             "above_sma200": (c > sma200).shift(1),
             "sma50_rising": (sma50 > sma50.shift(10)).shift(1),
+            "sma50_above_sma200": (sma50 > sma200).shift(1),
             "atr14": atr14.shift(1),
             "atr_pct": atr_pct.shift(1),
             "atr_pctile": atr_pctile.shift(1),
+            "atr_ratio": atr_ratio.shift(1),
             "er20": er20.shift(1),
+            "adx14": adx14.shift(1),
+            "dd20_atr": dd20_atr.shift(1),
+            "dist_sma200_atr": dist_sma200_atr.shift(1),
+            "prev_range_over_atr": prev_range_over_atr.shift(1),
             "ret20": (c / c.shift(20) - 1.0).shift(1),
             "ret60": (c / c.shift(60) - 1.0).shift(1),
         },

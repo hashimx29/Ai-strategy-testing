@@ -1,0 +1,10 @@
+{
+  "start_epoch": 1798574006.9111583,
+  "end_epoch": 1798577606.9111583,
+  "start_utc": "2026-12-29T19:53:26Z",
+  "target_end_utc": "2026-12-29T20:53:26Z",
+  "holdout_max": 3,
+  "holdout_reserved_emergency": 1,
+  "holdout_used": 0,
+  "holdout_log": []
+}
