@@ -1,0 +1,146 @@
+{
+  "rolling_12m": {
+    "1x": {
+      "n_days": 1659,
+      "pct_positive": 100.0,
+      "min_12m_pct": 11.78,
+      "p10_12m_pct": 15.44,
+      "med_12m_pct": 21.38,
+      "p90_12m_pct": 42.81,
+      "max_12m_pct": 51.13
+    },
+    "2x": {
+      "n_days": 1659,
+      "pct_positive": 100.0,
+      "min_12m_pct": 4.51,
+      "p10_12m_pct": 8.9,
+      "med_12m_pct": 16.38,
+      "p90_12m_pct": 36.54,
+      "max_12m_pct": 43.81
+    }
+  },
+  "asset_exposure_1x": {
+    "US100": {
+      "usd": 6629.0,
+      "pct_of_total": 45.8
+    },
+    "USDJPY": {
+      "usd": 3647.0,
+      "pct_of_total": 25.2
+    },
+    "XAUUSD": {
+      "usd": 3368.0,
+      "pct_of_total": 23.3
+    },
+    "BRENT": {
+      "usd": 439.0,
+      "pct_of_total": 3.0
+    },
+    "US30": {
+      "usd": 394.0,
+      "pct_of_total": 2.7
+    }
+  },
+  "leave_one_out_1x": {
+    "D90_2_Yen_BO": {
+      "ret_pct": 129.4,
+      "mo_pct": 1.95,
+      "dd_pct": 4.4,
+      "calmar": 5.32,
+      "sharpe": 2.45,
+      "pf": 2.23,
+      "gr_mo_pct": 79.1,
+      "worst_mo_pct": -3.65
+    },
+    "D90_3_Lon_BO_r30": {
+      "ret_pct": 129.2,
+      "mo_pct": 1.95,
+      "dd_pct": 4.4,
+      "calmar": 5.29,
+      "sharpe": 2.39,
+      "pf": 2.26,
+      "gr_mo_pct": 76.1,
+      "worst_mo_pct": -3.47
+    },
+    "S003_Apollo_NQ": {
+      "ret_pct": 129.8,
+      "mo_pct": 1.95,
+      "dd_pct": 5.1,
+      "calmar": 4.61,
+      "sharpe": 2.38,
+      "pf": 2.29,
+      "gr_mo_pct": 71.6,
+      "worst_mo_pct": -3.0
+    },
+    "D90_5_NQ_Dip": {
+      "ret_pct": 143.6,
+      "mo_pct": 2.16,
+      "dd_pct": 4.2,
+      "calmar": 6.19,
+      "sharpe": 2.58,
+      "pf": 2.22,
+      "gr_mo_pct": 79.1,
+      "worst_mo_pct": -3.72
+    },
+    "D90_1_Gold_BO_H14": {
+      "ret_pct": 123.6,
+      "mo_pct": 1.86,
+      "dd_pct": 4.8,
+      "calmar": 4.68,
+      "sharpe": 2.41,
+      "pf": 2.12,
+      "gr_mo_pct": 77.6,
+      "worst_mo_pct": -3.62
+    },
+    "ROFF_AU_L_z125_h5": {
+      "ret_pct": 129.9,
+      "mo_pct": 1.96,
+      "dd_pct": 4.2,
+      "calmar": 5.6,
+      "sharpe": 2.51,
+      "pf": 2.11,
+      "gr_mo_pct": 76.1,
+      "worst_mo_pct": -2.81
+    },
+    "H0_RISK_S_BR_2d": {
+      "ret_pct": 144.3,
+      "mo_pct": 2.17,
+      "dd_pct": 4.6,
+      "calmar": 5.66,
+      "sharpe": 2.59,
+      "pf": 2.26,
+      "gr_mo_pct": 82.1,
+      "worst_mo_pct": -3.84
+    },
+    "STR_YJ_U30_1d": {
+      "ret_pct": 143.2,
+      "mo_pct": 2.15,
+      "dd_pct": 4.9,
+      "calmar": 5.24,
+      "sharpe": 2.64,
+      "pf": 2.21,
+      "gr_mo_pct": 80.6,
+      "worst_mo_pct": -3.92
+    },
+    "BB_H2_US100": {
+      "ret_pct": 126.1,
+      "mo_pct": 1.9,
+      "dd_pct": 4.8,
+      "calmar": 4.72,
+      "sharpe": 2.52,
+      "pf": 2.23,
+      "gr_mo_pct": 74.6,
+      "worst_mo_pct": -4.04
+    },
+    "BB_H4_US100": {
+      "ret_pct": 133.8,
+      "mo_pct": 2.01,
+      "dd_pct": 5.1,
+      "calmar": 4.78,
+      "sharpe": 2.47,
+      "pf": 2.15,
+      "gr_mo_pct": 82.1,
+      "worst_mo_pct": -4.12
+    }
+  }
+}
