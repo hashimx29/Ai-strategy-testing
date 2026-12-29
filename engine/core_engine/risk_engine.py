@@ -276,8 +276,41 @@ class UnifiedRegimeRiskConfig:
     corr_low_thr: float = 0.30
     corr_throttled_mult: float = 0.40
 
+    # Optional v2 logical per-strategy regime layers (all default False for backward compatibility)
+    # 1) Long-only US100 swing/dip vol-regime scaling (S003_Apollo_NQ, D90_5_NQ_Dip):
+    #    avoid top-quartile panic vol crashes, scale up in calm bull trends.
+    use_nq_vol_regime: bool = False
+    nq_vol_high_pctile: float = 0.75
+    nq_vol_calm_pctile: float = 0.50
+    nq_vol_high_mult: float = 0.25
+    nq_vol_calm_mult: float = 1.50
+
+    # 2) Intraday US100 ORB trend-efficiency scaling (S005_ORB30_24h):
+    #    scale up out of noisy/choppy daily closes, scale down in smooth grinding trends.
+    use_s005_er_regime: bool = False
+    s005_er_thr: float = 0.30
+    s005_chop_mult: float = 1.25
+    s005_trend_mult: float = 0.50
+
+    # 3) USDJPY breakout trend-efficiency scaling (D90_2_Yen_BO, D90_3_Lon_BO_r30):
+    #    scale up when FX is trending cleanly, scale down in chop.
+    use_fx_bo_er_regime: bool = False
+    fx_bo_er_thr: float = 0.30
+    fx_bo_trend_mult: float = 1.50
+    fx_bo_chop_mult: float = 0.75
+
+    # 4) Risk-off Brent short efficiency guard (H0_RISK_S_BR_2d):
+    #    scale down during sustained directional equity trends.
+    use_brent_er_regime: bool = False
+    brent_er_thr: float = 0.30
+    brent_chop_mult: float = 1.00
+    brent_trend_mult: float = 0.50
+
+    # 5) Gold breakout aligned-bull scale-up (D90_1_Gold_BO_H14)
+    gold_prime_mult: float = 1.00
+
     # Hard cap
-    max_mult: float = 1.35
+    max_mult: float = 1.50
 
 
 class RegimeRiskEngine:
@@ -375,6 +408,52 @@ class RegimeRiskEngine:
                 s.loc[atrp.notna() & (atrp < cfg.fx_dead_atr_pctile)] = cfg.hostile_mult
                 s.loc[atrp.notna() & (atrp >= cfg.fx_active_atr_low) & (atrp <= cfg.fx_active_atr_high)] = cfg.prime_mult
                 m[col] = s
+
+            # --- Optional v2 logical per-strategy regime layers ---
+            if cfg.use_nq_vol_regime and col in ("S003_Apollo_NQ", "D90_5_NQ_Dip"):
+                r = regimes["US100"].reindex(idx, method="ffill")
+                atrp = r["atr_pctile"]
+                above_slow = r[cfg.trend_ma_col]
+                vm = pd.Series(1.0, index=idx, dtype=float)
+                vm.loc[atrp.notna() & (atrp >= cfg.nq_vol_high_pctile)] = cfg.nq_vol_high_mult
+                calm_bull = (
+                    atrp.notna()
+                    & (atrp < cfg.nq_vol_calm_pctile)
+                    & (above_slow.isna() | above_slow.fillna(False).astype(bool))
+                )
+                vm.loc[calm_bull] = cfg.nq_vol_calm_mult
+                m[col] = m[col] * vm
+
+            if cfg.gold_prime_mult != 1.0 and col == "D90_1_Gold_BO_H14":
+                r = regimes["XAUUSD"].reindex(idx, method="ffill")
+                above_slow = r[cfg.trend_ma_col]
+                above_fast = r[cfg.prime_ma_col]
+                gp = above_slow.notna() & above_slow.fillna(False).astype(bool) & above_fast.notna() & above_fast.fillna(False).astype(bool)
+                m.loc[gp, col] = m.loc[gp, col] * cfg.gold_prime_mult
+
+            if cfg.use_fx_bo_er_regime and col in ("D90_2_Yen_BO", "D90_3_Lon_BO_r30"):
+                r = regimes["USDJPY"].reindex(idx, method="ffill")
+                er = r["er20"]
+                fm = pd.Series(1.0, index=idx, dtype=float)
+                fm.loc[er.notna() & (er >= cfg.fx_bo_er_thr)] = cfg.fx_bo_trend_mult
+                fm.loc[er.notna() & (er < cfg.fx_bo_er_thr)] = cfg.fx_bo_chop_mult
+                m[col] = m[col] * fm
+
+            if cfg.use_s005_er_regime and col == "S005_ORB30_24h":
+                r = regimes["US100"].reindex(idx, method="ffill")
+                er = r["er20"]
+                sm = pd.Series(1.0, index=idx, dtype=float)
+                sm.loc[er.notna() & (er >= cfg.s005_er_thr)] = cfg.s005_trend_mult
+                sm.loc[er.notna() & (er < cfg.s005_er_thr)] = cfg.s005_chop_mult
+                m[col] = m[col] * sm
+
+            if cfg.use_brent_er_regime and col == "H0_RISK_S_BR_2d":
+                r = regimes["US100"].reindex(idx, method="ffill")
+                er = r["er20"]
+                bm = pd.Series(1.0, index=idx, dtype=float)
+                bm.loc[er.notna() & (er >= cfg.brent_er_thr)] = cfg.brent_trend_mult
+                bm.loc[er.notna() & (er < cfg.brent_er_thr)] = cfg.brent_chop_mult
+                m[col] = m[col] * bm
 
         return m
 
