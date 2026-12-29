@@ -41,3 +41,18 @@ All 27 sleeves were discovered and verified **strictly on `2018-01-01 .. 2021-12
 | `W1R_US30_t08_s15` | Anchor | LS | N | 47 | 2.08 | **1.95** | +6.1 | 8.9% | 74.4% | 4/4 | Optional Anchor: `US30` weekly extreme reversal swing (**6/6 plateau**) |
 | `S03_US100` | Anchor | L | N | 97 | 1.54 | **1.36** | +5.8 | 22.9% | 76.2% | 2/4 | Optional Anchor: `S03` Apollo RTH-D1 red-day stop-entry |
 | `DON20_BR` | Anchor | LS | N | 33 | 1.70 | **1.38** | +6.2 | 28.8% | 82.7% | 3/4 | Optional Anchor: Brent `20d` Donchian breakout |
+
+---
+
+## `WF_V3` Pre-Registered Addon (`commit 8785f16`, `+3` Zero-Swap `OUTD_FADE` Sleeves)
+- **Warmup Integrity Note:** `US100` `M15/H1` parquet starts `2018-01-01`, so `H0_STR_YJ_US100_2d`, `H0_S11_L_US100_4d`, and `S03_US100` have `0` trades in `2018` (strictly honest warmup, zero lookahead).
+- **Zero-Swap Outside-Day Exhaustion Fade (`OUTD_FADE`, `3/3` zero-leak proofs `PASS`, `0.0%` swap, `2`-sided):**
+
+| Sleeve | Bucket | Dir | `0-Swap` | `n` | `PF1` | **`PF2`** | `Net2` | `Fr1%` | `YP` | Exact Causal Rule |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `OUTD_US30_s10_h1` | ZeroSwap_Hyb | LS | Y | 104 | 1.53 | **1.43** | +8.3 | 13.4% | 4/4 | Prior D1 outside bar (`H>pH & L<pL`) → fade direction `07–20 UTC` flat (`SL 1.0*ATR`, **6/6 plateau**) |
+| `OUTD_XAUUSD_s10_h2` | ZeroSwap_Hyb | LS | Y | 203 | 1.38 | **1.19** | +7.6 | 32.1% | 2/4 | Same rule on Gold, `2` daily-flat sessions (`SL 1.0*ATR`, **6/6 plateau**) |
+| `OUTD_EURGBP_s10_h1` | ZeroSwap_Hyb | LS | Y | 93 | 1.51 | **1.23** | +4.5 | 33.3% | 3/4 | Same rule on `EURGBP`, `1` daily-flat session (`SL 1.0*ATR`, **3/3 `h1` plateau**) |
+
+- **`WF_V3_IV_27` (`DEV 2×`, `MAX yrDD2<=9.96%`):** `Raw2=+4.30%/m`, **`ShM2=+3.89%/m`**, **`ShG2=+3.28%/m`**, `1× ShM1=+5.24%/m`, `Sh2=+2.56`, **`DSR(N=1350)=0.993`**, **`Swap=18.4%`**, `4/4` WF folds+.
+- **`WF_V3_ZERO_SWAP_15` (`DEV 2×`, `0.0%` SWAP!):** `Raw2=+3.39%/m`, **`ShM2=+3.06%/m`**, `ShG2=+2.93%/m`, `1× ShM1=+4.19%/m`.
