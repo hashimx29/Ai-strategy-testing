@@ -1,0 +1,230 @@
+{
+  "WF_V2_EW_24": {
+    "FULL": {
+      "monthly_pct": 2.57,
+      "annual_pct": 30.9,
+      "max_dd_pct": 19.64,
+      "calmar": 1.57,
+      "months_pos_pct": 63.9,
+      "worst_month_pct": -15.05,
+      "worst_12m_pct": -16.35,
+      "pos_12m_windows_pct": 92.9
+    }
+  },
+  "WF_V2_IV_24": {
+    "FULL": {
+      "monthly_pct": 2.67,
+      "annual_pct": 32.1,
+      "max_dd_pct": 20.97,
+      "calmar": 1.53,
+      "months_pos_pct": 69.4,
+      "worst_month_pct": -13.47,
+      "worst_12m_pct": -10.35,
+      "pos_12m_windows_pct": 97.6
+    }
+  },
+  "WF_V2_IV_27": {
+    "FULL": {
+      "monthly_pct": 2.49,
+      "annual_pct": 29.9,
+      "max_dd_pct": 20.57,
+      "calmar": 1.45,
+      "months_pos_pct": 69.4,
+      "worst_month_pct": -12.34,
+      "worst_12m_pct": -10.44,
+      "pos_12m_windows_pct": 97.4
+    }
+  },
+  "WF_V2_BKTRP_24": {
+    "FULL": {
+      "monthly_pct": 2.74,
+      "annual_pct": 32.9,
+      "max_dd_pct": 26.61,
+      "calmar": 1.24,
+      "months_pos_pct": 69.4,
+      "worst_month_pct": -19.69,
+      "worst_12m_pct": -16.83,
+      "pos_12m_windows_pct": 96.1
+    }
+  },
+  "WF_V2_BKTRP_27": {
+    "FULL": {
+      "monthly_pct": 2.53,
+      "annual_pct": 30.4,
+      "max_dd_pct": 25.19,
+      "calmar": 1.21,
+      "months_pos_pct": 66.7,
+      "worst_month_pct": -17.4,
+      "worst_12m_pct": -15.24,
+      "pos_12m_windows_pct": 93.9
+    }
+  },
+  "WF_V2_ZERO_SWAP_12": {
+    "FULL": {
+      "monthly_pct": 2.33,
+      "annual_pct": 27.9,
+      "max_dd_pct": 15.13,
+      "calmar": 1.85,
+      "months_pos_pct": 65.3,
+      "worst_month_pct": -11.54,
+      "worst_12m_pct": 0.32,
+      "pos_12m_windows_pct": 100.0
+    }
+  },
+  "WF_V2_TWOSIDED_17": {
+    "FULL": {
+      "monthly_pct": 1.65,
+      "annual_pct": 19.8,
+      "max_dd_pct": 26.88,
+      "calmar": 0.74,
+      "months_pos_pct": 61.1,
+      "worst_month_pct": -21.21,
+      "worst_12m_pct": -19.06,
+      "pos_12m_windows_pct": 80.4
+    }
+  },
+  "WF_V2_NON_US100_19": {
+    "FULL": {
+      "monthly_pct": 1.51,
+      "annual_pct": 18.1,
+      "max_dd_pct": 27.29,
+      "calmar": 0.66,
+      "months_pos_pct": 56.9,
+      "worst_month_pct": -12.76,
+      "worst_12m_pct": -26.51,
+      "pos_12m_windows_pct": 81.2
+    }
+  },
+  "WF_V3_ZERO_SWAP_15": {
+    "FULL": {
+      "monthly_pct": 2.6,
+      "annual_pct": 31.2,
+      "max_dd_pct": 22.76,
+      "calmar": 1.37,
+      "months_pos_pct": 69.4,
+      "worst_month_pct": -16.87,
+      "worst_12m_pct": -13.39,
+      "pos_12m_windows_pct": 95.1
+    }
+  },
+  "WF_V3_EW_27": {
+    "FULL": {
+      "monthly_pct": 2.72,
+      "annual_pct": 32.7,
+      "max_dd_pct": 28.42,
+      "calmar": 1.15,
+      "months_pos_pct": 65.3,
+      "worst_month_pct": -18.91,
+      "worst_12m_pct": -26.84,
+      "pos_12m_windows_pct": 89.8
+    }
+  },
+  "WF_V3_IV_27": {
+    "FULL": {
+      "monthly_pct": 2.97,
+      "annual_pct": 35.6,
+      "max_dd_pct": 28.93,
+      "calmar": 1.23,
+      "months_pos_pct": 69.4,
+      "worst_month_pct": -18.07,
+      "worst_12m_pct": -19.74,
+      "pos_12m_windows_pct": 95.4
+    }
+  },
+  "WF_V3_NO_US100_22": {
+    "FULL": {
+      "monthly_pct": 1.8,
+      "annual_pct": 21.6,
+      "max_dd_pct": 44.56,
+      "calmar": 0.48,
+      "months_pos_pct": 55.6,
+      "worst_month_pct": -18.52,
+      "worst_12m_pct": -41.74,
+      "pos_12m_windows_pct": 84.6
+    }
+  },
+  "RS_IV_21": {
+    "FULL": {
+      "monthly_pct": 3.27,
+      "annual_pct": 39.2,
+      "max_dd_pct": 33.96,
+      "calmar": 1.15,
+      "months_pos_pct": 70.8,
+      "worst_month_pct": -20.8,
+      "worst_12m_pct": -19.88,
+      "pos_12m_windows_pct": 84.1
+    }
+  },
+  "RS_EW_21": {
+    "FULL": {
+      "monthly_pct": 2.88,
+      "annual_pct": 34.6,
+      "max_dd_pct": 43.88,
+      "calmar": 0.79,
+      "months_pos_pct": 61.1,
+      "worst_month_pct": -26.04,
+      "worst_12m_pct": -42.4,
+      "pos_12m_windows_pct": 79.9
+    }
+  },
+  "RS_ZSW_14": {
+    "FULL": {
+      "monthly_pct": 2.45,
+      "annual_pct": 29.4,
+      "max_dd_pct": 30.45,
+      "calmar": 0.97,
+      "months_pos_pct": 61.1,
+      "worst_month_pct": -19.33,
+      "worst_12m_pct": -28.08,
+      "pos_12m_windows_pct": 93.4
+    }
+  },
+  "RS_ZSW_IV_14": {
+    "FULL": {
+      "monthly_pct": 2.48,
+      "annual_pct": 29.8,
+      "max_dd_pct": 25.74,
+      "calmar": 1.16,
+      "months_pos_pct": 61.1,
+      "worst_month_pct": -15.17,
+      "worst_12m_pct": -16.66,
+      "pos_12m_windows_pct": 94.1
+    }
+  },
+  "RS_CH_IV_21": {
+    "FULL": {
+      "monthly_pct": 3.65,
+      "annual_pct": 43.8,
+      "max_dd_pct": 42.27,
+      "calmar": 1.04,
+      "months_pos_pct": 66.7,
+      "worst_month_pct": -25.87,
+      "worst_12m_pct": -25.06,
+      "pos_12m_windows_pct": 82.0
+    }
+  },
+  "RS_CH_EW_21": {
+    "FULL": {
+      "monthly_pct": 2.47,
+      "annual_pct": 29.7,
+      "max_dd_pct": 39.99,
+      "calmar": 0.74,
+      "months_pos_pct": 62.5,
+      "worst_month_pct": -23.79,
+      "worst_12m_pct": -38.66,
+      "pos_12m_windows_pct": 78.3
+    }
+  },
+  "RS_CH_ZSW_IV_14": {
+    "FULL": {
+      "monthly_pct": 2.86,
+      "annual_pct": 34.3,
+      "max_dd_pct": 34.54,
+      "calmar": 0.99,
+      "months_pos_pct": 65.3,
+      "worst_month_pct": -20.37,
+      "worst_12m_pct": -22.63,
+      "pos_12m_windows_pct": 93.3
+    }
+  }
+}
