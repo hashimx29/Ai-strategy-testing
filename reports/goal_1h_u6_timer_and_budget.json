@@ -5,7 +5,7 @@
   "target_end_utc": "2026-12-29T20:53:26Z",
   "holdout_max": 5,
   "holdout_reserved_emergency": 1,
-  "holdout_used": 4,
+  "holdout_used": 5,
   "holdout_log": [
     {
       "try": 1,
@@ -30,6 +30,12 @@
       "utc": "2026-12-29T20:18:11Z",
       "script": "w134_u6_final_production_report_2018_2026.py",
       "purpose": "Checkpoint 4 (4/5): final production RegimeRiskEngine.apply_trades() report comparing U4, U5, U6_CORE8, U6_9_HSTR_2d, U6_9_HSTR_1d"
+    },
+    {
+      "try": 5,
+      "utc": "2026-12-29T20:25:58Z",
+      "script": "w138_clean_truth_final_2018_2026.py",
+      "purpose": "Checkpoint 5 (5/5): 100% zero-lookahead truth after fixing S005 sess24 bug"
     }
   ],
   "bonus_trials_granted": 2

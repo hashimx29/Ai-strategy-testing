@@ -1,0 +1,44 @@
+{
+  "S005_BUGGY_SESS24": {
+    "pass": false,
+    "n_base": 264,
+    "n_mut": 265,
+    "diffs": 1
+  },
+  "S005_CAUSAL_RTH": {
+    "pass": true,
+    "n_base": 249,
+    "n_mut": 249,
+    "diffs": 0
+  },
+  "S003_Apollo_NQ": {
+    "pass": true,
+    "n_base": 59,
+    "n_mut": 59,
+    "diffs": 0
+  },
+  "D90_5_NQ_Dip": {
+    "pass": true,
+    "n_base": 22,
+    "n_mut": 22,
+    "diffs": 0
+  },
+  "D90_1_Gold_BO_H4": {
+    "pass": true,
+    "n_base": 15,
+    "n_mut": 15,
+    "diffs": 0
+  },
+  "D90_2_Yen_BO_H2": {
+    "pass": true,
+    "n_base": 29,
+    "n_mut": 29,
+    "diffs": 0
+  },
+  "D90_3_Lon_BO_r30": {
+    "pass": true,
+    "n_base": 21,
+    "n_mut": 21,
+    "diffs": 0
+  }
+}
