@@ -306,6 +306,10 @@ class RegimeRiskEngine:
         "D90_1_Gold_BO_H14": "XAUUSD",
         "D90_2_Yen_BO": "USDJPY",
     }
+    TREND_SHORT_ASSET = {
+        "D90_1_Gold_BO_SHORT": "XAUUSD",
+        "D90_2_Yen_BO_SHORT": "USDJPY",
+    }
     VOL_FX_ASSET = {
         "D90_7_Yen_FR_nWed": "USDJPY",
     }
@@ -341,6 +345,28 @@ class RegimeRiskEngine:
                     & (atrp <= cfg.prime_atr_high)
                 )
                 s.loc[is_prime] = cfg.prime_mult
+                m[col] = s
+
+            elif col in self.TREND_SHORT_ASSET:
+                # Exact symmetric bear-market mirror: 0x in bull, 1x in bear, 1.25x in prime bear
+                r = regimes[self.TREND_SHORT_ASSET[col]].reindex(idx, method="ffill")
+                above_slow = r[cfg.trend_ma_col]
+                above_fast = r[cfg.prime_ma_col]
+                atrp = r["atr_pctile"]
+
+                s = pd.Series(cfg.hostile_mult, index=idx, dtype=float)
+                valid_slow = above_slow.notna()
+                is_bear = valid_slow & (~above_slow.fillna(True).astype(bool))
+                s.loc[is_bear] = cfg.neutral_mult
+
+                is_prime_bear = (
+                    is_bear
+                    & above_fast.notna()
+                    & (~above_fast.fillna(True).astype(bool))
+                    & (atrp >= cfg.prime_atr_low)
+                    & (atrp <= cfg.prime_atr_high)
+                )
+                s.loc[is_prime_bear] = cfg.prime_mult
                 m[col] = s
 
             elif col in self.VOL_FX_ASSET:
