@@ -1,0 +1,493 @@
+{
+  "corr_mean_h1": 0.013,
+  "corr_mean_h2": 0.051,
+  "n_corr_shifts_ge_055": 31,
+  "top_shifts": [
+    [
+      "EOMR_EURGBP_l18_h2",
+      "S004_XAUUSD_l10_r25",
+      0.53,
+      -0.42,
+      -0.95
+    ],
+    [
+      "TTUE_LS_US30",
+      "GRVR_BR_S_12_h7",
+      -0.63,
+      0.27,
+      0.9
+    ],
+    [
+      "H0W1_USDJPY_t10",
+      "ROFF_BR_S_z125_h5",
+      -0.34,
+      0.49,
+      0.83
+    ],
+    [
+      "H0W1_USDJPY_t10",
+      "H0_RISK_S_BR_2d",
+      -0.31,
+      0.51,
+      0.82
+    ],
+    [
+      "GRVR_EU_S_11_h5",
+      "S004_XAUUSD_l10_r25",
+      0.46,
+      -0.35,
+      -0.82
+    ],
+    [
+      "GRVR_BR_S_12_h7",
+      "EOMR_EURGBP_l18_h2",
+      0.34,
+      -0.44,
+      -0.78
+    ],
+    [
+      "ROFF_BR_S_z125_h5",
+      "EOMR_EURGBP_l18_h2",
+      0.35,
+      -0.41,
+      -0.77
+    ],
+    [
+      "ROFF_AU_L_z125_h5",
+      "EOMR_EURGBP_l18_h2",
+      0.27,
+      -0.49,
+      -0.76
+    ],
+    [
+      "ROFF_AU_L_z125_h5",
+      "ROFF_BR_S_z125_h5",
+      0.61,
+      -0.12,
+      -0.73
+    ],
+    [
+      "ROFF_BR_S_z125_h5",
+      "EOMR_EURUSD_l18_h2",
+      -0.29,
+      0.44,
+      0.73
+    ]
+  ],
+  "portfolio_stats": {
+    "WF_V2_EW_24": {
+      "mo_p10": -3.32,
+      "mo_p50": 2.28,
+      "mo_p90": 10.15,
+      "worst_mo": -6.14,
+      "best_mo": 19.8,
+      "max_consec_loss_mo": 2,
+      "max_consec_loss_days": 5,
+      "ext_slip_05_shM2": 2.323,
+      "ext_slip_10_shM2": 1.54
+    },
+    "WF_V2_IV_24": {
+      "mo_p10": -1.65,
+      "mo_p50": 2.52,
+      "mo_p90": 9.96,
+      "worst_mo": -4.02,
+      "best_mo": 22.45,
+      "max_consec_loss_mo": 2,
+      "max_consec_loss_days": 5,
+      "ext_slip_05_shM2": 2.691,
+      "ext_slip_10_shM2": 2.057
+    },
+    "WF_V2_BKTRP_24": {
+      "mo_p10": -2.19,
+      "mo_p50": 2.52,
+      "mo_p90": 11.5,
+      "worst_mo": -6.94,
+      "best_mo": 22.3,
+      "max_consec_loss_mo": 2,
+      "max_consec_loss_days": 5,
+      "ext_slip_05_shM2": 2.914,
+      "ext_slip_10_shM2": 2.211
+    },
+    "WF_V2_IV_27": {
+      "mo_p10": -0.81,
+      "mo_p50": 2.5,
+      "mo_p90": 8.37,
+      "worst_mo": -3.62,
+      "best_mo": 18.52,
+      "max_consec_loss_mo": 2,
+      "max_consec_loss_days": 5,
+      "ext_slip_05_shM2": 2.609,
+      "ext_slip_10_shM2": 2.039
+    },
+    "WF_V2_ZERO_SWAP_12": {
+      "mo_p10": -3.98,
+      "mo_p50": 2.49,
+      "mo_p90": 9.39,
+      "worst_mo": -7.59,
+      "best_mo": 17.66,
+      "max_consec_loss_mo": 4,
+      "max_consec_loss_days": 5,
+      "ext_slip_05_shM2": 1.713,
+      "ext_slip_10_shM2": 1.088
+    }
+  },
+  "sleeve_profiles": [
+    {
+      "sleeve": "ZAR_NY_US100",
+      "n_tot": 379,
+      "trades_per_yr": 94.8,
+      "avg_hold_hrs": 3.7,
+      "yr_counts": [
+        68,
+        106,
+        110,
+        95
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "S10_NY30_US100_b60",
+      "n_tot": 153,
+      "trades_per_yr": 38.2,
+      "avg_hold_hrs": 5.1,
+      "yr_counts": [
+        24,
+        47,
+        41,
+        41
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "S10_NY60_US30_b70",
+      "n_tot": 125,
+      "trades_per_yr": 31.2,
+      "avg_hold_hrs": 5.1,
+      "yr_counts": [
+        45,
+        28,
+        24,
+        28
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "TTUE_LS_US100",
+      "n_tot": 51,
+      "trades_per_yr": 12.8,
+      "avg_hold_hrs": 6.2,
+      "yr_counts": [
+        9,
+        15,
+        13,
+        14
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "TTUE_LS_US30",
+      "n_tot": 62,
+      "trades_per_yr": 15.5,
+      "avg_hold_hrs": 6.4,
+      "yr_counts": [
+        25,
+        14,
+        17,
+        6
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "H0W1_US30_t10",
+      "n_tot": 152,
+      "trades_per_yr": 38.0,
+      "avg_hold_hrs": 6.3,
+      "yr_counts": [
+        62,
+        20,
+        26,
+        44
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "H0W1_USDJPY_t10",
+      "n_tot": 114,
+      "trades_per_yr": 28.5,
+      "avg_hold_hrs": 12.8,
+      "yr_counts": [
+        29,
+        20,
+        45,
+        20
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "H0W1_XAUUSD_t10",
+      "n_tot": 106,
+      "trades_per_yr": 26.5,
+      "avg_hold_hrs": 12.7,
+      "yr_counts": [
+        5,
+        29,
+        57,
+        15
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "H0_STR_YJ_US100_2d",
+      "n_tot": 58,
+      "trades_per_yr": 14.5,
+      "avg_hold_hrs": 6.2,
+      "yr_counts": [
+        0,
+        25,
+        27,
+        6
+      ],
+      "zero_yrs": [
+        2018
+      ]
+    },
+    {
+      "sleeve": "H0_STR_YJ_US30_2d",
+      "n_tot": 70,
+      "trades_per_yr": 17.5,
+      "avg_hold_hrs": 6.2,
+      "yr_counts": [
+        19,
+        25,
+        22,
+        4
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "H0_S11_L_US100_4d",
+      "n_tot": 364,
+      "trades_per_yr": 91.0,
+      "avg_hold_hrs": 6.2,
+      "yr_counts": [
+        0,
+        116,
+        110,
+        138
+      ],
+      "zero_yrs": [
+        2018
+      ]
+    },
+    {
+      "sleeve": "ROFF_AU_L_z125_h5",
+      "n_tot": 20,
+      "trades_per_yr": 5.0,
+      "avg_hold_hrs": 157.2,
+      "yr_counts": [
+        6,
+        4,
+        8,
+        2
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "ROFF_BR_S_z125_h5",
+      "n_tot": 22,
+      "trades_per_yr": 5.5,
+      "avg_hold_hrs": 169.1,
+      "yr_counts": [
+        9,
+        4,
+        7,
+        2
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "H0_RISK_S_BR_2d",
+      "n_tot": 94,
+      "trades_per_yr": 23.5,
+      "avg_hold_hrs": 12.4,
+      "yr_counts": [
+        38,
+        14,
+        33,
+        9
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "GRVR_BR_S_12_h7",
+      "n_tot": 26,
+      "trades_per_yr": 6.5,
+      "avg_hold_hrs": 230.8,
+      "yr_counts": [
+        8,
+        6,
+        8,
+        4
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "GRVR_EU_S_11_h5",
+      "n_tot": 37,
+      "trades_per_yr": 9.2,
+      "avg_hold_hrs": 162.8,
+      "yr_counts": [
+        10,
+        9,
+        12,
+        6
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "GRVR_UJ_L_11_h5",
+      "n_tot": 37,
+      "trades_per_yr": 9.2,
+      "avg_hold_hrs": 158.3,
+      "yr_counts": [
+        11,
+        9,
+        11,
+        6
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "EOMR_EURGBP_l18_h2",
+      "n_tot": 47,
+      "trades_per_yr": 11.8,
+      "avg_hold_hrs": 79.1,
+      "yr_counts": [
+        11,
+        12,
+        12,
+        12
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "EOMR_EURUSD_l18_h2",
+      "n_tot": 47,
+      "trades_per_yr": 11.8,
+      "avg_hold_hrs": 78.1,
+      "yr_counts": [
+        11,
+        12,
+        12,
+        12
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "S004_EURGBP_l10_r25",
+      "n_tot": 118,
+      "trades_per_yr": 29.5,
+      "avg_hold_hrs": 88.1,
+      "yr_counts": [
+        28,
+        28,
+        31,
+        31
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "RYS_SH_UJ_L_5d",
+      "n_tot": 49,
+      "trades_per_yr": 12.2,
+      "avg_hold_hrs": 158.7,
+      "yr_counts": [
+        11,
+        15,
+        12,
+        11
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "S004_XAUUSD_l10_r25",
+      "n_tot": 101,
+      "trades_per_yr": 25.2,
+      "avg_hold_hrs": 100.6,
+      "yr_counts": [
+        24,
+        25,
+        20,
+        32
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "SRB_AU_60_08",
+      "n_tot": 52,
+      "trades_per_yr": 13.0,
+      "avg_hold_hrs": 158.3,
+      "yr_counts": [
+        5,
+        15,
+        15,
+        17
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "TOM_XAUUSD",
+      "n_tot": 47,
+      "trades_per_yr": 11.8,
+      "avg_hold_hrs": 139.9,
+      "yr_counts": [
+        11,
+        12,
+        12,
+        12
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "W1R_US30_t08_s15",
+      "n_tot": 47,
+      "trades_per_yr": 11.8,
+      "avg_hold_hrs": 96.0,
+      "yr_counts": [
+        16,
+        5,
+        14,
+        12
+      ],
+      "zero_yrs": []
+    },
+    {
+      "sleeve": "S03_US100",
+      "n_tot": 97,
+      "trades_per_yr": 24.2,
+      "avg_hold_hrs": 91.8,
+      "yr_counts": [
+        0,
+        33,
+        33,
+        31
+      ],
+      "zero_yrs": [
+        2018
+      ]
+    },
+    {
+      "sleeve": "DON20_BR",
+      "n_tot": 33,
+      "trades_per_yr": 8.2,
+      "avg_hold_hrs": 759.3,
+      "yr_counts": [
+        8,
+        7,
+        8,
+        10
+      ],
+      "zero_yrs": []
+    }
+  ]
+}
