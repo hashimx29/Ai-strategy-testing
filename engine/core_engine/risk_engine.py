@@ -241,3 +241,149 @@ class RiskEngine:
                     out[t, i] = cfg.corr_throttled_mult
 
         return pd.DataFrame(out, index=raw_df.index, columns=cols)
+
+
+@dataclass(frozen=True)
+class UnifiedRegimeRiskConfig:
+    """Single unified config for RegimeRiskEngine (both scale-UP and scale-DOWN)."""
+
+    # Uniform textbook market-regime trend parameters (NOT tuned per sleeve)
+    trend_ma_col: str = "above_sma100"
+    prime_ma_col: str = "above_sma50"
+    prime_atr_low: float = 0.25
+    prime_atr_high: float = 0.85
+
+    # Volatility gate for FX pivot sleeve
+    fx_dead_atr_pctile: float = 0.20
+    fx_active_atr_low: float = 0.50
+    fx_active_atr_high: float = 0.90
+
+    # Symmetric regime multipliers
+    hostile_mult: float = 0.00   # scale DOWN / step aside in hostile regimes
+    neutral_mult: float = 1.00   # baseline size in normal regimes
+    prime_mult: float = 1.25     # scale UP in confirmed aligned strong regimes
+
+    # Portfolio-wide safety valve (lagged static-base DD throttle + hysteresis)
+    base_capital: float = 10000.0
+    use_dd_throttle: bool = True
+    dd_tiers: tuple[tuple[float, float], ...] = ((1.5, 0.70), (3.0, 0.45), (5.0, 0.25))
+    dd_hysteresis_pct: float = 0.35
+
+    # Ghost-tracked correlation redundancy guard
+    use_corr_guard: bool = True
+    corr_lookback: int = 63
+    corr_high_thr: float = 0.45
+    corr_low_thr: float = 0.30
+    corr_throttled_mult: float = 0.40
+
+    # Hard cap
+    max_mult: float = 1.35
+
+
+class RegimeRiskEngine:
+    """ONE unified, strictly causal Risk Engine with BOTH scale-UP and scale-DOWN.
+
+    Combines:
+      1. Ex-ante per-strategy market-regime scaling ("why / how / when"):
+         - Long-only trend/dip sleeves (S003, D90_5, D90_1, D90_2):
+             hostile (close < SMA100)            -> 0.00x (step aside)
+             neutral (close >= SMA100)           -> 1.00x
+             prime   (>= SMA100 & >= SMA50 &
+                      healthy ATR [0.25, 0.85])  -> 1.25x (scale up)
+         - Volatility-sensitive FX pivot sleeve (D90_7_Yen_FR_nWed):
+             hostile (ATR_pctile < 0.20)         -> 0.00x (dead/cost-eaten)
+             neutral (0.20 <= ATR_pctile < 0.50) -> 1.00x
+             prime   (0.50 <= ATR_pctile <= 0.90)-> 1.25x (active healthy range)
+         - Already-conditioned / crisis sleeves (S005, D90_3, ROFF_AU, H0_RISK_BR):
+             1.00x base (avoid over-filtering).
+      2. Portfolio-wide smooth lagged DD throttle with hysteresis (protects in unseen crashes).
+      3. Ghost-tracked pairwise correlation guard (throttles lower-Calmar redundant sleeve).
+    """
+
+    TREND_LONG_ASSET = {
+        "S003_Apollo_NQ": "US100",
+        "D90_5_NQ_Dip": "US100",
+        "D90_1_Gold_BO_H14": "XAUUSD",
+        "D90_2_Yen_BO": "USDJPY",
+    }
+    VOL_FX_ASSET = {
+        "D90_7_Yen_FR_nWed": "USDJPY",
+    }
+
+    def __init__(self, cfg: UnifiedRegimeRiskConfig | None = None):
+        self.cfg = cfg or UnifiedRegimeRiskConfig()
+
+    def _compute_regime_mults(
+        self,
+        cols: list[str],
+        idx: pd.DatetimeIndex,
+        regimes: dict[str, pd.DataFrame],
+    ) -> pd.DataFrame:
+        cfg = self.cfg
+        m = pd.DataFrame(cfg.neutral_mult, index=idx, columns=cols, dtype=float)
+
+        for col in cols:
+            if col in self.TREND_LONG_ASSET:
+                r = regimes[self.TREND_LONG_ASSET[col]].reindex(idx, method="ffill")
+                above_slow = r[cfg.trend_ma_col]
+                above_fast = r[cfg.prime_ma_col]
+                atrp = r["atr_pctile"]
+
+                s = pd.Series(cfg.neutral_mult, index=idx, dtype=float)
+                valid_slow = above_slow.notna()
+                s.loc[valid_slow & (~above_slow.fillna(True).astype(bool))] = cfg.hostile_mult
+
+                is_prime = (
+                    valid_slow
+                    & above_slow.fillna(False).astype(bool)
+                    & above_fast.fillna(False).astype(bool)
+                    & (atrp >= cfg.prime_atr_low)
+                    & (atrp <= cfg.prime_atr_high)
+                )
+                s.loc[is_prime] = cfg.prime_mult
+                m[col] = s
+
+            elif col in self.VOL_FX_ASSET:
+                r = regimes[self.VOL_FX_ASSET[col]].reindex(idx, method="ffill")
+                atrp = r["atr_pctile"]
+                s = pd.Series(cfg.neutral_mult, index=idx, dtype=float)
+                s.loc[atrp.notna() & (atrp < cfg.fx_dead_atr_pctile)] = cfg.hostile_mult
+                s.loc[atrp.notna() & (atrp >= cfg.fx_active_atr_low) & (atrp <= cfg.fx_active_atr_high)] = cfg.prime_mult
+                m[col] = s
+
+        return m
+
+    def apply(
+        self,
+        raw_df: pd.DataFrame,
+        regimes: dict[str, pd.DataFrame],
+    ) -> tuple[pd.Series, pd.DataFrame]:
+        """Apply unified causal scale-UP/scale-DOWN Risk Engine. Returns (scaled_daily, mult_df)."""
+        cfg = self.cfg
+        cols = list(raw_df.columns)
+        idx = raw_df.index
+
+        regime_mult = self._compute_regime_mults(cols, idx, regimes)
+
+        # Layer 2 & 3 applied strictly causally via RiskEngine
+        overlay_cfg = RiskEngineConfig(
+            min_mult=0.0,
+            max_mult=cfg.max_mult,
+            use_port_dd_throttle=cfg.use_dd_throttle,
+            base_capital=cfg.base_capital,
+            dd_tiers=cfg.dd_tiers,
+            dd_hysteresis_pct=cfg.dd_hysteresis_pct,
+            use_corr_throttle=cfg.use_corr_guard,
+            corr_lookback=cfg.corr_lookback,
+            corr_high_thr=cfg.corr_high_thr,
+            corr_low_thr=cfg.corr_low_thr,
+            corr_throttled_mult=cfg.corr_throttled_mult,
+        )
+        overlay_eng = RiskEngine(overlay_cfg)
+        # Apply overlays on regime-gated PnL so DD/corr reflect real live exposure
+        gated_df = raw_df * regime_mult
+        overlay_mult = overlay_eng.compute_multipliers(gated_df)
+        final_mult = (regime_mult * overlay_mult).clip(lower=0.0, upper=cfg.max_mult)
+        scaled = (raw_df * final_mult).sum(axis=1)
+        return scaled, final_mult
+
