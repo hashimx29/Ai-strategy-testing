@@ -1,0 +1,342 @@
+{
+  "period": "2021-01-01..2026-07-16",
+  "holdout_locked": "2018-2020",
+  "1x": {
+    "OLD_LOCKED_14 (W86)": {
+      "name": "OLD_LOCKED_14 (W86)",
+      "ret_pct": 184.3,
+      "mo_pct": 2.77,
+      "dd_pct": 4.2,
+      "calmar": 8.0,
+      "sharpe": 3.61,
+      "pf": 1.79,
+      "gr_mo_pct": 83.6,
+      "worst_mo_pct": -3.12,
+      "no_top3_mo_pct": 2.46,
+      "by_year": {
+        "2021": {
+          "ret_pct": 28.9,
+          "mo_pct": 2.41
+        },
+        "2022": {
+          "ret_pct": 42.7,
+          "mo_pct": 3.55
+        },
+        "2023": {
+          "ret_pct": 29.3,
+          "mo_pct": 2.44
+        },
+        "2024": {
+          "ret_pct": 40.9,
+          "mo_pct": 3.41
+        },
+        "2025": {
+          "ret_pct": 32.2,
+          "mo_pct": 2.68
+        },
+        "2026": {
+          "ret_pct": 10.3,
+          "mo_pct": 1.58
+        }
+      }
+    },
+    "NEW_LOCKED_14_V2 (S02 both)": {
+      "name": "NEW_LOCKED_14_V2 (S02 both)",
+      "ret_pct": 180.2,
+      "mo_pct": 2.71,
+      "dd_pct": 4.2,
+      "calmar": 7.83,
+      "sharpe": 3.74,
+      "pf": 1.82,
+      "gr_mo_pct": 82.1,
+      "worst_mo_pct": -3.72,
+      "no_top3_mo_pct": 2.43,
+      "by_year": {
+        "2021": {
+          "ret_pct": 30.9,
+          "mo_pct": 2.58
+        },
+        "2022": {
+          "ret_pct": 44.4,
+          "mo_pct": 3.7
+        },
+        "2023": {
+          "ret_pct": 28.0,
+          "mo_pct": 2.34
+        },
+        "2024": {
+          "ret_pct": 37.6,
+          "mo_pct": 3.13
+        },
+        "2025": {
+          "ret_pct": 30.2,
+          "mo_pct": 2.52
+        },
+        "2026": {
+          "ret_pct": 9.1,
+          "mo_pct": 1.39
+        }
+      }
+    },
+    "NEW_LOCKED_14_V2 (S02 short)": {
+      "name": "NEW_LOCKED_14_V2 (S02 short)",
+      "ret_pct": 174.8,
+      "mo_pct": 2.63,
+      "dd_pct": 3.5,
+      "calmar": 8.98,
+      "sharpe": 3.97,
+      "pf": 1.86,
+      "gr_mo_pct": 86.6,
+      "worst_mo_pct": -1.71,
+      "no_top3_mo_pct": 2.35,
+      "by_year": {
+        "2021": {
+          "ret_pct": 28.1,
+          "mo_pct": 2.35
+        },
+        "2022": {
+          "ret_pct": 38.7,
+          "mo_pct": 3.23
+        },
+        "2023": {
+          "ret_pct": 29.1,
+          "mo_pct": 2.42
+        },
+        "2024": {
+          "ret_pct": 40.0,
+          "mo_pct": 3.34
+        },
+        "2025": {
+          "ret_pct": 31.1,
+          "mo_pct": 2.59
+        },
+        "2026": {
+          "ret_pct": 7.8,
+          "mo_pct": 1.19
+        }
+      }
+    },
+    "NEW_LOCKED_13 (no S014a)": {
+      "name": "NEW_LOCKED_13 (no S014a)",
+      "ret_pct": 173.2,
+      "mo_pct": 2.61,
+      "dd_pct": 3.6,
+      "calmar": 8.6,
+      "sharpe": 3.93,
+      "pf": 1.86,
+      "gr_mo_pct": 88.1,
+      "worst_mo_pct": -1.81,
+      "no_top3_mo_pct": 2.32,
+      "by_year": {
+        "2021": {
+          "ret_pct": 28.1,
+          "mo_pct": 2.34
+        },
+        "2022": {
+          "ret_pct": 38.8,
+          "mo_pct": 3.23
+        },
+        "2023": {
+          "ret_pct": 29.7,
+          "mo_pct": 2.47
+        },
+        "2024": {
+          "ret_pct": 39.7,
+          "mo_pct": 3.31
+        },
+        "2025": {
+          "ret_pct": 31.0,
+          "mo_pct": 2.58
+        },
+        "2026": {
+          "ret_pct": 6.0,
+          "mo_pct": 0.91
+        }
+      }
+    }
+  },
+  "2x": {
+    "OLD_LOCKED_14 (W86)": {
+      "name": "OLD_LOCKED_14 (W86)",
+      "ret_pct": 109.6,
+      "mo_pct": 1.65,
+      "dd_pct": 8.0,
+      "calmar": 2.47,
+      "sharpe": 2.13,
+      "pf": 1.41,
+      "gr_mo_pct": 70.1,
+      "worst_mo_pct": -4.4,
+      "no_top3_mo_pct": 1.35,
+      "by_year": {
+        "2021": {
+          "ret_pct": 12.0,
+          "mo_pct": 1.0
+        },
+        "2022": {
+          "ret_pct": 30.2,
+          "mo_pct": 2.51
+        },
+        "2023": {
+          "ret_pct": 14.8,
+          "mo_pct": 1.23
+        },
+        "2024": {
+          "ret_pct": 27.4,
+          "mo_pct": 2.28
+        },
+        "2025": {
+          "ret_pct": 21.6,
+          "mo_pct": 1.8
+        },
+        "2026": {
+          "ret_pct": 3.7,
+          "mo_pct": 0.56
+        }
+      }
+    },
+    "NEW_LOCKED_14_V2 (S02 both)": {
+      "name": "NEW_LOCKED_14_V2 (S02 both)",
+      "ret_pct": 121.8,
+      "mo_pct": 1.83,
+      "dd_pct": 6.6,
+      "calmar": 3.36,
+      "sharpe": 2.53,
+      "pf": 1.49,
+      "gr_mo_pct": 73.1,
+      "worst_mo_pct": -4.76,
+      "no_top3_mo_pct": 1.57,
+      "by_year": {
+        "2021": {
+          "ret_pct": 19.5,
+          "mo_pct": 1.63
+        },
+        "2022": {
+          "ret_pct": 34.4,
+          "mo_pct": 2.87
+        },
+        "2023": {
+          "ret_pct": 16.8,
+          "mo_pct": 1.4
+        },
+        "2024": {
+          "ret_pct": 26.6,
+          "mo_pct": 2.22
+        },
+        "2025": {
+          "ret_pct": 20.7,
+          "mo_pct": 1.73
+        },
+        "2026": {
+          "ret_pct": 3.8,
+          "mo_pct": 0.58
+        }
+      }
+    },
+    "NEW_LOCKED_14_V2 (S02 short)": {
+      "name": "NEW_LOCKED_14_V2 (S02 short)",
+      "ret_pct": 128.0,
+      "mo_pct": 1.93,
+      "dd_pct": 5.0,
+      "calmar": 4.65,
+      "sharpe": 2.92,
+      "pf": 1.57,
+      "gr_mo_pct": 73.1,
+      "worst_mo_pct": -2.57,
+      "no_top3_mo_pct": 1.66,
+      "by_year": {
+        "2021": {
+          "ret_pct": 19.0,
+          "mo_pct": 1.59
+        },
+        "2022": {
+          "ret_pct": 30.9,
+          "mo_pct": 2.58
+        },
+        "2023": {
+          "ret_pct": 19.9,
+          "mo_pct": 1.66
+        },
+        "2024": {
+          "ret_pct": 31.0,
+          "mo_pct": 2.59
+        },
+        "2025": {
+          "ret_pct": 23.6,
+          "mo_pct": 1.96
+        },
+        "2026": {
+          "ret_pct": 3.5,
+          "mo_pct": 0.54
+        }
+      }
+    },
+    "NEW_LOCKED_13 (no S014a)": {
+      "name": "NEW_LOCKED_13 (no S014a)",
+      "ret_pct": 128.5,
+      "mo_pct": 1.94,
+      "dd_pct": 4.9,
+      "calmar": 4.77,
+      "sharpe": 2.94,
+      "pf": 1.58,
+      "gr_mo_pct": 74.6,
+      "worst_mo_pct": -2.62,
+      "no_top3_mo_pct": 1.66,
+      "by_year": {
+        "2021": {
+          "ret_pct": 19.4,
+          "mo_pct": 1.62
+        },
+        "2022": {
+          "ret_pct": 31.3,
+          "mo_pct": 2.61
+        },
+        "2023": {
+          "ret_pct": 20.8,
+          "mo_pct": 1.73
+        },
+        "2024": {
+          "ret_pct": 31.2,
+          "mo_pct": 2.6
+        },
+        "2025": {
+          "ret_pct": 23.9,
+          "mo_pct": 1.99
+        },
+        "2026": {
+          "ret_pct": 1.8,
+          "mo_pct": 0.28
+        }
+      }
+    }
+  },
+  "fees_1x": {
+    "OLD_LOCKED_14 (W86)": {
+      "gross_usd": 25894.0,
+      "fee_usd": 7466.0,
+      "fee_pct_of_gross": 28.8,
+      "net1_usd": 18428.0,
+      "net2_usd": 10963.0
+    },
+    "NEW_LOCKED_14_V2 (S02 both)": {
+      "gross_usd": 23856.0,
+      "fee_usd": 5837.0,
+      "fee_pct_of_gross": 24.5,
+      "net1_usd": 18019.0,
+      "net2_usd": 12181.0
+    },
+    "NEW_LOCKED_14_V2 (S02 short)": {
+      "gross_usd": 22171.0,
+      "fee_usd": 4688.0,
+      "fee_pct_of_gross": 21.1,
+      "net1_usd": 17483.0,
+      "net2_usd": 12795.0
+    },
+    "NEW_LOCKED_13 (no S014a)": {
+      "gross_usd": 21794.0,
+      "fee_usd": 4470.0,
+      "fee_pct_of_gross": 20.5,
+      "net1_usd": 17324.0,
+      "net2_usd": 12855.0
+    }
+  }
+}
