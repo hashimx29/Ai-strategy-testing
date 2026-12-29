@@ -1,0 +1,2 @@
+[2026-12-28T17:09:19.453619+00:00] S001 S001_TokyoCoil_C1 | mode=backtester | split=validation | verdict=PARTIAL_PASS | trades=324 | WR=41.4% | PF=1.365 | totalR=+72.72 | mo=+1.98% | maxDD=17.24% (16.51R) | costs=$51.35 (swap=$0.00) | rand_p=-1.0000 | noTop3R=+42.60
+

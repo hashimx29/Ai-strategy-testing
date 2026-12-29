@@ -1,0 +1,105 @@
+{
+  "window": "2018-01..2021-12 ONLY ($100 start)",
+  "removed_5": [
+    {
+      "sleeve": "S09_LonBO_MidSL",
+      "reason": "Negative (-$7.29, PF 0.956, DD 21.9%, Cal -0.08)"
+    },
+    {
+      "sleeve": "S07_Squeeze_XAU",
+      "reason": "Huge DD (43.8%), low Cal (+0.07), high DD corr (+0.66 w/ S01, +0.50 w/ S08_US)"
+    },
+    {
+      "sleeve": "S08_BO43h_UJ",
+      "reason": "Huge DD (31.2%), flat (+$1.57, PF 1.008), +0.80 duplicate of S10"
+    },
+    {
+      "sleeve": "S02_Gotobi_UJ",
+      "reason": "Minimal contribution (+$0.88/4yr, Cal +0.08), +0.50 corr w/ S15"
+    },
+    {
+      "sleeve": "S15_H4ADX_4Pair",
+      "reason": "Minimal contribution (+$0.62/4yr, Cal +0.04), +0.63 corr w/ S11"
+    }
+  ],
+  "optional_cut_for_core4": [
+    {
+      "sleeve": "S08_BO43h_US100",
+      "reason": "Moderate +0.56 DD corr w/ S01 (kept in Top 6 for +$39.57 profit; cut in Core 4)"
+    },
+    {
+      "sleeve": "S12_FR_US100",
+      "reason": "Moderate +0.50 DD corr w/ S03 (kept in Top 6; cut in Core 4 for avg corr -0.03)"
+    }
+  ],
+  "top6_kept": [
+    "S01_TokyoCoil",
+    "S03_Apollo_SMA50",
+    "S08_BO43h_US100",
+    "S10_OpenMom_Drv",
+    "S11_IBS_3Mkt",
+    "S12_FR_US100"
+  ],
+  "core4_kept": [
+    "S01_TokyoCoil",
+    "S03_Apollo_SMA50",
+    "S10_OpenMom_Drv",
+    "S11_IBS_3Mkt"
+  ],
+  "comparison": {
+    "all11_equal_1x": {
+      "end": 233.36,
+      "ret_pct": 133.4,
+      "dd_pct": 52.3,
+      "calmar": 0.64,
+      "green_mo_pct": 62.5,
+      "avg_dd_corr": 0.163,
+      "max_dd_corr": 0.802
+    },
+    "all11_invdd_1x": {
+      "end": 176.3,
+      "ret_pct": 76.3,
+      "dd_pct": 10.2,
+      "calmar": 1.87,
+      "green_mo_pct": 66.7,
+      "avg_dd_corr": 0.163,
+      "max_dd_corr": 0.802
+    },
+    "top6_equal_1x": {
+      "end": 226.36,
+      "ret_pct": 126.4,
+      "dd_pct": 10.43,
+      "calmar": 3.03,
+      "green_mo_pct": 58.3,
+      "avg_dd_corr": 0.153,
+      "max_dd_corr": 0.559
+    },
+    "top6_invdd_1x": {
+      "end": 156.88,
+      "ret_pct": 56.9,
+      "dd_pct": 4.54,
+      "calmar": 3.13,
+      "green_mo_pct": 66.7,
+      "avg_dd_corr": 0.153,
+      "max_dd_corr": 0.559
+    },
+    "core4_equal_1x": {
+      "end": 181.34,
+      "ret_pct": 81.3,
+      "dd_pct": 7.83,
+      "calmar": 2.6,
+      "green_mo_pct": 56.2,
+      "avg_dd_corr": -0.028,
+      "max_dd_corr": 0.235
+    },
+    "core4_invdd_1x": {
+      "end": 135.27,
+      "ret_pct": 35.3,
+      "dd_pct": 2.52,
+      "calmar": 3.5,
+      "green_mo_pct": 64.6,
+      "avg_dd_corr": -0.028,
+      "max_dd_corr": 0.235
+    }
+  }
+}

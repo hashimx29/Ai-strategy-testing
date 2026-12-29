@@ -1,0 +1,1 @@
+NQ Regime-Switching Scalper adapted from 15s PDF (NQ_15s_Strategy_(2).pdf) to M5 bid/ask bars. Hysteresis ER(24) + ADX(14, 25/20), Trend Donchian(12) + Range BB(20, 2.0) w/ hard regime-flip exit. Starting eq $100.

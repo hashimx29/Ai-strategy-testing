@@ -1,0 +1,1 @@
+Tokyo Coil (C1) & C3 Stop-Run Reclaim on USDJPY M5 (from real M1 bid/ask). Exact 7 rules from TokyoCoil_(1).pdf. Starting equity $100, 1% max risk ($1.00), 0.5% brake below -4R/20 trades. Note: no asiancoil_usd_events.csv provided.

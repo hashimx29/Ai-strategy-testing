@@ -1,0 +1,1 @@
+Day 90 #6: Gold Frontrunner (XAUUSD H1 Long, buy stop 0.25*ATR below 40-bar swing high to ride flow into liquidity).

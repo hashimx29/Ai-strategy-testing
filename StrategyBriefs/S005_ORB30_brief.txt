@@ -1,0 +1,1 @@
+Inline 7-rule 30-min ORB + D1 SMA20 + range <= 1.3x median(20) + 4R TP + EOD flat. Tested on US100 (M5), US30 (M1), DAX (M1, 10:00 CET post-fakeout anchor), XAUUSD (M5, 08:20 ET), EURUSD (M1, 08:00 ET).

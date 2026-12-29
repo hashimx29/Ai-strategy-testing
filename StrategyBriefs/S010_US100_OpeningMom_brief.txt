@@ -1,0 +1,1 @@
+Day 90 #4: US100 NY Opening Momentum (M5, first 30m z-score in [1.5, 3.0], follow direction, 2R TP, EOD flat).

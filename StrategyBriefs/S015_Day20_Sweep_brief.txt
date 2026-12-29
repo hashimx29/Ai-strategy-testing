@@ -1,0 +1,1 @@
+Vid 10 Day 20 MA+ATR Sweep Engine replica across 8 markets on H1 Dev (<=2019), single Validation run on best leaf with full DSR cumulative trial penalty.

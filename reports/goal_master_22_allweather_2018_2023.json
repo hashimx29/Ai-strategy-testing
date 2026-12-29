@@ -1,0 +1,332 @@
+{
+  "champion": "ALL22_invvol",
+  "lookahead_proofs_r4": {
+    "R4_WR14_EURUSD": {
+      "pass": true,
+      "checked": 25
+    },
+    "R4_D1_3Day_US": {
+      "pass": true,
+      "checked": 80
+    },
+    "R4_H4_Sq_US": {
+      "pass": true,
+      "checked": 38
+    }
+  },
+  "cost_ledger_22": {
+    "n": 4587,
+    "gross": 576.15,
+    "friction": 265.24,
+    "net": 310.91
+  },
+  "architectures": {
+    "BASE_Top6_invvol": {
+      "fix6_dd10": {
+        "mult": 2.149,
+        "end": 244.65,
+        "mo_pct": 2.009,
+        "dd": 9.95,
+        "dd_dur_mo": 4,
+        "calmar": 2.42,
+        "sharpe": 1.47,
+        "sortino": 2.07,
+        "mpf": 3.13,
+        "green_mo": "46/72",
+        "comp_end": 388.22,
+        "comp_dd": 11.99,
+        "end_2x": 111.13,
+        "yrs": {
+          "2018": 10.2,
+          "2019": 14.5,
+          "2020": 21.3,
+          "2021": 52.0,
+          "2022": 23.6,
+          "2023": 23.2
+        },
+        "ho_end": 146.76,
+        "ho_mo_pct": 1.948
+      },
+      "comp6_dd10": {
+        "mult": 1.775,
+        "geo_mo_pct": 1.59,
+        "end": 219.47,
+        "mo_pct": 1.659,
+        "dd": 8.51,
+        "dd_dur_mo": 4,
+        "calmar": 2.34,
+        "sharpe": 1.47,
+        "sortino": 2.07,
+        "mpf": 3.13,
+        "green_mo": "46/72",
+        "comp_end": 310.43,
+        "comp_dd": 9.95,
+        "end_2x_fix": 109.19
+      },
+      "subwin_dd10": {
+        "mult": 2.149,
+        "end": 244.65,
+        "mo_pct": 2.009,
+        "dd": 9.95,
+        "dd_dur_mo": 4,
+        "calmar": 2.42,
+        "sharpe": 1.47,
+        "sortino": 2.07,
+        "mpf": 3.13,
+        "green_mo": "46/72",
+        "comp_end": 388.22,
+        "comp_dd": 11.99,
+        "ho_reset_dd": 4.25,
+        "end_2x_fix": 111.13
+      }
+    },
+    "ALL22_invvol": {
+      "fix6_dd10": {
+        "mult": 2.891,
+        "end": 570.01,
+        "mo_pct": 6.528,
+        "dd": 9.95,
+        "dd_dur_mo": 13,
+        "calmar": 7.87,
+        "sharpe": 1.79,
+        "sortino": 2.56,
+        "mpf": 3.88,
+        "green_mo": "49/72",
+        "comp_end": 5782.45,
+        "comp_dd": 37.09,
+        "end_2x": 193.54,
+        "yrs": {
+          "2018": 40.5,
+          "2019": 98.5,
+          "2020": 139.8,
+          "2021": 132.6,
+          "2022": 19.6,
+          "2023": 39.0
+        },
+        "ho_end": 158.55,
+        "ho_mo_pct": 2.44
+      },
+      "comp6_dd10": {
+        "mult": 0.695,
+        "geo_mo_pct": 1.53,
+        "end": 213.03,
+        "mo_pct": 1.57,
+        "dd": 4.96,
+        "dd_dur_mo": 13,
+        "calmar": 3.8,
+        "sharpe": 1.79,
+        "sortino": 2.56,
+        "mpf": 3.88,
+        "green_mo": "49/72",
+        "comp_end": 297.42,
+        "comp_dd": 9.95,
+        "end_2x_fix": 122.49
+      },
+      "subwin_dd10": {
+        "mult": 0.733,
+        "end": 219.25,
+        "mo_pct": 1.656,
+        "dd": 5.09,
+        "dd_dur_mo": 13,
+        "calmar": 3.91,
+        "sharpe": 1.79,
+        "sortino": 2.56,
+        "mpf": 3.88,
+        "green_mo": "49/72",
+        "comp_end": 315.08,
+        "comp_dd": 10.48,
+        "ho_reset_dd": 9.95,
+        "end_2x_fix": 123.73
+      }
+    },
+    "FAM9_Parity_invvol": {
+      "fix6_dd10": {
+        "mult": 4.475,
+        "end": 449.45,
+        "mo_pct": 4.854,
+        "dd": 9.95,
+        "dd_dur_mo": 4,
+        "calmar": 5.85,
+        "sharpe": 1.69,
+        "sortino": 2.87,
+        "mpf": 3.82,
+        "green_mo": "45/72",
+        "comp_end": 2224.08,
+        "comp_dd": 25.74,
+        "end_2x": 127.71,
+        "yrs": {
+          "2018": 38.3,
+          "2019": 54.7,
+          "2020": 88.2,
+          "2021": 101.5,
+          "2022": 33.2,
+          "2023": 33.5
+        },
+        "ho_end": 166.73,
+        "ho_mo_pct": 2.781
+      },
+      "comp6_dd10": {
+        "mult": 1.624,
+        "geo_mo_pct": 1.7,
+        "end": 226.83,
+        "mo_pct": 1.761,
+        "dd": 5.19,
+        "dd_dur_mo": 4,
+        "calmar": 4.07,
+        "sharpe": 1.69,
+        "sortino": 2.87,
+        "mpf": 3.82,
+        "green_mo": "45/72",
+        "comp_end": 336.44,
+        "comp_dd": 9.95,
+        "end_2x_fix": 110.06
+      },
+      "subwin_dd10": {
+        "mult": 1.855,
+        "end": 244.85,
+        "mo_pct": 2.012,
+        "dd": 5.73,
+        "dd_dur_mo": 4,
+        "calmar": 4.22,
+        "sharpe": 1.69,
+        "sortino": 2.87,
+        "mpf": 3.82,
+        "green_mo": "45/72",
+        "comp_end": 396.32,
+        "comp_dd": 11.31,
+        "ho_reset_dd": 9.95,
+        "end_2x_fix": 111.49
+      }
+    },
+    "ASSET3_Parity": {
+      "fix6_dd10": {
+        "mult": 6.0,
+        "end": 232.09,
+        "mo_pct": 1.835,
+        "dd": 5.76,
+        "dd_dur_mo": 5,
+        "calmar": 3.82,
+        "sharpe": 1.76,
+        "sortino": 2.32,
+        "mpf": 3.71,
+        "green_mo": "50/72",
+        "comp_end": 354.17,
+        "comp_dd": 12.51,
+        "end_2x": 122.28,
+        "yrs": {
+          "2018": 11.8,
+          "2019": 27.7,
+          "2020": 40.8,
+          "2021": 37.6,
+          "2022": 6.9,
+          "2023": 7.3
+        },
+        "ho_end": 114.13,
+        "ho_mo_pct": 0.589
+      },
+      "comp6_dd10": {
+        "mult": 4.728,
+        "geo_mo_pct": 1.41,
+        "end": 204.08,
+        "mo_pct": 1.446,
+        "dd": 5.15,
+        "dd_dur_mo": 5,
+        "calmar": 3.37,
+        "sharpe": 1.76,
+        "sortino": 2.32,
+        "mpf": 3.71,
+        "green_mo": "50/72",
+        "comp_end": 273.37,
+        "comp_dd": 9.95,
+        "end_2x_fix": 117.56
+      },
+      "subwin_dd10": {
+        "mult": 4.907,
+        "end": 208.04,
+        "mo_pct": 1.501,
+        "dd": 5.25,
+        "dd_dur_mo": 5,
+        "calmar": 3.43,
+        "sharpe": 1.76,
+        "sortino": 2.32,
+        "mpf": 3.71,
+        "green_mo": "50/72",
+        "comp_end": 283.63,
+        "comp_dd": 10.32,
+        "ho_reset_dd": 9.95,
+        "end_2x_fix": 118.22
+      }
+    },
+    "FAM9_Roll24_InvVol": {
+      "fix6_dd10": {
+        "mult": 4.043,
+        "end": 459.65,
+        "mo_pct": 4.995,
+        "dd": 9.95,
+        "dd_dur_mo": 5,
+        "calmar": 6.02,
+        "sharpe": 1.68,
+        "sortino": 2.44,
+        "mpf": 3.73,
+        "green_mo": "49/72",
+        "comp_end": 2387.28,
+        "comp_dd": 26.18,
+        "end_2x": 129.9,
+        "yrs": {
+          "2018": 92.9,
+          "2019": 46.4,
+          "2020": 77.8,
+          "2021": 94.0,
+          "2022": 28.0,
+          "2023": 20.6
+        },
+        "ho_end": 148.54,
+        "ho_mo_pct": 2.022
+      },
+      "comp6_dd10": {
+        "mult": 1.436,
+        "geo_mo_pct": 1.71,
+        "end": 227.72,
+        "mo_pct": 1.774,
+        "dd": 4.9,
+        "dd_dur_mo": 5,
+        "calmar": 4.34,
+        "sharpe": 1.68,
+        "sortino": 2.44,
+        "mpf": 3.73,
+        "green_mo": "49/72",
+        "comp_end": 338.88,
+        "comp_dd": 9.95,
+        "end_2x_fix": 110.62
+      },
+      "subwin_dd10": {
+        "mult": 1.575,
+        "end": 240.07,
+        "mo_pct": 1.945,
+        "dd": 5.27,
+        "dd_dur_mo": 5,
+        "calmar": 4.43,
+        "sharpe": 1.68,
+        "sortino": 2.44,
+        "mpf": 3.73,
+        "green_mo": "49/72",
+        "comp_end": 379.11,
+        "comp_dd": 10.88,
+        "ho_reset_dd": 9.95,
+        "end_2x_fix": 111.64
+      }
+    }
+  },
+  "bootstrap_10k": {
+    "champion": "ALL22_invvol",
+    "p_pos": 1.0,
+    "p_ge_3": 0.9926,
+    "med_mo": 6.54,
+    "ci5_mo": 4.07,
+    "med_dd": 13.49
+  },
+  "chart_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c0d51aff-d960-46e4-ba82-b82fb1290479/goal_master_22_allweather_2018_2023.png",
+  "audit": {
+    "passed": true
+  }
+}

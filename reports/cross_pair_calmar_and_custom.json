@@ -1,0 +1,955 @@
+{
+  "gl1_causal_check": {
+    "dev": {
+      "n": 128,
+      "pf": 0.7759,
+      "pf2x": 0.6483,
+      "net": -9.86,
+      "dd": 11.935
+    },
+    "val": {
+      "n": 591,
+      "pf": 1.0377,
+      "pf2x": 0.9224,
+      "net": 8.27,
+      "dd": 20.98
+    }
+  },
+  "custom_lenses": [
+    {
+      "name": "S001_TC_ema100",
+      "dev": {
+        "n": 1433,
+        "pf": 0.782,
+        "net": -114.83,
+        "ann_ret_pct": -11.51,
+        "max_dd_pct": 114.71,
+        "calmar": -0.1
+      },
+      "dev_pf2x": 0.594,
+      "val": {
+        "n": 448,
+        "pf": 0.875,
+        "net": -22.2,
+        "ann_ret_pct": -7.42,
+        "max_dd_pct": 30.69,
+        "calmar": -0.242
+      },
+      "val_pf2x": 0.67
+    },
+    {
+      "name": "S001_TC_mid_sl",
+      "dev": {
+        "n": 1451,
+        "pf": 0.76,
+        "net": -206.53,
+        "ann_ret_pct": -20.71,
+        "max_dd_pct": 205.17,
+        "calmar": -0.101
+      },
+      "dev_pf2x": 0.554,
+      "val": {
+        "n": 448,
+        "pf": 0.852,
+        "net": -39.9,
+        "ann_ret_pct": -13.34,
+        "max_dd_pct": 45.8,
+        "calmar": -0.291
+      },
+      "val_pf2x": 0.615
+    },
+    {
+      "name": "S003_Apollo_sma50",
+      "dev": {
+        "n": 25,
+        "pf": 1.443,
+        "net": 1.77,
+        "ann_ret_pct": 0.96,
+        "max_dd_pct": 1.58,
+        "calmar": 0.609
+      },
+      "dev_pf2x": 1.186,
+      "val": {
+        "n": 34,
+        "pf": 1.559,
+        "net": 3.65,
+        "ann_ret_pct": 1.99,
+        "max_dd_pct": 2.46,
+        "calmar": 0.81
+      },
+      "val_pf2x": 1.347
+    },
+    {
+      "name": "S006_RS_lon_ny",
+      "dev": {
+        "n": 110,
+        "pf": 0.66,
+        "net": -29.03,
+        "ann_ret_pct": -14.7,
+        "max_dd_pct": 33.82,
+        "calmar": -0.435
+      },
+      "dev_pf2x": 0.595,
+      "val": {
+        "n": 171,
+        "pf": 1.119,
+        "net": 13.11,
+        "ann_ret_pct": 4.41,
+        "max_dd_pct": 19.37,
+        "calmar": 0.228
+      },
+      "val_pf2x": 1.052
+    },
+    {
+      "name": "S006_RS_long_only",
+      "dev": {
+        "n": 87,
+        "pf": 0.732,
+        "net": -17.25,
+        "ann_ret_pct": -8.74,
+        "max_dd_pct": 21.19,
+        "calmar": -0.412
+      },
+      "dev_pf2x": 0.65,
+      "val": {
+        "n": 124,
+        "pf": 1.137,
+        "net": 10.72,
+        "ann_ret_pct": 3.63,
+        "max_dd_pct": 11.65,
+        "calmar": 0.311
+      },
+      "val_pf2x": 1.056
+    },
+    {
+      "name": "S007_SQ_lon_ny",
+      "dev": {
+        "n": 155,
+        "pf": 0.711,
+        "net": -34.8,
+        "ann_ret_pct": -3.84,
+        "max_dd_pct": 44.69,
+        "calmar": -0.086
+      },
+      "dev_pf2x": 0.581,
+      "val": {
+        "n": 255,
+        "pf": 1.36,
+        "net": 61.31,
+        "ann_ret_pct": 20.64,
+        "max_dd_pct": 10.0,
+        "calmar": 2.063
+      },
+      "val_pf2x": 1.231
+    },
+    {
+      "name": "S007_SQ_adx20",
+      "dev": {
+        "n": 113,
+        "pf": 0.828,
+        "net": -13.56,
+        "ann_ret_pct": -1.51,
+        "max_dd_pct": 21.56,
+        "calmar": -0.07
+      },
+      "dev_pf2x": 0.672,
+      "val": {
+        "n": 196,
+        "pf": 1.228,
+        "net": 29.02,
+        "ann_ret_pct": 9.77,
+        "max_dd_pct": 8.72,
+        "calmar": 1.12
+      },
+      "val_pf2x": 1.108
+    },
+    {
+      "name": "S008_YB_adx20",
+      "dev": {
+        "n": 225,
+        "pf": 0.779,
+        "net": -34.42,
+        "ann_ret_pct": -8.76,
+        "max_dd_pct": 40.49,
+        "calmar": -0.216
+      },
+      "dev_pf2x": 0.674,
+      "val": {
+        "n": 170,
+        "pf": 1.448,
+        "net": 45.46,
+        "ann_ret_pct": 15.26,
+        "max_dd_pct": 16.85,
+        "calmar": 0.906
+      },
+      "val_pf2x": 1.254
+    },
+    {
+      "name": "S010_OM_long_only",
+      "dev": {
+        "n": 31,
+        "pf": 2.036,
+        "net": 10.01,
+        "ann_ret_pct": 5.41,
+        "max_dd_pct": 3.73,
+        "calmar": 1.451
+      },
+      "dev_pf2x": 1.93,
+      "val": {
+        "n": 46,
+        "pf": 1.151,
+        "net": 2.44,
+        "ann_ret_pct": 0.86,
+        "max_dd_pct": 4.73,
+        "calmar": 0.181
+      },
+      "val_pf2x": 1.104
+    }
+  ],
+  "calmar_expansion": [
+    {
+      "label": "S001_TokyoCoil_C1",
+      "native": [
+        "USDJPY"
+      ],
+      "chosen": [
+        "USDJPY"
+      ],
+      "added": [],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 1451,
+        "pf": 0.78,
+        "net": -122.76,
+        "ann_ret_pct": -12.31,
+        "max_dd_pct": 122.59,
+        "calmar": -0.1
+      },
+      "base_val": {
+        "n": 448,
+        "pf": 0.891,
+        "net": -19.7,
+        "ann_ret_pct": -6.59,
+        "max_dd_pct": 30.34,
+        "calmar": -0.217
+      },
+      "exp_dev": {
+        "n": 1451,
+        "pf": 0.78,
+        "net": -122.76,
+        "ann_ret_pct": -12.31,
+        "max_dd_pct": 122.59,
+        "calmar": -0.1
+      },
+      "exp_val": {
+        "n": 448,
+        "pf": 0.891,
+        "net": -19.7,
+        "ann_ret_pct": -6.59,
+        "max_dd_pct": 30.34,
+        "calmar": -0.217
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "EURJPY",
+          "dev_pf": 0.971,
+          "dev_calmar": -0.054,
+          "val_pf": 0.749,
+          "val_calmar": -0.333
+        },
+        {
+          "sym": "NZDCAD",
+          "dev_pf": 0.584,
+          "dev_calmar": -0.099,
+          "val_pf": 0.802,
+          "val_calmar": -0.278
+        },
+        {
+          "sym": "USDJPY",
+          "dev_pf": 0.78,
+          "dev_calmar": -0.1,
+          "val_pf": 0.891,
+          "val_calmar": -0.217
+        }
+      ]
+    },
+    {
+      "label": "S003_Apollo_Long",
+      "native": [
+        "US100"
+      ],
+      "chosen": [
+        "US100"
+      ],
+      "added": [],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 46,
+        "pf": 1.893,
+        "net": 5.42,
+        "ann_ret_pct": 2.71,
+        "max_dd_pct": 1.65,
+        "calmar": 1.641
+      },
+      "base_val": {
+        "n": 65,
+        "pf": 1.299,
+        "net": 4.14,
+        "ann_ret_pct": 1.43,
+        "max_dd_pct": 3.96,
+        "calmar": 0.361
+      },
+      "exp_dev": {
+        "n": 46,
+        "pf": 1.893,
+        "net": 5.42,
+        "ann_ret_pct": 2.71,
+        "max_dd_pct": 1.65,
+        "calmar": 1.641
+      },
+      "exp_val": {
+        "n": 65,
+        "pf": 1.299,
+        "net": 4.14,
+        "ann_ret_pct": 1.43,
+        "max_dd_pct": 3.96,
+        "calmar": 0.361
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "US100",
+          "dev_pf": 1.893,
+          "dev_calmar": 1.641,
+          "val_pf": 1.299,
+          "val_calmar": 0.361
+        },
+        {
+          "sym": "US30",
+          "dev_pf": 1.244,
+          "dev_calmar": 0.485,
+          "val_pf": 0.927,
+          "val_calmar": -0.078
+        },
+        {
+          "sym": "USDCAD",
+          "dev_pf": 0.978,
+          "dev_calmar": -0.015,
+          "val_pf": 0.698,
+          "val_calmar": -0.229
+        }
+      ]
+    },
+    {
+      "label": "S005_ORB_LongEOD",
+      "native": [
+        "US100"
+      ],
+      "chosen": [
+        "US100"
+      ],
+      "added": [],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 157,
+        "pf": 0.876,
+        "net": -7.74,
+        "ann_ret_pct": -3.87,
+        "max_dd_pct": 16.38,
+        "calmar": -0.236
+      },
+      "base_val": {
+        "n": 200,
+        "pf": 1.09,
+        "net": 6.01,
+        "ann_ret_pct": 2.1,
+        "max_dd_pct": 9.19,
+        "calmar": 0.229
+      },
+      "exp_dev": {
+        "n": 157,
+        "pf": 0.876,
+        "net": -7.74,
+        "ann_ret_pct": -3.87,
+        "max_dd_pct": 16.38,
+        "calmar": -0.236
+      },
+      "exp_val": {
+        "n": 200,
+        "pf": 1.09,
+        "net": 6.01,
+        "ann_ret_pct": 2.1,
+        "max_dd_pct": 9.19,
+        "calmar": 0.229
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "US30",
+          "dev_pf": 0.978,
+          "dev_calmar": -0.051,
+          "val_pf": 0.964,
+          "val_calmar": -0.09
+        },
+        {
+          "sym": "USDCHF",
+          "dev_pf": 0.929,
+          "dev_calmar": -0.061,
+          "val_pf": 0.672,
+          "val_calmar": -0.305
+        },
+        {
+          "sym": "USDJPY",
+          "dev_pf": 0.9,
+          "dev_calmar": -0.072,
+          "val_pf": 0.759,
+          "val_calmar": -0.291
+        }
+      ]
+    },
+    {
+      "label": "S006_RegimeTrend_H1",
+      "native": [
+        "US100"
+      ],
+      "chosen": [
+        "US100"
+      ],
+      "added": [],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 131,
+        "pf": 0.543,
+        "net": -47.99,
+        "ann_ret_pct": -23.99,
+        "max_dd_pct": 52.23,
+        "calmar": -0.459
+      },
+      "base_val": {
+        "n": 209,
+        "pf": 0.964,
+        "net": -5.01,
+        "ann_ret_pct": -1.68,
+        "max_dd_pct": 22.09,
+        "calmar": -0.076
+      },
+      "exp_dev": {
+        "n": 131,
+        "pf": 0.543,
+        "net": -47.99,
+        "ann_ret_pct": -23.99,
+        "max_dd_pct": 52.23,
+        "calmar": -0.459
+      },
+      "exp_val": {
+        "n": 209,
+        "pf": 0.964,
+        "net": -5.01,
+        "ann_ret_pct": -1.68,
+        "max_dd_pct": 22.09,
+        "calmar": -0.076
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "GBPJPY",
+          "dev_pf": 0.98,
+          "dev_calmar": -0.026,
+          "val_pf": 0.6,
+          "val_calmar": -0.327
+        },
+        {
+          "sym": "US30",
+          "dev_pf": 0.976,
+          "dev_calmar": -0.045,
+          "val_pf": 0.884,
+          "val_calmar": -0.166
+        },
+        {
+          "sym": "XAUUSD",
+          "dev_pf": 0.725,
+          "dev_calmar": -0.08,
+          "val_pf": 0.969,
+          "val_calmar": -0.125
+        }
+      ]
+    },
+    {
+      "label": "S007_SqueezeBO_H1",
+      "native": [
+        "XAUUSD"
+      ],
+      "chosen": [
+        "XAUUSD"
+      ],
+      "added": [],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 179,
+        "pf": 0.818,
+        "net": -24.39,
+        "ann_ret_pct": -2.69,
+        "max_dd_pct": 35.61,
+        "calmar": -0.076
+      },
+      "base_val": {
+        "n": 295,
+        "pf": 1.257,
+        "net": 51.25,
+        "ann_ret_pct": 17.25,
+        "max_dd_pct": 12.51,
+        "calmar": 1.379
+      },
+      "exp_dev": {
+        "n": 179,
+        "pf": 0.818,
+        "net": -24.39,
+        "ann_ret_pct": -2.69,
+        "max_dd_pct": 35.61,
+        "calmar": -0.076
+      },
+      "exp_val": {
+        "n": 295,
+        "pf": 1.257,
+        "net": 51.25,
+        "ann_ret_pct": 17.25,
+        "max_dd_pct": 12.51,
+        "calmar": 1.379
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "GBPUSD",
+          "dev_pf": 1.099,
+          "dev_calmar": 0.526,
+          "val_pf": 1.103,
+          "val_calmar": 0.373
+        },
+        {
+          "sym": "US100",
+          "dev_pf": 1.059,
+          "dev_calmar": 0.121,
+          "val_pf": 0.802,
+          "val_calmar": -0.259
+        },
+        {
+          "sym": "GBPJPY",
+          "dev_pf": 1.01,
+          "dev_calmar": 0.015,
+          "val_pf": 1.012,
+          "val_calmar": 0.041
+        }
+      ]
+    },
+    {
+      "label": "S008_YenBO_H1_43h",
+      "native": [
+        "USDJPY"
+      ],
+      "chosen": [
+        "USDJPY"
+      ],
+      "added": [],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 322,
+        "pf": 0.852,
+        "net": -32.96,
+        "ann_ret_pct": -8.33,
+        "max_dd_pct": 42.41,
+        "calmar": -0.196
+      },
+      "base_val": {
+        "n": 233,
+        "pf": 1.577,
+        "net": 77.81,
+        "ann_ret_pct": 26.13,
+        "max_dd_pct": 17.87,
+        "calmar": 1.462
+      },
+      "exp_dev": {
+        "n": 322,
+        "pf": 0.852,
+        "net": -32.96,
+        "ann_ret_pct": -8.33,
+        "max_dd_pct": 42.41,
+        "calmar": -0.196
+      },
+      "exp_val": {
+        "n": 233,
+        "pf": 1.577,
+        "net": 77.81,
+        "ann_ret_pct": 26.13,
+        "max_dd_pct": 17.87,
+        "calmar": 1.462
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "US100",
+          "dev_pf": 1.222,
+          "dev_calmar": 0.763,
+          "val_pf": 1.203,
+          "val_calmar": 0.725
+        },
+        {
+          "sym": "US30",
+          "dev_pf": 1.13,
+          "dev_calmar": 0.255,
+          "val_pf": 0.94,
+          "val_calmar": -0.132
+        },
+        {
+          "sym": "GBPJPY",
+          "dev_pf": 1.004,
+          "dev_calmar": 0.006,
+          "val_pf": 0.979,
+          "val_calmar": -0.045
+        }
+      ]
+    },
+    {
+      "label": "S009_LondonBO_MidSL",
+      "native": [
+        "USDJPY"
+      ],
+      "chosen": [
+        "USDJPY"
+      ],
+      "added": [],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 1252,
+        "pf": 1.086,
+        "net": 62.26,
+        "ann_ret_pct": 6.24,
+        "max_dd_pct": 22.49,
+        "calmar": 0.278
+      },
+      "base_val": {
+        "n": 422,
+        "pf": 1.176,
+        "net": 41.33,
+        "ann_ret_pct": 13.85,
+        "max_dd_pct": 23.57,
+        "calmar": 0.587
+      },
+      "exp_dev": {
+        "n": 1252,
+        "pf": 1.086,
+        "net": 62.26,
+        "ann_ret_pct": 6.24,
+        "max_dd_pct": 22.49,
+        "calmar": 0.278
+      },
+      "exp_val": {
+        "n": 422,
+        "pf": 1.176,
+        "net": 41.33,
+        "ann_ret_pct": 13.85,
+        "max_dd_pct": 23.57,
+        "calmar": 0.587
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "USDJPY",
+          "dev_pf": 1.086,
+          "dev_calmar": 0.278,
+          "val_pf": 1.176,
+          "val_calmar": 0.587
+        },
+        {
+          "sym": "GBPJPY",
+          "dev_pf": 0.973,
+          "dev_calmar": -0.045,
+          "val_pf": 1.09,
+          "val_calmar": 0.32
+        },
+        {
+          "sym": "GBPUSD",
+          "dev_pf": 0.986,
+          "dev_calmar": -0.059,
+          "val_pf": 0.882,
+          "val_calmar": -0.223
+        }
+      ]
+    },
+    {
+      "label": "S010_OpenMom_Drive",
+      "native": [
+        "US100"
+      ],
+      "chosen": [
+        "US100",
+        "GBPUSD"
+      ],
+      "added": [
+        "GBPUSD"
+      ],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 56,
+        "pf": 1.508,
+        "net": 9.44,
+        "ann_ret_pct": 4.72,
+        "max_dd_pct": 5.0,
+        "calmar": 0.944
+      },
+      "base_val": {
+        "n": 82,
+        "pf": 1.704,
+        "net": 17.92,
+        "ann_ret_pct": 6.2,
+        "max_dd_pct": 5.39,
+        "calmar": 1.15
+      },
+      "exp_dev": {
+        "n": 124,
+        "pf": 1.462,
+        "net": 13.0,
+        "ann_ret_pct": 6.5,
+        "max_dd_pct": 3.5,
+        "calmar": 1.859
+      },
+      "exp_val": {
+        "n": 181,
+        "pf": 1.083,
+        "net": 3.76,
+        "ann_ret_pct": 1.29,
+        "max_dd_pct": 12.15,
+        "calmar": 0.106
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "GBPUSD",
+          "dev_pf": 1.439,
+          "dev_calmar": 0.973,
+          "val_pf": 0.84,
+          "val_calmar": -0.104
+        },
+        {
+          "sym": "US100",
+          "dev_pf": 1.508,
+          "dev_calmar": 0.944,
+          "val_pf": 1.704,
+          "val_calmar": 1.15
+        },
+        {
+          "sym": "GBPJPY",
+          "dev_pf": 0.936,
+          "dev_calmar": -0.038,
+          "val_pf": 0.834,
+          "val_calmar": -0.203
+        }
+      ]
+    },
+    {
+      "label": "S011_IBS_Dip_D1",
+      "native": [
+        "US100"
+      ],
+      "chosen": [
+        "US100",
+        "XAUUSD"
+      ],
+      "added": [
+        "XAUUSD"
+      ],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 39,
+        "pf": 1.031,
+        "net": 0.28,
+        "ann_ret_pct": 0.14,
+        "max_dd_pct": 4.11,
+        "calmar": 0.034
+      },
+      "base_val": {
+        "n": 59,
+        "pf": 1.912,
+        "net": 7.98,
+        "ann_ret_pct": 3.99,
+        "max_dd_pct": 1.37,
+        "calmar": 2.912
+      },
+      "exp_dev": {
+        "n": 78,
+        "pf": 1.329,
+        "net": 2.54,
+        "ann_ret_pct": 1.27,
+        "max_dd_pct": 1.29,
+        "calmar": 0.986
+      },
+      "exp_val": {
+        "n": 101,
+        "pf": 1.396,
+        "net": 3.79,
+        "ann_ret_pct": 1.37,
+        "max_dd_pct": 2.27,
+        "calmar": 0.603
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "XAUUSD",
+          "dev_pf": 1.731,
+          "dev_calmar": 1.095,
+          "val_pf": 0.962,
+          "val_calmar": -0.027
+        },
+        {
+          "sym": "EURGBP",
+          "dev_pf": 1.137,
+          "dev_calmar": 0.089,
+          "val_pf": 1.974,
+          "val_calmar": 1.504
+        },
+        {
+          "sym": "BRENTCMDUSD",
+          "dev_pf": 1.059,
+          "dev_calmar": 0.074,
+          "val_pf": 1.748,
+          "val_calmar": 1.412
+        }
+      ]
+    },
+    {
+      "label": "S012_13_FrontRunner",
+      "native": [
+        "USDJPY",
+        "XAUUSD"
+      ],
+      "chosen": [
+        "USDJPY",
+        "XAUUSD"
+      ],
+      "added": [],
+      "improved_val_calmar": false,
+      "base_dev": {
+        "n": 1004,
+        "pf": 0.902,
+        "net": -2.81,
+        "ann_ret_pct": -0.31,
+        "max_dd_pct": 4.07,
+        "calmar": -0.076
+      },
+      "base_val": {
+        "n": 1063,
+        "pf": 0.886,
+        "net": -3.66,
+        "ann_ret_pct": -1.23,
+        "max_dd_pct": 6.17,
+        "calmar": -0.199
+      },
+      "exp_dev": {
+        "n": 1004,
+        "pf": 0.902,
+        "net": -2.81,
+        "ann_ret_pct": -0.31,
+        "max_dd_pct": 4.07,
+        "calmar": -0.076
+      },
+      "exp_val": {
+        "n": 1063,
+        "pf": 0.886,
+        "net": -3.66,
+        "ann_ret_pct": -1.23,
+        "max_dd_pct": 6.17,
+        "calmar": -0.199
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "US100",
+          "dev_pf": 1.252,
+          "dev_calmar": 0.738,
+          "val_pf": 1.17,
+          "val_calmar": 0.701
+        },
+        {
+          "sym": "EURUSD",
+          "dev_pf": 0.951,
+          "dev_calmar": -0.043,
+          "val_pf": 0.865,
+          "val_calmar": -0.235
+        },
+        {
+          "sym": "XAUUSD",
+          "dev_pf": 0.899,
+          "dev_calmar": -0.062,
+          "val_pf": 0.902,
+          "val_calmar": -0.197
+        }
+      ]
+    },
+    {
+      "label": "S015_H4_ADX20_EMA",
+      "native": [
+        "GBPJPY",
+        "USDJPY",
+        "GBPUSD"
+      ],
+      "chosen": [
+        "GBPJPY",
+        "USDJPY",
+        "GBPUSD",
+        "USDCHF"
+      ],
+      "added": [
+        "USDCHF"
+      ],
+      "improved_val_calmar": true,
+      "base_dev": {
+        "n": 251,
+        "pf": 1.112,
+        "net": 3.96,
+        "ann_ret_pct": 0.4,
+        "max_dd_pct": 4.38,
+        "calmar": 0.092
+      },
+      "base_val": {
+        "n": 133,
+        "pf": 1.242,
+        "net": 4.36,
+        "ann_ret_pct": 1.48,
+        "max_dd_pct": 3.48,
+        "calmar": 0.425
+      },
+      "exp_dev": {
+        "n": 409,
+        "pf": 1.086,
+        "net": 3.71,
+        "ann_ret_pct": 0.37,
+        "max_dd_pct": 3.72,
+        "calmar": 0.1
+      },
+      "exp_val": {
+        "n": 180,
+        "pf": 1.429,
+        "net": 7.59,
+        "ann_ret_pct": 2.57,
+        "max_dd_pct": 2.68,
+        "calmar": 0.958
+      },
+      "top3_indiv_dev": [
+        {
+          "sym": "GBPUSD",
+          "dev_pf": 1.136,
+          "dev_calmar": 0.233,
+          "val_pf": 0.835,
+          "val_calmar": -0.183
+        },
+        {
+          "sym": "GBPJPY",
+          "dev_pf": 1.245,
+          "dev_calmar": 0.223,
+          "val_pf": 1.639,
+          "val_calmar": 0.728
+        },
+        {
+          "sym": "USDCHF",
+          "dev_pf": 1.045,
+          "dev_calmar": 0.03,
+          "val_pf": 2.042,
+          "val_calmar": 1.488
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "passed": true
+  }
+}

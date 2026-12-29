@@ -1,0 +1,1 @@
+Day 90 #3: USDJPY Asian(00:00-08:00 London)->London Breakout (M15 Long only, buy stop above Asian high, SL Asian low, flat 16:00 London).

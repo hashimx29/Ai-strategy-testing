@@ -1,0 +1,1 @@
+Apollo Buy-Only on US100 (M5 bid/ask + RTH D1). Exact Appendix A rules from Strange_Labs_Sergi_Sanchez_Apollo.pdf: ND=ATR(10), red day buy stop close+0.54*ND, TP +2.45*ND, SL -2.60*ND, green day exit stop close-0.54*ND. Includes sell-only & flipped-color controls.

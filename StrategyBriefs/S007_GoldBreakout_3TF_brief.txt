@@ -1,0 +1,1 @@
+Day 90 #1: Gold Volatility-Band Breakout (XAUUSD M30/H1/H4 Long only, ATR(20) band k=2.0, SL 2.5*ATR, trail on M30/H1, max hold 36 bars). Dev-estimated, Val single-shot.

@@ -1,0 +1,166 @@
+[2026-12-28T17:09:04.792794+00:00] S001 S001_TokyoCoil_C1 | mode=backtester | split=dev | verdict=POSITIVE_THIN | trades=458 | WR=38.2% | PF=1.013 | totalR=+2.83 | mo=+0.07% | maxDD=18.37% (25.90R) | costs=$58.68 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-23.06
+
+[2026-12-28T17:09:19.453619+00:00] S001 S001_TokyoCoil_C1 | mode=backtester | split=validation | verdict=PARTIAL_PASS | trades=324 | WR=41.4% | PF=1.365 | totalR=+72.72 | mo=+1.98% | maxDD=17.24% (16.51R) | costs=$51.35 (swap=$0.00) | rand_p=-1.0000 | noTop3R=+42.60
+
+[2026-12-28T17:09:31.560140+00:00] S101 S001_TokyoCoil_C3 | mode=backtester | split=dev | verdict=POSITIVE_MODEST | trades=99 | WR=31.3% | PF=1.177 | totalR=+8.38 | mo=+0.21% | maxDD=15.57% (23.32R) | costs=$12.99 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-23.98
+
+[2026-12-28T17:09:42.246409+00:00] S101 S001_TokyoCoil_C3 | mode=backtester | split=validation | verdict=POSITIVE_THIN | trades=62 | WR=33.9% | PF=1.064 | totalR=-2.10 | mo=+0.06% | maxDD=14.71% (25.40R) | costs=$7.64 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-22.19
+
+[2026-12-28T17:10:09.618095+00:00] S002 S002_Gotobi_FIX0955 | mode=backtester | split=dev | verdict=FAIL | trades=2140 | WR=46.3% | PF=0.978 | totalR=-3.63 | mo=-0.03% | maxDD=15.72% (17.33R) | costs=$82.14 (swap=$4.47) | rand_p=-1.0000 | noTop3R=-12.31
+
+[2026-12-28T17:10:28.389157+00:00] S002 S002_Gotobi_FIX0955 | mode=backtester | split=validation | verdict=POSITIVE_THIN | trades=890 | WR=51.8% | PF=1.119 | totalR=+5.87 | mo=+0.16% | maxDD=5.18% (5.61R) | costs=$32.41 (swap=$1.69) | rand_p=-1.0000 | noTop3R=+2.72
+
+[2026-12-28T17:10:46.793931+00:00] S003 S003_Apollo_Long | mode=backtester | split=dev | verdict=POSITIVE_MODEST | trades=60 | WR=46.7% | PF=1.382 | totalR=+3.81 | mo=+0.17% | maxDD=2.33% (2.42R) | costs=$1.82 (swap=$1.39) | rand_p=-1.0000 | noTop3R=+1.04
+
+[2026-12-28T17:10:52.558558+00:00] S003 S003_Apollo_Long | mode=backtester | split=validation | verdict=POSITIVE_MODEST | trades=90 | WR=46.7% | PF=1.732 | totalR=+9.39 | mo=+0.26% | maxDD=2.20% (2.37R) | costs=$2.01 (swap=$1.65) | rand_p=-1.0000 | noTop3R=+6.19
+
+[2026-12-28T17:11:04.460135+00:00] S004 S004_TurtleSoup_Literal_Fixed10 | mode=backtester | split=dev | verdict=FAIL | trades=19 | WR=10.5% | PF=0.106 | totalR=-30.31 | mo=-1.46% | maxDD=30.47% (30.55R) | costs=$1.94 (swap=$0.99) | rand_p=-1.0000 | noTop3R=-32.88
+
+[2026-12-28T17:11:11.680209+00:00] S004 S004_TurtleSoup_Literal_Fixed10 | mode=backtester | split=validation | verdict=FAIL | trades=31 | WR=22.6% | PF=0.976 | totalR=-1.84 | mo=-0.05% | maxDD=57.28% (57.28R) | costs=$5.72 (swap=$4.08) | rand_p=-1.0000 | noTop3R=-55.88
+
+[2026-12-28T17:11:17.030680+00:00] S004 S004_TurtleSoup_Literal_ATR005 | mode=backtester | split=dev | verdict=FAIL | trades=20 | WR=10.0% | PF=0.107 | totalR=-41.26 | mo=-1.99% | maxDD=41.80% (42.19R) | costs=$2.98 (swap=$1.43) | rand_p=-1.0000 | noTop3R=-45.17
+
+[2026-12-28T17:11:24.387930+00:00] S004 S004_TurtleSoup_Literal_ATR005 | mode=backtester | split=validation | verdict=FAIL | trades=30 | WR=23.3% | PF=0.859 | totalR=-10.77 | mo=-0.31% | maxDD=59.95% (59.95R) | costs=$4.55 (swap=$3.11) | rand_p=-1.0000 | noTop3R=-57.73
+
+[2026-12-28T17:11:25.090830+00:00] S004 S004_TurtleSoup_PlusOne_D1 | mode=backtester | split=dev | verdict=FAIL | trades=5 | WR=20.0% | PF=0.075 | totalR=-4.25 | mo=-0.23% | maxDD=4.60% (4.60R) | costs=$0.23 (swap=$0.17) | rand_p=-1.0000 | noTop3R=-2.54
+
+[2026-12-28T17:11:25.820950+00:00] S004 S004_TurtleSoup_PlusOne_D1 | mode=backtester | split=validation | verdict=POSITIVE_MODEST | trades=9 | WR=22.2% | PF=1.155 | totalR=+1.45 | mo=+0.04% | maxDD=8.31% (8.31R) | costs=$0.32 (swap=$0.25) | rand_p=-1.0000 | noTop3R=-8.34
+
+[2026-12-28T17:11:27.093145+00:00] S004 S004_TurtleSoup_D1_Descendant | mode=backtester | split=dev | verdict=FAIL | trades=47 | WR=27.7% | PF=0.964 | totalR=-1.26 | mo=-0.06% | maxDD=11.43% (12.35R) | costs=$3.57 (swap=$3.08) | rand_p=0.7105 | noTop3R=-16.04
+
+[2026-12-28T17:11:28.760160+00:00] S004 S004_TurtleSoup_D1_Descendant | mode=backtester | split=validation | verdict=FAIL | trades=70 | WR=24.3% | PF=0.827 | totalR=-10.03 | mo=-0.29% | maxDD=20.71% (23.13R) | costs=$5.69 (swap=$5.22) | rand_p=0.5060 | noTop3R=-32.13
+
+[2026-12-28T17:11:30.454448+00:00] S004 S004_TurtleSoup_P208_Runner | mode=backtester | split=dev | verdict=POSITIVE_MODEST | trades=62 | WR=35.5% | PF=1.584 | totalR=+23.69 | mo=+0.51% | maxDD=6.43% (13.64R) | costs=$5.20 (swap=$4.90) | rand_p=0.7380 | noTop3R=+6.56
+
+[2026-12-28T17:11:32.423281+00:00] S004 S004_TurtleSoup_P208_Runner | mode=backtester | split=validation | verdict=POSITIVE_MODEST | trades=91 | WR=33.0% | PF=1.448 | totalR=+27.23 | mo=+0.39% | maxDD=8.34% (20.55R) | costs=$5.69 (swap=$5.40) | rand_p=0.5645 | noTop3R=+5.13
+
+[2026-12-28T17:11:34.866884+00:00] S005 S005_ORB30_US100 | mode=backtester | split=dev | verdict=FAIL | trades=208 | WR=40.9% | PF=0.754 | totalR=-23.59 | mo=-1.03% | maxDD=30.75% (33.09R) | costs=$20.30 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-32.06
+
+[2026-12-28T17:11:37.509242+00:00] S005 S005_ORB30_US100 | mode=backtester | split=validation | verdict=FAIL | trades=296 | WR=50.3% | PF=0.975 | totalR=-3.00 | mo=-0.08% | maxDD=17.48% (17.89R) | costs=$12.53 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-12.95
+
+[2026-12-28T17:11:46.648376+00:00] S005 S005_ORB30_US30 | mode=backtester | split=dev | verdict=FAIL | trades=505 | WR=39.8% | PF=0.822 | totalR=-46.74 | mo=-1.00% | maxDD=54.81% (63.41R) | costs=$52.53 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-58.60
+
+[2026-12-28T17:11:52.801307+00:00] S005 S005_ORB30_US30 | mode=backtester | split=validation | verdict=FAIL | trades=312 | WR=46.2% | PF=0.930 | totalR=-10.01 | mo=-0.28% | maxDD=16.56% (17.62R) | costs=$13.12 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-19.77
+
+[2026-12-28T17:11:55.379989+00:00] S005 S005_ORB30_DAX | mode=backtester | split=validation | verdict=FAIL | trades=321 | WR=36.4% | PF=0.972 | totalR=-5.76 | mo=-0.23% | maxDD=24.16% (24.16R) | costs=$28.99 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-21.59
+
+[2026-12-28T17:11:58.345481+00:00] S005 S005_ORB30_XAUUSD | mode=backtester | split=dev | verdict=FAIL | trades=250 | WR=37.2% | PF=0.884 | totalR=-18.60 | mo=-0.80% | maxDD=33.79% (37.56R) | costs=$53.71 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-30.02
+
+[2026-12-28T17:12:01.606314+00:00] S005 S005_ORB30_XAUUSD | mode=backtester | split=validation | verdict=FAIL | trades=372 | WR=40.3% | PF=0.863 | totalR=-27.89 | mo=-0.78% | maxDD=41.81% (41.81R) | costs=$47.11 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-39.60
+
+[2026-12-28T17:12:13.603542+00:00] S005 S005_ORB30_EURUSD | mode=backtester | split=dev | verdict=FAIL | trades=652 | WR=28.4% | PF=0.664 | totalR=-177.36 | mo=-3.03% | maxDD=166.96% (193.82R) | costs=$137.87 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-189.03
+
+[2026-12-28T17:12:20.391573+00:00] S005 S005_ORB30_EURUSD | mode=backtester | split=validation | verdict=FAIL | trades=448 | WR=29.5% | PF=0.722 | totalR=-99.47 | mo=-2.77% | maxDD=106.54% (110.10R) | costs=$90.27 (swap=$0.00) | rand_p=-1.0000 | noTop3R=-111.08
+
+[2026-12-28T17:14:56.736505+00:00] S006 S006_NQ_RegimeSwitch_M5 | mode=backtester | split=dev | verdict=FAIL | trades=430 | WR=38.8% | PF=0.695 | totalR=-80.14 | mo=-1.68% | maxDD=43.06% (87.22R) | costs=$46.00 (swap=$0.00) | noTop3R=-88.85
+
+[2026-12-28T17:14:59.037605+00:00] S006 S006_NQ_RegimeSwitch_M5 | mode=backtester | split=validation | verdict=FAIL | trades=591 | WR=39.6% | PF=0.734 | totalR=-88.85 | mo=-1.24% | maxDD=49.86% (100.89R) | costs=$34.38 (swap=$0.00) | noTop3R=-96.92
+
+[2026-12-28T17:15:01.389765+00:00] S007 S007_GoldBreakout_3TF | mode=backtester | split=dev | verdict=FAIL | trades=740 | WR=31.1% | PF=0.712 | totalR=-107.02 | mo=-0.33% | maxDD=38.98% (117.87R) | costs=$37.17 (swap=$4.75) | noTop3R=-125.07
+
+[2026-12-28T17:15:03.922985+00:00] S007 S007_GoldBreakout_3TF | mode=backtester | split=validation | verdict=FAIL | trades=1090 | WR=33.7% | PF=0.858 | totalR=-69.92 | mo=-0.65% | maxDD=28.55% (90.00R) | costs=$34.52 (swap=$4.55) | noTop3R=-92.56
+
+[2026-12-28T17:15:09.714005+00:00] S008 S008_USDJPY_Breakout_H1 | mode=backtester | split=dev | verdict=FAIL | trades=406 | WR=36.0% | PF=0.853 | totalR=-24.91 | mo=-0.52% | maxDD=31.32% (34.19R) | costs=$35.45 (swap=$2.81) | noTop3R=-37.55
+
+[2026-12-28T17:15:13.479680+00:00] S008 S008_USDJPY_Breakout_H1 | mode=backtester | split=validation | verdict=POSITIVE_MODEST | trades=302 | WR=42.1% | PF=1.358 | totalR=+42.26 | mo=+1.18% | maxDD=12.30% (13.32R) | costs=$29.52 (swap=$2.15) | noTop3R=+24.31
+
+[2026-12-28T17:15:27.962751+00:00] S009 S009_USDJPY_LondonBO | mode=backtester | split=dev | verdict=POSITIVE_THIN | trades=1308 | WR=46.8% | PF=1.119 | totalR=+51.08 | mo=+0.43% | maxDD=19.37% (35.48R) | costs=$105.61 (swap=$0.00) | noTop3R=+28.71
+
+[2026-12-28T17:15:32.530908+00:00] S009 S009_USDJPY_LondonBO | mode=backtester | split=validation | verdict=POSITIVE_MODEST | trades=433 | WR=47.8% | PF=1.178 | totalR=+24.28 | mo=+0.68% | maxDD=12.20% (14.35R) | costs=$37.47 (swap=$0.00) | noTop3R=+11.88
+
+[2026-12-28T17:15:34.169812+00:00] S010 S010_US100_OpeningMom | mode=backtester | split=dev | verdict=POSITIVE_MODEST | trades=52 | WR=51.9% | PF=1.569 | totalR=+11.27 | mo=+0.49% | maxDD=4.33% (4.75R) | costs=$1.03 (swap=$0.00) | noTop3R=+5.32
+
+[2026-12-28T17:15:36.205635+00:00] S010 S010_US100_OpeningMom | mode=backtester | split=validation | verdict=POSITIVE_MODEST | trades=81 | WR=63.0% | PF=1.504 | totalR=+14.21 | mo=+0.41% | maxDD=4.55% (4.73R) | costs=$1.00 (swap=$0.00) | noTop3R=+8.24
+
+[2026-12-28T17:15:37.174993+00:00] S011 S011_US100_BuyTheDip_D1 | mode=backtester | split=dev | verdict=POSITIVE_MODEST | trades=12 | WR=58.3% | PF=1.411 | totalR=+1.77 | mo=+0.08% | maxDD=2.14% (2.14R) | costs=$0.64 (swap=$0.58) | noTop3R=-2.43
+
+[2026-12-28T17:15:38.311413+00:00] S011 S011_US100_BuyTheDip_D1 | mode=backtester | split=validation | verdict=FAIL | trades=18 | WR=44.4% | PF=0.382 | totalR=-5.25 | mo=-0.16% | maxDD=6.58% (6.68R) | costs=$0.80 (swap=$0.75) | noTop3R=-7.92
+
+[2026-12-28T17:15:39.246487+00:00] S012 S012_Gold_Frontrunner_H1 | mode=backtester | split=dev | verdict=FAIL | trades=189 | WR=65.1% | PF=0.529 | totalR=-36.72 | mo=-0.34% | maxDD=39.66% (41.53R) | costs=$32.60 (swap=$1.13) | noTop3R=-38.52
+
+[2026-12-28T17:15:40.546216+00:00] S012 S012_Gold_Frontrunner_H1 | mode=backtester | split=validation | verdict=FAIL | trades=318 | WR=66.7% | PF=0.698 | totalR=-35.64 | mo=-1.00% | maxDD=42.70% (42.88R) | costs=$36.84 (swap=$0.84) | noTop3R=-37.36
+
+[2026-12-28T17:15:46.229913+00:00] S013 S013_USDJPY_Frontrunner_H1 | mode=backtester | split=dev | verdict=FAIL | trades=438 | WR=69.6% | PF=0.748 | totalR=-37.80 | mo=-0.80% | maxDD=37.99% (37.99R) | costs=$58.72 (swap=$0.54) | noTop3R=-39.17
+
+[2026-12-28T17:15:49.708325+00:00] S013 S013_USDJPY_Frontrunner_H1 | mode=backtester | split=validation | verdict=FAIL | trades=333 | WR=69.7% | PF=0.703 | totalR=-34.90 | mo=-0.98% | maxDD=44.90% (45.05R) | costs=$48.85 (swap=$0.41) | noTop3R=-36.30
+
+[2026-12-28T17:15:53.203904+00:00] S014 S014a_Gold_LondonBO_RealCost | mode=backtester | split=dev | verdict=FAIL | trades=510 | WR=41.4% | PF=0.817 | totalR=-48.98 | mo=-0.45% | maxDD=49.92% (50.31R) | costs=$61.15 (swap=$0.00) | noTop3R=-54.23
+
+[2026-12-28T17:15:56.911297+00:00] S142 S014b_Gold_M5_EMA_ADX | mode=backtester | split=dev | verdict=FAIL | trades=458 | WR=28.6% | PF=0.509 | totalR=-164.65 | mo=-6.90% | maxDD=179.75% (180.66R) | costs=$119.08 (swap=$0.00) | noTop3R=-185.90
+
+[2026-12-28T17:15:57.738278+00:00] S143 S014c_Gold_ThuFri24h_Claim | mode=backtester | split=dev | verdict=FAIL | trades=104 | WR=50.0% | PF=0.894 | totalR=-36.63 | mo=-0.34% | maxDD=59.79% (82.51R) | costs=$72.62 (swap=$18.54) | noTop3R=-102.46
+
+[2026-12-28T17:16:02.047239+00:00] S014 S014a_Gold_LondonBO_RealCost | mode=backtester | split=validation | verdict=POSITIVE_THIN | trades=752 | WR=43.9% | PF=1.005 | totalR=+1.99 | mo=+0.06% | maxDD=28.77% (38.51R) | costs=$46.90 (swap=$0.00) | noTop3R=-3.35
+
+[2026-12-28T17:16:06.319299+00:00] S142 S014b_Gold_M5_EMA_ADX | mode=backtester | split=validation | verdict=FAIL | trades=608 | WR=21.7% | PF=0.696 | totalR=-150.10 | mo=-4.23% | maxDD=151.96% (151.96R) | costs=$158.08 (swap=$0.00) | noTop3R=-179.32
+
+[2026-12-28T17:16:07.195528+00:00] S143 S014c_Gold_ThuFri24h_Claim | mode=backtester | split=validation | verdict=FAIL | trades=149 | WR=53.7% | PF=0.821 | totalR=-193.62 | mo=-5.39% | maxDD=192.10% (340.94R) | costs=$103.94 (swap=$26.46) | noTop3R=-301.83
+
+[2026-12-28T17:16:20.715601+00:00] S015 S015_Day20Best_GBPUSD_8_90 | mode=backtester | split=validation | verdict=FAIL | trades=187 | WR=37.4% | PF=0.847 | totalR=-18.67 | mo=-0.53% | maxDD=36.08% (44.18R) | costs=$16.80 (swap=$2.10)
+
+[2026-12-28T17:29:12.439675+00:00] S005 S005_US100_B0_exact_4R | mode=backtester | split=val_2023 | verdict=POSITIVE_THIN | trades=147 | WR=50.3% | PF=1.031 | totalR=+1.93 | mo=+0.16% | maxDD=12.56% (12.93R) | costs=$5.94 (swap=$0.00)
+
+[2026-12-28T17:29:13.750467+00:00] S005 S005_US100_V1_long_only_EOD | mode=backtester | split=val_2023 | verdict=POSITIVE_THIN | trades=108 | WR=52.8% | PF=1.179 | totalR=+7.52 | mo=+0.65% | maxDD=10.26% (10.79R) | costs=$4.58 (swap=$0.00)
+
+[2026-12-28T17:29:30.341150+00:00] S005 S005_US30_B0_exact_4R | mode=backtester | split=val_2023 | verdict=FAIL | trades=140 | WR=40.0% | PF=0.898 | totalR=-6.50 | mo=-0.56% | maxDD=21.06% (21.58R) | costs=$6.35 (swap=$0.00)
+
+[2026-12-28T17:29:33.078361+00:00] S005 S005_US30_V3_mean15_midSL_3R | mode=backtester | split=val_2023 | verdict=POSITIVE_THIN | trades=158 | WR=35.4% | PF=1.077 | totalR=+7.76 | mo=+0.67% | maxDD=16.20% (18.74R) | costs=$12.89 (swap=$0.00)
+
+[2026-12-28T17:29:45.323585+00:00] S005 S005_DAX_B0_exact_4R | mode=backtester | split=val_2023 | verdict=FAIL | trades=152 | WR=34.9% | PF=0.917 | totalR=-7.75 | mo=-0.65% | maxDD=14.77% (15.88R) | costs=$13.88 (swap=$0.00)
+
+[2026-12-28T17:29:47.800315+00:00] S005 S005_DAX_V2_both_2R | mode=backtester | split=val_2023 | verdict=FAIL | trades=152 | WR=39.5% | PF=0.941 | totalR=-5.22 | mo=-0.44% | maxDD=12.72% (13.81R) | costs=$13.88 (swap=$0.00)
+
+[2026-12-28T17:29:58.190861+00:00] S005 S005_XAUUSD_B0_exact_4R | mode=backtester | split=val_2023 | verdict=POSITIVE_THIN | trades=119 | WR=35.3% | PF=1.125 | totalR=+8.32 | mo=+0.70% | maxDD=10.45% (12.12R) | costs=$14.62 (swap=$0.00)
+
+[2026-12-28T17:29:59.594260+00:00] S005 S005_XAUUSD_V2_both_2R | mode=backtester | split=val_2023 | verdict=POSITIVE_THIN | trades=119 | WR=40.3% | PF=1.093 | totalR=+5.53 | mo=+0.47% | maxDD=11.67% (13.19R) | costs=$14.61 (swap=$0.00)
+
+[2026-12-28T17:30:29.881687+00:00] S005 S005_EURUSD_B0_exact_4R | mode=backtester | split=val_2023 | verdict=FAIL | trades=151 | WR=31.8% | PF=0.714 | totalR=-33.90 | mo=-2.92% | maxDD=39.81% (42.28R) | costs=$30.05 (swap=$0.00)
+
+[2026-12-28T17:30:34.652785+00:00] S005 S005_EURUSD_V1_long_only_EOD | mode=backtester | split=val_2023 | verdict=FAIL | trades=80 | WR=33.8% | PF=0.691 | totalR=-19.14 | mo=-1.65% | maxDD=23.61% (23.96R) | costs=$16.02 (swap=$0.00)
+
+[2026-12-28T17:30:46.832909+00:00] S006 S006_B0_exact | mode=backtester | split=val_2023 | verdict=FAIL | trades=255 | WR=43.5% | PF=0.964 | totalR=-4.69 | mo=-0.20% | maxDD=8.41% (17.48R) | costs=$10.98 (swap=$0.00)
+
+[2026-12-28T17:30:48.893306+00:00] S006 S006_V1_trend_only | mode=backtester | split=val_2023 | verdict=PASS_MATCH | trades=147 | WR=42.2% | PF=1.224 | totalR=+19.41 | mo=+0.82% | maxDD=5.03% (11.48R) | costs=$5.09 (swap=$0.00)
+
+[2026-12-28T17:31:13.745947+00:00] S001 S001_V2_coil_le12_med | mode=backtester | split=validation | verdict=FAIL | trades=467 | WR=45.0% | PF=0.858 | totalR=-30.67 | mo=-0.87% | maxDD=34.30% (34.42R) | costs=$55.42 (swap=$0.00)
+
+[2026-12-28T17:31:34.164946+00:00] S002 S002_V2_usdjpy_m1_short30m | mode=backtester | split=validation | verdict=POSITIVE_IMPROVED | trades=418 | WR=49.5% | PF=1.009 | totalR=+0.14 | mo=+0.00% | maxDD=5.03% (5.11R) | costs=$9.11 (swap=$0.00)
+
+[2026-12-28T17:31:40.141513+00:00] S007 S007_XAUUSD_V2_dc50_h1h4 | mode=backtester | split=validation | verdict=FAIL | trades=255 | WR=37.3% | PF=0.972 | totalR=-2.61 | mo=-0.04% | maxDD=12.02% (26.78R) | costs=$7.06 (swap=$2.17)
+
+[2026-12-28T17:31:53.798259+00:00] S008 S008_USDJPY_V3_ema100_k25_tp4 | mode=backtester | split=validation | verdict=POSITIVE_IMPROVED | trades=217 | WR=45.6% | PF=1.127 | totalR=+16.25 | mo=+0.46% | maxDD=31.23% (32.76R) | costs=$22.01 (swap=$2.20)
+
+[2026-12-28T17:32:36.560882+00:00] S009 S009_V1_mid_sl | mode=backtester | split=validation | verdict=POSITIVE_IMPROVED | trades=433 | WR=42.7% | PF=1.191 | totalR=+45.48 | mo=+1.27% | maxDD=15.54% (18.17R) | costs=$73.34 (swap=$0.00)
+
+[2026-12-28T17:32:42.910357+00:00] S010 S010_V2_z12_35_tight | mode=backtester | split=validation | verdict=POSITIVE_IMPROVED | trades=145 | WR=51.0% | PF=1.378 | totalR=+26.41 | mo=+0.76% | maxDD=7.77% (8.14R) | costs=$3.01 (swap=$0.00)
+
+[2026-12-28T17:32:45.849881+00:00] S011 S011_V3_2dn_sma200_h3 | mode=backtester | split=validation | verdict=POSITIVE_IMPROVED | trades=38 | WR=52.6% | PF=1.069 | totalR=+0.65 | mo=+0.03% | maxDD=2.17% (2.17R) | costs=$1.26 (swap=$1.14)
+
+[2026-12-28T17:32:48.033223+00:00] S012 S012_XAUUSD_V2_brk_retest_ema50 | mode=backtester | split=validation | verdict=FAIL | trades=300 | WR=34.3% | PF=0.848 | totalR=-34.29 | mo=-0.96% | maxDD=43.67% (50.94R) | costs=$42.96 (swap=$2.26)
+
+[2026-12-28T17:33:01.463822+00:00] S013 S013_USDJPY_V2_brk_retest_ema50 | mode=backtester | split=validation | verdict=FAIL | trades=310 | WR=38.4% | PF=0.877 | totalR=-28.99 | mo=-0.81% | maxDD=50.39% (53.30R) | costs=$70.89 (swap=$1.31)
+
+[2026-12-28T17:33:11.327568+00:00] S014 S014a_V1_rng5_ema200 | mode=backtester | split=validation | verdict=POSITIVE_IMPROVED | trades=414 | WR=45.4% | PF=1.098 | totalR=+18.96 | mo=+0.53% | maxDD=12.87% (15.64R) | costs=$23.88 (swap=$0.00)
+
+[2026-12-28T17:33:17.549938+00:00] S142 S014b_V2_m15_adx25 | mode=backtester | split=validation | verdict=FAIL | trades=222 | WR=34.2% | PF=0.705 | totalR=-43.11 | mo=-1.22% | maxDD=48.56% (50.09R) | costs=$25.50 (swap=$0.00)
+
+[2026-12-28T17:33:56.490777+00:00] S015 S015_V3_H4_top3_10_50 | mode=backtester | split=validation | verdict=POSITIVE_IMPROVED | trades=266 | WR=37.2% | PF=1.093 | totalR=+10.07 | mo=+0.10% | maxDD=7.42% (24.00R) | costs=$5.85 (swap=$3.31)
+
+[2026-12-28T17:42:59.576381+00:00] S007 S007F_V3_k15_sl25_notrail_h27 | mode=backtester | split=val_2023 | verdict=FAIL | trades=493 | WR=36.1% | PF=0.986 | totalR=-3.20 | mo=-0.09% | maxDD=15.71% (48.03R) | costs=$16.21 (swap=$1.44)
+
+[2026-12-28T17:43:15.313783+00:00] S008 S008F_V3_k20_sl20_h43_ema100 | mode=backtester | split=val_2023 | verdict=FAIL | trades=87 | WR=33.3% | PF=0.997 | totalR=-0.17 | mo=-0.01% | maxDD=14.37% (16.69R) | costs=$7.66 (swap=$1.27)
+
+[2026-12-28T17:43:21.808742+00:00] S010 S010F_V2_m30_z13_28_eod_sl10 | mode=backtester | split=val_2023 | verdict=POSITIVE_IMPROVED | trades=52 | WR=48.1% | PF=1.251 | totalR=+4.95 | mo=+0.44% | maxDD=2.71% (2.78R) | costs=$0.82 (swap=$0.00)
+
+[2026-12-28T17:43:26.779673+00:00] S012 S012F_XAUUSD_V3_both_lb24_limit_to_lvl | mode=backtester | split=val_2023 | verdict=FAIL | trades=619 | WR=69.5% | PF=0.676 | totalR=-61.69 | mo=-2.61% | maxDD=33.44% (66.93R) | costs=$25.38 (swap=$1.67)
+
+[2026-12-28T17:43:46.270302+00:00] S013 S013F_USDJPY_V2_both_lb16_tp035 | mode=backtester | split=val_2023 | verdict=FAIL | trades=651 | WR=72.3% | PF=0.670 | totalR=-63.45 | mo=-2.67% | maxDD=33.21% (67.02R) | costs=$26.54 (swap=$1.85)
+
+[2026-12-28T17:57:08.124092+00:00] S012 S012C_XAUUSD_F5_p5_3_wide3atr_be_tight | mode=backtester | split=val_2023 | verdict=FAIL | trades=343 | WR=50.1% | PF=0.773 | totalR=-12.95 | mo=-0.55% | maxDD=13.11% (26.65R) | costs=$9.73 (swap=$0.23)
+
+[2026-12-28T17:57:46.742236+00:00] S013 S013C_USDJPY_F5_p5_3_wide3atr_be_tight | mode=backtester | split=val_2023 | verdict=FAIL | trades=392 | WR=50.5% | PF=0.849 | totalR=-9.78 | mo=-0.41% | maxDD=9.41% (19.38R) | costs=$9.95 (swap=$0.36)
+
+[2026-12-28T17:57:57.455421+00:00] S007 S007D_G2_k20_sl15_h120 | mode=backtester | split=val_2023 | verdict=FAIL | trades=423 | WR=27.2% | PF=0.955 | totalR=-11.94 | mo=-0.34% | maxDD=21.54% (66.67R) | costs=$21.57 (swap=$2.66)
+
+[2026-12-28T17:58:04.504577+00:00] S010 S010D_M1_body070_z12_30_eod | mode=backtester | split=val_2023 | verdict=POSITIVE_IMPROVED | trades=37 | WR=45.9% | PF=1.227 | totalR=+3.69 | mo=+0.33% | maxDD=5.35% (5.35R) | costs=$0.66 (swap=$0.00)
+

@@ -1,0 +1,1 @@
+Gotobi Fix on USDJPY (M1 bid/ask), EURJPY (M5 bid/ask, ends 2022-01-20), GBPJPY (M15 approx). Exact 6 rules from CASE01_The_Gotobi_Fix.pdf + JP bank holidays 2010-2022. Fixed 0.001 lot/pair ($100 scaled 1000x from $100K/1 lot). Includes ordinary-day & ±5 min placebos.

@@ -1,0 +1,1 @@
+Turtle Soup family on US100 (M5 bid/ask + D1): Literal fixed-10pt, Literal ATR-0.05x, Plus One D1, D1 Descendant (10d low), P2.08 Half-Bank+Runner. Includes 2000-trial random-entry coin-flip control & swap vs no-swap drag.

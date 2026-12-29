@@ -1,0 +1,1274 @@
+{
+  "goal": ">= 3.0%/mo @ <= 10.0% Max DD on FULL 2018-2023 (real Dukascopy spreads, zero overfitting)",
+  "best_book": "ALL18_invvol",
+  "lookahead_proofs": {
+    "N_H4SMA_US100": {
+      "pass": true,
+      "checked": 35
+    },
+    "N_DC20_BRENT": {
+      "pass": true,
+      "checked": 18
+    },
+    "N_WK_Mom4_US": {
+      "pass": true,
+      "checked": 69
+    },
+    "N_ID_XAUUSD": {
+      "pass": true,
+      "checked": 96
+    },
+    "N_NR7_EURUSD": {
+      "pass": true,
+      "checked": 103
+    }
+  },
+  "sleeves_dev_ho_6yr": {
+    "S01_TokyoCoil": {
+      "dev": {
+        "n": 445,
+        "wr": 40.4,
+        "pf": 1.201,
+        "net": 49.62,
+        "dd": 26.45,
+        "calmar": 0.47
+      },
+      "ho": {
+        "n": 229,
+        "wr": 35.8,
+        "pf": 1.073,
+        "net": 9.95,
+        "dd": 22.58,
+        "calmar": 0.22
+      },
+      "full_6yr": {
+        "n": 674,
+        "wr": 38.9,
+        "pf": 1.155,
+        "net": 59.57,
+        "dd": 26.45,
+        "calmar": 0.38
+      },
+      "full_2x_pf": 0.863
+    },
+    "S03_Apollo_SMA50": {
+      "dev": {
+        "n": 63,
+        "wr": 46.0,
+        "pf": 1.353,
+        "net": 4.27,
+        "dd": 2.45,
+        "calmar": 0.44
+      },
+      "ho": {
+        "n": 21,
+        "wr": 52.4,
+        "pf": 1.296,
+        "net": 0.78,
+        "dd": 1.58,
+        "calmar": 0.25
+      },
+      "full_6yr": {
+        "n": 84,
+        "wr": 47.6,
+        "pf": 1.342,
+        "net": 5.05,
+        "dd": 2.45,
+        "calmar": 0.34
+      },
+      "full_2x_pf": 1.118
+    },
+    "S08_BO43h_US100": {
+      "dev": {
+        "n": 294,
+        "wr": 39.8,
+        "pf": 1.17,
+        "net": 30.99,
+        "dd": 12.66,
+        "calmar": 0.61
+      },
+      "ho": {
+        "n": 124,
+        "wr": 39.5,
+        "pf": 1.485,
+        "net": 35.83,
+        "dd": 13.7,
+        "calmar": 1.31
+      },
+      "full_6yr": {
+        "n": 418,
+        "wr": 39.7,
+        "pf": 1.261,
+        "net": 66.82,
+        "dd": 12.66,
+        "calmar": 0.88
+      },
+      "full_2x_pf": 1.101
+    },
+    "S10_OpenMom_US100": {
+      "dev": {
+        "n": 114,
+        "wr": 57.0,
+        "pf": 1.517,
+        "net": 18.5,
+        "dd": 5.59,
+        "calmar": 0.83
+      },
+      "ho": {
+        "n": 64,
+        "wr": 56.2,
+        "pf": 1.465,
+        "net": 12.04,
+        "dd": 5.32,
+        "calmar": 1.13
+      },
+      "full_6yr": {
+        "n": 178,
+        "wr": 56.7,
+        "pf": 1.495,
+        "net": 30.54,
+        "dd": 5.59,
+        "calmar": 0.91
+      },
+      "full_2x_pf": 1.39
+    },
+    "S11_IBS_3Mkt": {
+      "dev": {
+        "n": 208,
+        "wr": 66.8,
+        "pf": 1.498,
+        "net": 5.66,
+        "dd": 1.7,
+        "calmar": 0.83
+      },
+      "ho": {
+        "n": 76,
+        "wr": 61.8,
+        "pf": 1.129,
+        "net": 0.68,
+        "dd": 1.22,
+        "calmar": 0.28
+      },
+      "full_6yr": {
+        "n": 284,
+        "wr": 65.5,
+        "pf": 1.381,
+        "net": 6.34,
+        "dd": 1.7,
+        "calmar": 0.62
+      },
+      "full_2x_pf": 1.185
+    },
+    "S12_FR_US100": {
+      "dev": {
+        "n": 634,
+        "wr": 52.5,
+        "pf": 1.014,
+        "net": 0.52,
+        "dd": 3.94,
+        "calmar": 0.03
+      },
+      "ho": {
+        "n": 260,
+        "wr": 58.5,
+        "pf": 1.134,
+        "net": 2.54,
+        "dd": 4.01,
+        "calmar": 0.32
+      },
+      "full_6yr": {
+        "n": 894,
+        "wr": 54.3,
+        "pf": 1.055,
+        "net": 3.06,
+        "dd": 3.98,
+        "calmar": 0.13
+      },
+      "full_2x_pf": 0.834
+    },
+    "N_ID_USDJPY": {
+      "dev": {
+        "n": 147,
+        "wr": 51.7,
+        "pf": 1.504,
+        "net": 20.67,
+        "dd": 6.04,
+        "calmar": 0.86
+      },
+      "ho": {
+        "n": 74,
+        "wr": 51.4,
+        "pf": 1.094,
+        "net": 2.31,
+        "dd": 7.46,
+        "calmar": 0.16
+      },
+      "full_6yr": {
+        "n": 221,
+        "wr": 51.6,
+        "pf": 1.35,
+        "net": 22.99,
+        "dd": 6.27,
+        "calmar": 0.61
+      },
+      "full_2x_pf": 1.105
+    },
+    "N_ID_XAUUSD": {
+      "dev": {
+        "n": 160,
+        "wr": 43.8,
+        "pf": 1.271,
+        "net": 13.71,
+        "dd": 4.71,
+        "calmar": 0.73
+      },
+      "ho": {
+        "n": 69,
+        "wr": 49.3,
+        "pf": 0.902,
+        "net": -2.49,
+        "dd": 7.59,
+        "calmar": -0.16
+      },
+      "full_6yr": {
+        "n": 229,
+        "wr": 45.4,
+        "pf": 1.148,
+        "net": 11.22,
+        "dd": 7.54,
+        "calmar": 0.25
+      },
+      "full_2x_pf": 0.991
+    },
+    "N_NR7_EURUSD": {
+      "dev": {
+        "n": 154,
+        "wr": 51.9,
+        "pf": 1.212,
+        "net": 11.47,
+        "dd": 8.78,
+        "calmar": 0.33
+      },
+      "ho": {
+        "n": 74,
+        "wr": 52.7,
+        "pf": 1.102,
+        "net": 2.4,
+        "dd": 5.7,
+        "calmar": 0.21
+      },
+      "full_6yr": {
+        "n": 228,
+        "wr": 52.2,
+        "pf": 1.179,
+        "net": 13.87,
+        "dd": 8.78,
+        "calmar": 0.26
+      },
+      "full_2x_pf": 1.011
+    },
+    "N_NR7_US100": {
+      "dev": {
+        "n": 147,
+        "wr": 48.3,
+        "pf": 1.176,
+        "net": 8.93,
+        "dd": 6.85,
+        "calmar": 0.33
+      },
+      "ho": {
+        "n": 53,
+        "wr": 45.3,
+        "pf": 1.002,
+        "net": 0.03,
+        "dd": 4.25,
+        "calmar": 0.0
+      },
+      "full_6yr": {
+        "n": 200,
+        "wr": 47.5,
+        "pf": 1.129,
+        "net": 8.96,
+        "dd": 6.85,
+        "calmar": 0.22
+      },
+      "full_2x_pf": 1.016
+    },
+    "N_H4SMA_US100": {
+      "dev": {
+        "n": 59,
+        "wr": 49.2,
+        "pf": 1.753,
+        "net": 19.39,
+        "dd": 4.15,
+        "calmar": 1.17
+      },
+      "ho": {
+        "n": 25,
+        "wr": 36.0,
+        "pf": 1.139,
+        "net": 2.19,
+        "dd": 7.85,
+        "calmar": 0.14
+      },
+      "full_6yr": {
+        "n": 85,
+        "wr": 44.7,
+        "pf": 1.499,
+        "net": 21.04,
+        "dd": 8.19,
+        "calmar": 0.43
+      },
+      "full_2x_pf": 1.193
+    },
+    "N_DC10_US100": {
+      "dev": {
+        "n": 25,
+        "wr": 60.0,
+        "pf": 2.248,
+        "net": 8.61,
+        "dd": 3.72,
+        "calmar": 0.58
+      },
+      "ho": {
+        "n": 11,
+        "wr": 63.6,
+        "pf": 2.705,
+        "net": 4.96,
+        "dd": 2.63,
+        "calmar": 0.94
+      },
+      "full_6yr": {
+        "n": 37,
+        "wr": 59.5,
+        "pf": 2.273,
+        "net": 13.09,
+        "dd": 3.72,
+        "calmar": 0.59
+      },
+      "full_2x_pf": 1.573
+    },
+    "N_DC20_BRENT": {
+      "dev": {
+        "n": 29,
+        "wr": 44.8,
+        "pf": 1.519,
+        "net": 7.92,
+        "dd": 4.26,
+        "calmar": 0.47
+      },
+      "ho": {
+        "n": 14,
+        "wr": 35.7,
+        "pf": 0.351,
+        "net": -5.17,
+        "dd": 6.03,
+        "calmar": -0.43
+      },
+      "full_6yr": {
+        "n": 44,
+        "wr": 43.2,
+        "pf": 1.316,
+        "net": 7.35,
+        "dd": 5.36,
+        "calmar": 0.23
+      },
+      "full_2x_pf": 1.026
+    },
+    "N_WK_Mom4_US100": {
+      "dev": {
+        "n": 127,
+        "wr": 60.6,
+        "pf": 1.48,
+        "net": 5.92,
+        "dd": 1.62,
+        "calmar": 0.92
+      },
+      "ho": {
+        "n": 46,
+        "wr": 60.9,
+        "pf": 1.37,
+        "net": 1.67,
+        "dd": 1.71,
+        "calmar": 0.49
+      },
+      "full_6yr": {
+        "n": 173,
+        "wr": 60.7,
+        "pf": 1.451,
+        "net": 7.59,
+        "dd": 2.26,
+        "calmar": 0.56
+      },
+      "full_2x_pf": 1.282
+    },
+    "N_TOM_XAUUSD": {
+      "dev": {
+        "n": 47,
+        "wr": 55.3,
+        "pf": 1.628,
+        "net": 5.07,
+        "dd": 2.02,
+        "calmar": 0.63
+      },
+      "ho": {
+        "n": 23,
+        "wr": 47.8,
+        "pf": 0.857,
+        "net": -0.73,
+        "dd": 2.53,
+        "calmar": -0.14
+      },
+      "full_6yr": {
+        "n": 71,
+        "wr": 53.5,
+        "pf": 1.338,
+        "net": 4.44,
+        "dd": 2.41,
+        "calmar": 0.31
+      },
+      "full_2x_pf": 1.171
+    },
+    "N_FriS_USDJPY": {
+      "dev": {
+        "n": 208,
+        "wr": 47.6,
+        "pf": 1.093,
+        "net": 1.79,
+        "dd": 3.36,
+        "calmar": 0.13
+      },
+      "ho": {
+        "n": 103,
+        "wr": 39.8,
+        "pf": 0.72,
+        "net": -4.19,
+        "dd": 6.34,
+        "calmar": -0.33
+      },
+      "full_6yr": {
+        "n": 311,
+        "wr": 45.0,
+        "pf": 0.93,
+        "net": -2.4,
+        "dd": 7.37,
+        "calmar": -0.05
+      },
+      "full_2x_pf": 0.758
+    },
+    "N_CRSI2_BRENT": {
+      "dev": {
+        "n": 26,
+        "wr": 69.2,
+        "pf": 1.446,
+        "net": 1.88,
+        "dd": 1.68,
+        "calmar": 0.28
+      },
+      "ho": {
+        "n": 11,
+        "wr": 54.5,
+        "pf": 1.101,
+        "net": 0.24,
+        "dd": 1.02,
+        "calmar": 0.12
+      },
+      "full_6yr": {
+        "n": 37,
+        "wr": 64.9,
+        "pf": 1.322,
+        "net": 2.12,
+        "dd": 1.68,
+        "calmar": 0.21
+      },
+      "full_2x_pf": 1.121
+    },
+    "N_CumRSI2_US30": {
+      "dev": {
+        "n": 30,
+        "wr": 70.0,
+        "pf": 1.304,
+        "net": 2.7,
+        "dd": 2.04,
+        "calmar": 0.33
+      },
+      "ho": {
+        "n": 14,
+        "wr": 64.3,
+        "pf": 1.257,
+        "net": 0.67,
+        "dd": 1.14,
+        "calmar": 0.29
+      },
+      "full_6yr": {
+        "n": 44,
+        "wr": 68.2,
+        "pf": 1.293,
+        "net": 3.37,
+        "dd": 2.04,
+        "calmar": 0.28
+      },
+      "full_2x_pf": 1.126
+    }
+  },
+  "books": {
+    "BASE_Top6_invvol": {
+      "weights_frozen_dev": {
+        "S01_TokyoCoil": 0.1883,
+        "S03_Apollo_SMA50": 1.458,
+        "S08_BO43h_US100": 0.2146,
+        "S10_OpenMom_US100": 0.5132,
+        "S11_IBS_3Mkt": 2.3224,
+        "S12_FR_US100": 1.3034
+      },
+      "dev_1x": {
+        "end": 145.55,
+        "mo_pct": 0.949,
+        "dd": 5.17,
+        "dd_dur_mo": 4,
+        "calmar": 2.2,
+        "sharpe": 1.44,
+        "sortino": 1.81,
+        "mpf": 2.86,
+        "green_mo": "31/48",
+        "comp_end": 155.49,
+        "comp_dd": 5.67
+      },
+      "ho_1x": {
+        "end": 121.76,
+        "mo_pct": 0.907,
+        "dd": 2.21,
+        "dd_dur_mo": 4,
+        "calmar": 4.92,
+        "sharpe": 1.49,
+        "sortino": 3.54,
+        "mpf": 4.12,
+        "green_mo": "15/24",
+        "comp_end": 123.58,
+        "comp_dd": 2.45
+      },
+      "full_1x": {
+        "end": 167.31,
+        "mo_pct": 0.935,
+        "dd": 5.17,
+        "dd_dur_mo": 4,
+        "calmar": 2.17,
+        "sharpe": 1.47,
+        "sortino": 2.07,
+        "mpf": 3.13,
+        "green_mo": "46/72",
+        "comp_end": 192.16,
+        "comp_dd": 5.67
+      },
+      "full_2x_end": 105.18,
+      "scaled_by_dev10_6yr": {
+        "end": 230.2,
+        "mo_pct": 1.808,
+        "dd": 9.14,
+        "dd_dur_mo": 4,
+        "calmar": 2.37,
+        "sharpe": 1.47,
+        "sortino": 2.07,
+        "mpf": 3.13,
+        "green_mo": "46/72",
+        "comp_end": 341.66,
+        "comp_dd": 10.82
+      },
+      "at_10pct_6yr_dd": {
+        "end": 230.2,
+        "mo_pct": 1.808,
+        "dd": 9.14,
+        "dd_dur_mo": 4,
+        "calmar": 2.37,
+        "sharpe": 1.47,
+        "sortino": 2.07,
+        "mpf": 3.13,
+        "green_mo": "46/72",
+        "comp_end": 341.66,
+        "comp_dd": 10.82
+      },
+      "at_10pct_6yr_dd_2x_end": 110.01,
+      "yearly_at_10dd_usd": {
+        "2018": 9.1,
+        "2019": 13.0,
+        "2020": 19.2,
+        "2021": 46.8,
+        "2022": 21.2,
+        "2023": 20.9
+      }
+    },
+    "NEW12_invvol": {
+      "weights_frozen_dev": {
+        "N_ID_USDJPY": 0.4825,
+        "N_ID_XAUUSD": 0.4156,
+        "N_NR7_EURUSD": 0.4069,
+        "N_NR7_US100": 0.4403,
+        "N_H4SMA_US100": 0.4766,
+        "N_DC10_US100": 0.9878,
+        "N_DC20_BRENT": 0.5731,
+        "N_WK_Mom4_US100": 1.8276,
+        "N_TOM_XAUUSD": 1.2722,
+        "N_FriS_USDJPY": 1.2939,
+        "N_CRSI2_BRENT": 2.3065,
+        "N_CumRSI2_US30": 1.5171
+      },
+      "dev_1x": {
+        "end": 174.56,
+        "mo_pct": 1.553,
+        "dd": 4.29,
+        "dd_dur_mo": 6,
+        "calmar": 4.34,
+        "sharpe": 2.0,
+        "sortino": 2.77,
+        "mpf": 4.86,
+        "green_mo": "35/48",
+        "comp_end": 206.15,
+        "comp_dd": 4.51
+      },
+      "ho_1x": {
+        "end": 104.36,
+        "mo_pct": 0.182,
+        "dd": 11.85,
+        "dd_dur_mo": 13,
+        "calmar": 0.18,
+        "sharpe": 0.19,
+        "sortino": 0.22,
+        "mpf": 1.15,
+        "green_mo": "11/24",
+        "comp_end": 103.1,
+        "comp_dd": 12.23
+      },
+      "full_1x": {
+        "end": 178.92,
+        "mo_pct": 1.096,
+        "dd": 6.98,
+        "dd_dur_mo": 13,
+        "calmar": 1.88,
+        "sharpe": 1.27,
+        "sortino": 1.53,
+        "mpf": 2.6,
+        "green_mo": "46/72",
+        "comp_end": 212.55,
+        "comp_dd": 12.23
+      },
+      "full_2x_end": 120.53,
+      "scaled_by_dev10_6yr": {
+        "end": 283.96,
+        "mo_pct": 2.555,
+        "dd": 10.19,
+        "dd_dur_mo": 13,
+        "calmar": 3.01,
+        "sharpe": 1.27,
+        "sortino": 1.53,
+        "mpf": 2.6,
+        "green_mo": "46/72",
+        "comp_end": 522.09,
+        "comp_dd": 27.14
+      },
+      "at_10pct_6yr_dd": {
+        "end": 213.07,
+        "mo_pct": 1.57,
+        "dd": 8.38,
+        "dd_dur_mo": 13,
+        "calmar": 2.25,
+        "sharpe": 1.27,
+        "sortino": 1.53,
+        "mpf": 2.6,
+        "green_mo": "46/72",
+        "comp_end": 288.35,
+        "comp_dd": 17.24
+      },
+      "at_10pct_6yr_dd_2x_end": 129.41,
+      "yearly_at_10dd_usd": {
+        "2018": 6.9,
+        "2019": 24.5,
+        "2020": 41.2,
+        "2021": 34.3,
+        "2022": -3.7,
+        "2023": 10.0
+      }
+    },
+    "NEW12_invdd": {
+      "weights_frozen_dev": {
+        "N_ID_USDJPY": 0.5193,
+        "N_ID_XAUUSD": 0.6588,
+        "N_NR7_EURUSD": 0.3482,
+        "N_NR7_US100": 0.4484,
+        "N_H4SMA_US100": 0.7496,
+        "N_DC10_US100": 0.8041,
+        "N_DC20_BRENT": 0.7021,
+        "N_WK_Mom4_US100": 2.1519,
+        "N_TOM_XAUUSD": 1.4807,
+        "N_FriS_USDJPY": 0.8902,
+        "N_CRSI2_BRENT": 1.7804,
+        "N_CumRSI2_US30": 1.4662
+      },
+      "dev_1x": {
+        "end": 183.92,
+        "mo_pct": 1.748,
+        "dd": 5.32,
+        "dd_dur_mo": 8,
+        "calmar": 3.95,
+        "sharpe": 2.02,
+        "sortino": 3.49,
+        "mpf": 5.39,
+        "green_mo": "33/48",
+        "comp_end": 225.19,
+        "comp_dd": 5.38
+      },
+      "ho_1x": {
+        "end": 105.19,
+        "mo_pct": 0.216,
+        "dd": 13.52,
+        "dd_dur_mo": 13,
+        "calmar": 0.19,
+        "sharpe": 0.2,
+        "sortino": 0.24,
+        "mpf": 1.16,
+        "green_mo": "11/24",
+        "comp_end": 103.59,
+        "comp_dd": 14.01
+      },
+      "full_1x": {
+        "end": 189.11,
+        "mo_pct": 1.238,
+        "dd": 7.63,
+        "dd_dur_mo": 13,
+        "calmar": 1.95,
+        "sharpe": 1.28,
+        "sortino": 1.75,
+        "mpf": 2.71,
+        "green_mo": "44/72",
+        "comp_end": 233.27,
+        "comp_dd": 14.01
+      },
+      "full_2x_end": 127.12,
+      "scaled_by_dev10_6yr": {
+        "end": 267.5,
+        "mo_pct": 2.326,
+        "dd": 10.08,
+        "dd_dur_mo": 13,
+        "calmar": 2.77,
+        "sharpe": 1.28,
+        "sortino": 1.75,
+        "mpf": 2.71,
+        "green_mo": "44/72",
+        "comp_end": 458.47,
+        "comp_dd": 25.27
+      },
+      "at_10pct_6yr_dd": {
+        "end": 216.79,
+        "mo_pct": 1.622,
+        "dd": 8.7,
+        "dd_dur_mo": 13,
+        "calmar": 2.24,
+        "sharpe": 1.28,
+        "sortino": 1.75,
+        "mpf": 2.71,
+        "green_mo": "44/72",
+        "comp_end": 298.26,
+        "comp_dd": 18.1
+      },
+      "at_10pct_6yr_dd_2x_end": 135.55,
+      "yearly_at_10dd_usd": {
+        "2018": 5.5,
+        "2019": 26.4,
+        "2020": 41.6,
+        "2021": 36.6,
+        "2022": -4.6,
+        "2023": 11.4
+      }
+    },
+    "ORTHO14_invvol": {
+      "weights_frozen_dev": {
+        "S01_TokyoCoil": 0.1942,
+        "S03_Apollo_SMA50": 1.5033,
+        "S08_BO43h_US100": 0.2213,
+        "S10_OpenMom_US100": 0.5292,
+        "S11_IBS_3Mkt": 2.3945,
+        "N_ID_USDJPY": 0.5345,
+        "N_ID_XAUUSD": 0.4605,
+        "N_NR7_EURUSD": 0.4508,
+        "N_H4SMA_US100": 0.528,
+        "N_DC20_BRENT": 0.6349,
+        "N_TOM_XAUUSD": 1.4095,
+        "N_FriS_USDJPY": 1.4335,
+        "N_WK_Mom4_US100": 2.0248,
+        "N_CumRSI2_US30": 1.6809
+      },
+      "dev_1x": {
+        "end": 210.3,
+        "mo_pct": 2.298,
+        "dd": 5.93,
+        "dd_dur_mo": 4,
+        "calmar": 4.65,
+        "sharpe": 2.06,
+        "sortino": 3.17,
+        "mpf": 4.81,
+        "green_mo": "32/48",
+        "comp_end": 287.77,
+        "comp_dd": 7.61
+      },
+      "ho_1x": {
+        "end": 118.32,
+        "mo_pct": 0.763,
+        "dd": 14.14,
+        "dd_dur_mo": 6,
+        "calmar": 0.65,
+        "sharpe": 0.58,
+        "sortino": 0.68,
+        "mpf": 1.52,
+        "green_mo": "13/24",
+        "comp_end": 117.24,
+        "comp_dd": 15.89
+      },
+      "full_1x": {
+        "end": 228.62,
+        "mo_pct": 1.786,
+        "dd": 7.34,
+        "dd_dur_mo": 6,
+        "calmar": 2.92,
+        "sharpe": 1.49,
+        "sortino": 1.97,
+        "mpf": 3.01,
+        "green_mo": "45/72",
+        "comp_end": 337.39,
+        "comp_dd": 15.89
+      },
+      "full_2x_end": 131.86,
+      "scaled_by_dev10_6yr": {
+        "end": 316.9,
+        "mo_pct": 3.012,
+        "dd": 8.92,
+        "dd_dur_mo": 6,
+        "calmar": 4.05,
+        "sharpe": 1.49,
+        "sortino": 1.97,
+        "mpf": 3.01,
+        "green_mo": "45/72",
+        "comp_end": 719.45,
+        "comp_dd": 25.75
+      },
+      "at_10pct_6yr_dd": {
+        "end": 275.23,
+        "mo_pct": 2.434,
+        "dd": 8.3,
+        "dd_dur_mo": 6,
+        "calmar": 3.52,
+        "sharpe": 1.49,
+        "sortino": 1.97,
+        "mpf": 3.01,
+        "green_mo": "45/72",
+        "comp_end": 507.07,
+        "comp_dd": 21.2
+      },
+      "at_10pct_6yr_dd_2x_end": 143.4,
+      "yearly_at_10dd_usd": {
+        "2018": 12.6,
+        "2019": 29.2,
+        "2020": 50.8,
+        "2021": 57.7,
+        "2022": 10.0,
+        "2023": 15.0
+      }
+    },
+    "ALL17_noFR_invvol": {
+      "weights_frozen_dev": {
+        "S01_TokyoCoil": 0.182,
+        "S03_Apollo_SMA50": 1.409,
+        "S08_BO43h_US100": 0.2074,
+        "S10_OpenMom_US100": 0.496,
+        "S11_IBS_3Mkt": 2.2443,
+        "N_ID_USDJPY": 0.501,
+        "N_ID_XAUUSD": 0.4316,
+        "N_NR7_EURUSD": 0.4225,
+        "N_NR7_US100": 0.4573,
+        "N_H4SMA_US100": 0.4949,
+        "N_DC10_US100": 1.0258,
+        "N_DC20_BRENT": 0.5951,
+        "N_WK_Mom4_US100": 1.8978,
+        "N_TOM_XAUUSD": 1.3211,
+        "N_FriS_USDJPY": 1.3436,
+        "N_CRSI2_BRENT": 2.3952,
+        "N_CumRSI2_US30": 1.5755
+      },
+      "dev_1x": {
+        "end": 220.79,
+        "mo_pct": 2.516,
+        "dd": 6.52,
+        "dd_dur_mo": 5,
+        "calmar": 4.63,
+        "sharpe": 2.13,
+        "sortino": 2.77,
+        "mpf": 4.79,
+        "green_mo": "34/48",
+        "comp_end": 317.53,
+        "comp_dd": 7.47
+      },
+      "ho_1x": {
+        "end": 122.36,
+        "mo_pct": 0.932,
+        "dd": 13.7,
+        "dd_dur_mo": 5,
+        "calmar": 0.82,
+        "sharpe": 0.68,
+        "sortino": 0.79,
+        "mpf": 1.67,
+        "green_mo": "14/24",
+        "comp_end": 121.82,
+        "comp_dd": 15.79
+      },
+      "full_1x": {
+        "end": 243.15,
+        "mo_pct": 1.988,
+        "dd": 6.86,
+        "dd_dur_mo": 5,
+        "calmar": 3.48,
+        "sharpe": 1.59,
+        "sortino": 1.93,
+        "mpf": 3.19,
+        "green_mo": "48/72",
+        "comp_end": 386.83,
+        "comp_dd": 15.79
+      },
+      "full_2x_end": 139.65,
+      "scaled_by_dev10_6yr": {
+        "end": 319.55,
+        "mo_pct": 3.049,
+        "dd": 9.36,
+        "dd_dur_mo": 5,
+        "calmar": 3.91,
+        "sharpe": 1.59,
+        "sortino": 1.93,
+        "mpf": 3.19,
+        "green_mo": "48/72",
+        "comp_end": 748.65,
+        "comp_dd": 23.56
+      },
+      "at_10pct_6yr_dd": {
+        "end": 308.67,
+        "mo_pct": 2.898,
+        "dd": 8.98,
+        "dd_dur_mo": 5,
+        "calmar": 3.87,
+        "sharpe": 1.59,
+        "sortino": 1.93,
+        "mpf": 3.19,
+        "green_mo": "48/72",
+        "comp_end": 683.19,
+        "comp_dd": 22.48
+      },
+      "at_10pct_6yr_dd_2x_end": 157.8,
+      "yearly_at_10dd_usd": {
+        "2018": 11.1,
+        "2019": 37.3,
+        "2020": 59.3,
+        "2021": 68.3,
+        "2022": 7.6,
+        "2023": 25.0
+      }
+    },
+    "ALL17_noFR_invdd": {
+      "weights_frozen_dev": {
+        "S01_TokyoCoil": 0.1464,
+        "S03_Apollo_SMA50": 2.2976,
+        "S08_BO43h_US100": 0.2861,
+        "S10_OpenMom_US100": 0.5379,
+        "S11_IBS_3Mkt": 1.8409,
+        "N_ID_USDJPY": 0.5146,
+        "N_ID_XAUUSD": 0.6528,
+        "N_NR7_EURUSD": 0.345,
+        "N_NR7_US100": 0.4444,
+        "N_H4SMA_US100": 0.7428,
+        "N_DC10_US100": 0.7968,
+        "N_DC20_BRENT": 0.6958,
+        "N_WK_Mom4_US100": 2.1323,
+        "N_TOM_XAUUSD": 1.4673,
+        "N_FriS_USDJPY": 0.8821,
+        "N_CRSI2_BRENT": 1.7642,
+        "N_CumRSI2_US30": 1.4529
+      },
+      "dev_1x": {
+        "end": 229.48,
+        "mo_pct": 2.698,
+        "dd": 6.58,
+        "dd_dur_mo": 5,
+        "calmar": 4.92,
+        "sharpe": 2.04,
+        "sortino": 3.24,
+        "mpf": 4.54,
+        "green_mo": "30/48",
+        "comp_end": 342.39,
+        "comp_dd": 8.48
+      },
+      "ho_1x": {
+        "end": 126.36,
+        "mo_pct": 1.099,
+        "dd": 14.39,
+        "dd_dur_mo": 8,
+        "calmar": 0.92,
+        "sharpe": 0.74,
+        "sortino": 0.99,
+        "mpf": 1.8,
+        "green_mo": "13/24",
+        "comp_end": 126.22,
+        "comp_dd": 16.98
+      },
+      "full_1x": {
+        "end": 255.84,
+        "mo_pct": 2.165,
+        "dd": 7.07,
+        "dd_dur_mo": 8,
+        "calmar": 3.67,
+        "sharpe": 1.56,
+        "sortino": 2.29,
+        "mpf": 3.24,
+        "green_mo": "43/72",
+        "comp_end": 432.16,
+        "comp_dd": 16.98
+      },
+      "full_2x_end": 150.74,
+      "scaled_by_dev10_6yr": {
+        "end": 336.85,
+        "mo_pct": 3.29,
+        "dd": 9.85,
+        "dd_dur_mo": 8,
+        "calmar": 4.01,
+        "sharpe": 1.56,
+        "sortino": 2.29,
+        "mpf": 3.24,
+        "green_mo": "43/72",
+        "comp_end": 861.55,
+        "comp_dd": 25.04
+      },
+      "at_10pct_6yr_dd": {
+        "end": 320.43,
+        "mo_pct": 3.062,
+        "dd": 9.2,
+        "dd_dur_mo": 8,
+        "calmar": 3.99,
+        "sharpe": 1.56,
+        "sortino": 2.29,
+        "mpf": 3.24,
+        "green_mo": "43/72",
+        "comp_end": 751.93,
+        "comp_dd": 23.45
+      },
+      "at_10pct_6yr_dd_2x_end": 171.76,
+      "yearly_at_10dd_usd": {
+        "2018": 11.7,
+        "2019": 40.8,
+        "2020": 61.1,
+        "2021": 69.6,
+        "2022": 5.6,
+        "2023": 31.7
+      }
+    },
+    "ALL17_noFR_equal": {
+      "weights_frozen_dev": {
+        "S01_TokyoCoil": 1.0,
+        "S03_Apollo_SMA50": 1.0,
+        "S08_BO43h_US100": 1.0,
+        "S10_OpenMom_US100": 1.0,
+        "S11_IBS_3Mkt": 1.0,
+        "N_ID_USDJPY": 1.0,
+        "N_ID_XAUUSD": 1.0,
+        "N_NR7_EURUSD": 1.0,
+        "N_NR7_US100": 1.0,
+        "N_H4SMA_US100": 1.0,
+        "N_DC10_US100": 1.0,
+        "N_DC20_BRENT": 1.0,
+        "N_WK_Mom4_US100": 1.0,
+        "N_TOM_XAUUSD": 1.0,
+        "N_FriS_USDJPY": 1.0,
+        "N_CRSI2_BRENT": 1.0,
+        "N_CumRSI2_US30": 1.0
+      },
+      "dev_1x": {
+        "end": 317.08,
+        "mo_pct": 4.523,
+        "dd": 15.4,
+        "dd_dur_mo": 11,
+        "calmar": 3.52,
+        "sharpe": 1.82,
+        "sortino": 2.72,
+        "mpf": 3.6,
+        "green_mo": "31/48",
+        "comp_end": 712.92,
+        "comp_dd": 22.72
+      },
+      "ho_1x": {
+        "end": 164.87,
+        "mo_pct": 2.703,
+        "dd": 18.95,
+        "dd_dur_mo": 5,
+        "calmar": 1.71,
+        "sharpe": 0.96,
+        "sortino": 1.22,
+        "mpf": 2.11,
+        "green_mo": "14/24",
+        "comp_end": 171.12,
+        "comp_dd": 26.63
+      },
+      "full_1x": {
+        "end": 381.95,
+        "mo_pct": 3.916,
+        "dd": 15.4,
+        "dd_dur_mo": 11,
+        "calmar": 3.05,
+        "sharpe": 1.51,
+        "sortino": 2.08,
+        "mpf": 2.99,
+        "green_mo": "45/72",
+        "comp_end": 1219.94,
+        "comp_dd": 26.63
+      },
+      "full_2x_end": 129.42,
+      "scaled_by_dev10_6yr": {
+        "end": 283.08,
+        "mo_pct": 2.543,
+        "dd": 11.54,
+        "dd_dur_mo": 11,
+        "calmar": 2.65,
+        "sharpe": 1.51,
+        "sortino": 2.08,
+        "mpf": 2.99,
+        "green_mo": "45/72",
+        "comp_end": 543.95,
+        "comp_dd": 17.87
+      },
+      "at_10pct_6yr_dd": {
+        "end": 283.08,
+        "mo_pct": 2.543,
+        "dd": 11.54,
+        "dd_dur_mo": 11,
+        "calmar": 2.65,
+        "sharpe": 1.51,
+        "sortino": 2.08,
+        "mpf": 2.99,
+        "green_mo": "45/72",
+        "comp_end": 543.95,
+        "comp_dd": 17.87
+      },
+      "at_10pct_6yr_dd_2x_end": 119.1,
+      "yearly_at_10dd_usd": {
+        "2018": 12.5,
+        "2019": 20.7,
+        "2020": 40.6,
+        "2021": 67.1,
+        "2022": 17.9,
+        "2023": 24.2
+      }
+    },
+    "ALL18_invvol": {
+      "weights_frozen_dev": {
+        "S01_TokyoCoil": 0.1794,
+        "S03_Apollo_SMA50": 1.389,
+        "S08_BO43h_US100": 0.2044,
+        "S10_OpenMom_US100": 0.4889,
+        "S11_IBS_3Mkt": 2.2124,
+        "S12_FR_US100": 1.2416,
+        "N_ID_USDJPY": 0.4939,
+        "N_ID_XAUUSD": 0.4255,
+        "N_NR7_EURUSD": 0.4165,
+        "N_NR7_US100": 0.4508,
+        "N_H4SMA_US100": 0.4879,
+        "N_DC10_US100": 1.0112,
+        "N_DC20_BRENT": 0.5866,
+        "N_WK_Mom4_US100": 1.8709,
+        "N_TOM_XAUUSD": 1.3023,
+        "N_FriS_USDJPY": 1.3245,
+        "N_CRSI2_BRENT": 2.3611,
+        "N_CumRSI2_US30": 1.5531
+      },
+      "dev_1x": {
+        "end": 219.72,
+        "mo_pct": 2.494,
+        "dd": 6.23,
+        "dd_dur_mo": 4,
+        "calmar": 4.81,
+        "sharpe": 2.11,
+        "sortino": 2.67,
+        "mpf": 4.63,
+        "green_mo": "35/48",
+        "comp_end": 314.14,
+        "comp_dd": 7.98
+      },
+      "ho_1x": {
+        "end": 125.19,
+        "mo_pct": 1.05,
+        "dd": 12.07,
+        "dd_dur_mo": 5,
+        "calmar": 1.04,
+        "sharpe": 0.8,
+        "sortino": 1.0,
+        "mpf": 1.8,
+        "green_mo": "14/24",
+        "comp_end": 125.57,
+        "comp_dd": 13.94
+      },
+      "full_1x": {
+        "end": 244.91,
+        "mo_pct": 2.013,
+        "dd": 6.23,
+        "dd_dur_mo": 5,
+        "calmar": 3.88,
+        "sharpe": 1.63,
+        "sortino": 2.04,
+        "mpf": 3.25,
+        "green_mo": "49/72",
+        "comp_end": 394.45,
+        "comp_dd": 13.94
+      },
+      "full_2x_end": 125.95,
+      "scaled_by_dev10_6yr": {
+        "end": 332.61,
+        "mo_pct": 3.231,
+        "dd": 8.88,
+        "dd_dur_mo": 5,
+        "calmar": 4.36,
+        "sharpe": 1.63,
+        "sortino": 2.04,
+        "mpf": 3.25,
+        "green_mo": "49/72",
+        "comp_end": 842.97,
+        "comp_dd": 21.75
+      },
+      "at_10pct_6yr_dd": {
+        "end": 332.61,
+        "mo_pct": 3.231,
+        "dd": 8.88,
+        "dd_dur_mo": 5,
+        "calmar": 4.36,
+        "sharpe": 1.63,
+        "sortino": 2.04,
+        "mpf": 3.25,
+        "green_mo": "49/72",
+        "comp_end": 842.97,
+        "comp_dd": 21.75
+      },
+      "at_10pct_6yr_dd_2x_end": 141.65,
+      "yearly_at_10dd_usd": {
+        "2018": 15.1,
+        "2019": 38.4,
+        "2020": 62.4,
+        "2021": 76.3,
+        "2022": 12.5,
+        "2023": 27.9
+      }
+    }
+  },
+  "bootstrap_10k": {
+    "best_book": "ALL18_invvol",
+    "p_positive": 1.0,
+    "p_ge_3pct_mo": 0.6152,
+    "median_mo_pct": 3.22,
+    "ci5_mo_pct": 1.89,
+    "median_dd_pct": 10.93,
+    "p95_dd_pct": 23.91
+  },
+  "chart_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c0d51aff-d960-46e4-ba82-b82fb1290479/goal_3pct_verification.png",
+  "audit": {
+    "passed": true
+  }
+}

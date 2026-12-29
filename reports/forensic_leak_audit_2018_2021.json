@@ -1,0 +1,215 @@
+{
+  "future_mutation": {
+    "S01_TokyoCoil": {
+      "pass": true,
+      "trades_checked": 261
+    },
+    "S03_Apollo": {
+      "pass": true,
+      "trades_checked": 34
+    },
+    "S08_BO43h": {
+      "pass": true,
+      "trades_checked": 173
+    },
+    "S10_OpenMom": {
+      "pass": true,
+      "trades_checked": 67
+    },
+    "S12_FR_US100": {
+      "pass": true,
+      "trades_checked": 348
+    }
+  },
+  "baselines": [
+    {
+      "name": "S01_TokyoCoil_YAML_orig",
+      "1x": {
+        "n": 445,
+        "wr": 40.4,
+        "pf": 1.202,
+        "net": 49.83,
+        "dd": 26.44,
+        "calmar": 0.47
+      },
+      "2x_pf": 0.885,
+      "2x_net": -29.95,
+      "cost_usd": 75.19
+    },
+    {
+      "name": "S01_TokyoCoil_Real_EntrySL",
+      "1x": {
+        "n": 445,
+        "wr": 40.4,
+        "pf": 1.201,
+        "net": 49.62,
+        "dd": 26.45,
+        "calmar": 0.47
+      },
+      "2x_pf": 0.883,
+      "2x_net": -30.37,
+      "cost_usd": 75.4
+    },
+    {
+      "name": "S01_TokyoCoil_Real_NoBrake",
+      "1x": {
+        "n": 445,
+        "wr": 40.4,
+        "pf": 1.193,
+        "net": 53.05,
+        "dd": 25.22,
+        "calmar": 0.53
+      },
+      "2x_pf": 0.907,
+      "2x_net": -30.53,
+      "cost_usd": 83.59
+    },
+    {
+      "name": "S03_Apollo_YAML_orig",
+      "1x": {
+        "n": 64,
+        "wr": 46.9,
+        "pf": 1.381,
+        "net": 4.58,
+        "dd": 2.44,
+        "calmar": 0.47
+      },
+      "2x_pf": 1.179,
+      "2x_net": 2.33,
+      "cost_usd": 2.26
+    },
+    {
+      "name": "S03_Apollo_RealSp_SMA50",
+      "1x": {
+        "n": 63,
+        "wr": 46.0,
+        "pf": 1.353,
+        "net": 4.27,
+        "dd": 2.45,
+        "calmar": 0.44
+      },
+      "2x_pf": 1.142,
+      "2x_net": 1.87,
+      "cost_usd": 2.4
+    },
+    {
+      "name": "S08_BO43h_US100_YAML_orig",
+      "1x": {
+        "n": 294,
+        "wr": 40.8,
+        "pf": 1.217,
+        "net": 38.51,
+        "dd": 11.68,
+        "calmar": 0.82
+      },
+      "2x_pf": 1.095,
+      "2x_net": 17.68,
+      "cost_usd": 20.83
+    },
+    {
+      "name": "S08_BO43h_US100_RealSp",
+      "1x": {
+        "n": 294,
+        "wr": 39.8,
+        "pf": 1.17,
+        "net": 30.99,
+        "dd": 12.66,
+        "calmar": 0.61
+      },
+      "2x_pf": 1.014,
+      "2x_net": 2.64,
+      "cost_usd": 28.35
+    },
+    {
+      "name": "S10_OpenMom_YAML_orig",
+      "1x": {
+        "n": 114,
+        "wr": 58.8,
+        "pf": 1.563,
+        "net": 19.79,
+        "dd": 5.19,
+        "calmar": 0.95
+      },
+      "2x_pf": 1.485,
+      "2x_net": 17.53,
+      "cost_usd": 2.25
+    },
+    {
+      "name": "S10_OpenMom_RealSp",
+      "1x": {
+        "n": 114,
+        "wr": 57.0,
+        "pf": 1.517,
+        "net": 18.5,
+        "dd": 5.59,
+        "calmar": 0.83
+      },
+      "2x_pf": 1.4,
+      "2x_net": 14.95,
+      "cost_usd": 3.55
+    },
+    {
+      "name": "S11_IBS_3Mkt_YAML_orig",
+      "1x": {
+        "n": 231,
+        "wr": 66.7,
+        "pf": 1.476,
+        "net": 6.4,
+        "dd": 1.4,
+        "calmar": 1.14
+      },
+      "2x_pf": 1.285,
+      "2x_net": 4.12,
+      "cost_usd": 2.28
+    },
+    {
+      "name": "S11_IBS_3Mkt_RealSp_GapSun",
+      "1x": {
+        "n": 207,
+        "wr": 66.7,
+        "pf": 1.486,
+        "net": 5.53,
+        "dd": 1.7,
+        "calmar": 0.81
+      },
+      "2x_pf": 1.253,
+      "2x_net": 3.14,
+      "cost_usd": 2.38
+    },
+    {
+      "name": "S12_FR_US100_YAML_orig",
+      "1x": {
+        "n": 634,
+        "wr": 62.8,
+        "pf": 1.16,
+        "net": 5.57,
+        "dd": 2.34,
+        "calmar": 0.6
+      },
+      "2x_pf": 1.017,
+      "2x_net": 0.62,
+      "cost_usd": 4.95
+    },
+    {
+      "name": "S12_FR_US100_RealSp",
+      "1x": {
+        "n": 634,
+        "wr": 52.5,
+        "pf": 1.014,
+        "net": 0.52,
+        "dd": 3.94,
+        "calmar": 0.03
+      },
+      "2x_pf": 0.779,
+      "2x_net": -9.48,
+      "cost_usd": 10.0
+    }
+  ],
+  "real_spread_floors": {
+    "US100": 3.07,
+    "US30": 2.55,
+    "XAUUSD": 0.32,
+    "USDJPY": 0.009,
+    "EURUSD": 8e-05
+  }
+}

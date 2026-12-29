@@ -1,0 +1,31 @@
+# Raw & working market data (NEVER commit)
+data_raw/
+data_working/
+vault_locked_2023_2026/
+*.csv
+*.parquet
+*.zip
+*.7z
+*.rar
+*.mp4
+*.mkv
+*.avi
+*.vtt
+*.srt
+*.locked
+
+# Allow small tracked summaries/logs if explicitly needed later
+!TradeLogs/.gitkeep
+
+# Secrets & env
+.env
+*.pem
+*.key
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/

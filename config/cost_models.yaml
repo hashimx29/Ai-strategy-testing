@@ -1,0 +1,258 @@
+# Conservative IC-Markets-like baseline execution cost models.
+# Anti-cheat rule: spread_price > 0, commission_per_lot_side >= 0, slippage_mult >= 1.0.
+# When real bid/ask data is present (e.g., *_bid/*_ask files), actual spread is ALSO respected
+# and floored at min_spread_price so zero/negative spreads can never sneak in.
+
+global_friction:
+  slippage_mult_standard: 2.0   # GUIDE.md standard adverse multiplier
+  slippage_mult_news: 5.0       # GUIDE.md news window multiplier
+  fixed_fee_per_trade_usd: 0.0  # Extra fixed fee if broker charges it
+
+# Notes:
+# - FX standard lot = 100,000 units; commission = $3.50/lot/side ($7.00 RT)
+# - Index CFDs typically spread-only (small commission modeled conservatively as >0)
+# - Metals: XAUUSD lot = 100 oz, XAGUSD lot = 5,000 oz
+# - Swaps are conservative USD per standard lot per night (triple on Wed for FX/metals).
+instruments:
+  EURUSD:
+    asset_class: fx
+    point: 0.00001
+    pip: 0.0001
+    contract_size: 100000.0
+    spread_price: 0.00008        # 0.8 pip baseline
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.00002 # 0.2 pip base (x2 = 0.4 pip adverse)
+    swap_long_usd_per_lot_night: -6.50
+    swap_short_usd_per_lot_night: -1.50
+    triple_swap_weekday: 2       # Wed (Mon=0)
+    quote_ccy: USD
+
+  GBPUSD:
+    asset_class: fx
+    point: 0.00001
+    pip: 0.0001
+    contract_size: 100000.0
+    spread_price: 0.00010        # 1.0 pip
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.00003
+    swap_long_usd_per_lot_night: -5.00
+    swap_short_usd_per_lot_night: -2.00
+    triple_swap_weekday: 2
+    quote_ccy: USD
+
+  USDJPY:
+    asset_class: fx
+    point: 0.001
+    pip: 0.01
+    contract_size: 100000.0
+    spread_price: 0.009          # 0.9 pip (matches Gotobi PDF IC Markets 0.88-1.10 pip RT)
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.002   # 0.2 pip base
+    swap_long_usd_per_lot_night: -2.50   # conservative (no free carry rebate cheating)
+    swap_short_usd_per_lot_night: -12.00
+    triple_swap_weekday: 2
+    quote_ccy: JPY
+
+  EURJPY:
+    asset_class: fx
+    point: 0.001
+    pip: 0.01
+    contract_size: 100000.0
+    spread_price: 0.011          # 1.1 pip
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.003
+    swap_long_usd_per_lot_night: -3.50
+    swap_short_usd_per_lot_night: -10.50
+    triple_swap_weekday: 2
+    quote_ccy: JPY
+
+  GBPJPY:
+    asset_class: fx
+    point: 0.001
+    pip: 0.01
+    contract_size: 100000.0
+    spread_price: 0.016          # 1.6 pip
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.004
+    swap_long_usd_per_lot_night: -4.00
+    swap_short_usd_per_lot_night: -12.50
+    triple_swap_weekday: 2
+    quote_ccy: JPY
+
+  EURGBP:
+    asset_class: fx
+    point: 0.00001
+    pip: 0.0001
+    contract_size: 100000.0
+    spread_price: 0.00012
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.00002
+    swap_long_usd_per_lot_night: -5.50
+    swap_short_usd_per_lot_night: -2.50
+    triple_swap_weekday: 2
+    quote_ccy: GBP
+
+  USDCAD:
+    asset_class: fx
+    point: 0.00001
+    pip: 0.0001
+    contract_size: 100000.0
+    spread_price: 0.00011
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.00003
+    swap_long_usd_per_lot_night: -4.50
+    swap_short_usd_per_lot_night: -4.50
+    triple_swap_weekday: 2
+    quote_ccy: CAD
+
+  USDCHF:
+    asset_class: fx
+    point: 0.00001
+    pip: 0.0001
+    contract_size: 100000.0
+    spread_price: 0.00011
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.00003
+    swap_long_usd_per_lot_night: -3.00
+    swap_short_usd_per_lot_night: -7.50
+    triple_swap_weekday: 2
+    quote_ccy: CHF
+
+  NZDUSD:
+    asset_class: fx
+    point: 0.00001
+    pip: 0.0001
+    contract_size: 100000.0
+    spread_price: 0.00012
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.00003
+    swap_long_usd_per_lot_night: -4.50
+    swap_short_usd_per_lot_night: -4.00
+    triple_swap_weekday: 2
+    quote_ccy: USD
+
+  NZDCAD:
+    asset_class: fx
+    point: 0.00001
+    pip: 0.0001
+    contract_size: 100000.0
+    spread_price: 0.00018
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.00004
+    swap_long_usd_per_lot_night: -5.00
+    swap_short_usd_per_lot_night: -5.00
+    triple_swap_weekday: 2
+    quote_ccy: CAD
+
+  NZDCHF:
+    asset_class: fx
+    point: 0.00001
+    pip: 0.0001
+    contract_size: 100000.0
+    spread_price: 0.00017
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.00004
+    swap_long_usd_per_lot_night: -4.50
+    swap_short_usd_per_lot_night: -6.50
+    triple_swap_weekday: 2
+    quote_ccy: CHF
+
+  NZDJPY:
+    asset_class: fx
+    point: 0.001
+    pip: 0.01
+    contract_size: 100000.0
+    spread_price: 0.016
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.004
+    swap_long_usd_per_lot_night: -3.50
+    swap_short_usd_per_lot_night: -9.50
+    triple_swap_weekday: 2
+    quote_ccy: JPY
+
+  XAUUSD:
+    asset_class: metal
+    point: 0.01
+    pip: 0.10
+    contract_size: 100.0
+    spread_price: 0.25           # 25 cents / 2.5 pips IC-like
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.05
+    swap_long_usd_per_lot_night: -18.00
+    swap_short_usd_per_lot_night: -8.00
+    triple_swap_weekday: 2
+    quote_ccy: USD
+
+  XAGUSD:
+    asset_class: metal
+    point: 0.001
+    pip: 0.01
+    contract_size: 5000.0
+    spread_price: 0.025
+    commission_per_lot_side_usd: 3.50
+    slippage_price_base: 0.005
+    swap_long_usd_per_lot_night: -12.00
+    swap_short_usd_per_lot_night: -6.00
+    triple_swap_weekday: 2
+    quote_ccy: USD
+
+  BRENTCMDUSD:
+    asset_class: commodity
+    point: 0.01
+    pip: 0.01
+    contract_size: 100.0
+    spread_price: 0.04
+    commission_per_lot_side_usd: 0.50
+    slippage_price_base: 0.01
+    swap_long_usd_per_lot_night: -1.50
+    swap_short_usd_per_lot_night: -1.50
+    triple_swap_weekday: 4       # Fri for oil CFDs
+    quote_ccy: USD
+
+  USATECHIDXUSD:
+    asset_class: index
+    point: 0.1
+    pip: 1.0
+    contract_size: 1.0           # CFD 1 unit = $1/pt
+    spread_price: 1.45           # FTMO/IC US100 baseline (~1.45 pts at 29k; also normalized mode!)
+    commission_per_lot_side_usd: 0.25
+    slippage_price_base: 0.25    # 0.25 pt base (x2 = 0.50 pt adverse)
+    swap_annual_pct_long: 0.065  # ~6.5% annualized CFD financing drag (matches Turtle Soup/Day 90!)
+    swap_annual_pct_short: 0.025
+    swap_long_usd_per_lot_night: 0.0   # computed from annual % * price / 365
+    swap_short_usd_per_lot_night: 0.0
+    triple_swap_weekday: 4       # Fri for indices
+    anchor_price_for_norm: 29000.0
+    quote_ccy: USD
+
+  USA30IDXUSD:
+    asset_class: index
+    point: 0.1
+    pip: 1.0
+    contract_size: 1.0
+    spread_price: 2.50
+    commission_per_lot_side_usd: 0.25
+    slippage_price_base: 0.50
+    swap_annual_pct_long: 0.065
+    swap_annual_pct_short: 0.025
+    swap_long_usd_per_lot_night: 0.0
+    swap_short_usd_per_lot_night: 0.0
+    triple_swap_weekday: 4
+    anchor_price_for_norm: 42000.0
+    quote_ccy: USD
+
+  DEUIDXEUR:
+    asset_class: index
+    point: 0.1
+    pip: 1.0
+    contract_size: 1.0
+    spread_price: 1.50
+    commission_per_lot_side_usd: 0.25
+    slippage_price_base: 0.30
+    swap_annual_pct_long: 0.055
+    swap_annual_pct_short: 0.025
+    swap_long_usd_per_lot_night: 0.0
+    swap_short_usd_per_lot_night: 0.0
+    triple_swap_weekday: 4
+    anchor_price_for_norm: 20000.0
+    quote_ccy: EUR
