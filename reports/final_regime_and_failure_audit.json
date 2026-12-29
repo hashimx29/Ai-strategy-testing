@@ -1,0 +1,456 @@
+{
+  "cost_shift": {
+    "dev": {
+      "g": 387.55844745635494,
+      "sp": 28.003284576859347,
+      "sl": 12.920112203134941,
+      "cm": 10.083813499999989,
+      "sw": 46.04438947600195,
+      "n": 1644
+    },
+    "val": {
+      "g": 60.67189944360783,
+      "sp": 11.230345349803716,
+      "sl": 4.73213233578525,
+      "cm": 3.3943335000000006,
+      "sw": 17.293668223134194,
+      "n": 757
+    }
+  },
+  "swap_free_cf": {
+    "AW22_Crisis12": {
+      "ho_1x": 0.4,
+      "ho_2x": -0.67,
+      "ho_ns_1x": 0.87,
+      "ho_ns_2x": 0.27,
+      "full_ns_1x": 4.03,
+      "full_ns_2x": 3.27
+    },
+    "AW22_EW": {
+      "ho_1x": 0.71,
+      "ho_2x": -0.37,
+      "ho_ns_1x": 1.22,
+      "ho_ns_2x": 0.65,
+      "full_ns_1x": 3.72,
+      "full_ns_2x": 3.03
+    }
+  },
+  "group_pnl": {
+    "Intraday_NoSwap": {
+      "dev2": 44.63000248448732,
+      "val2": -2.48018101861229,
+      "val1": 4.752489016458964
+    },
+    "Crisis_Macro": {
+      "dev2": 16.02679112379856,
+      "val2": 5.252640070809731,
+      "val1": 6.092411763770779
+    },
+    "D1_Swing_EqAu": {
+      "dev2": 90.94012316643501,
+      "val2": 4.612293010570811,
+      "val1": 22.713690691261714
+    },
+    "D1_Swing_EnFx": {
+      "dev2": 41.85833116964231,
+      "val2": -20.01381143660676,
+      "val1": -9.537171436606785
+    }
+  },
+  "bootstrap_6yr": {
+    "AW22_Crisis12": {
+      "1x": {
+        "p_pos": 1.0,
+        "p_mo_ge_3": 0.7325,
+        "p_dd_le_10": 0.4808,
+        "med_mo": 3.4,
+        "p05_mo": 2.33,
+        "med_dd": 10.15,
+        "p95_dd": 19.07
+      },
+      "2x": {
+        "p_pos": 0.9989,
+        "p_mo_ge_3": 0.0579,
+        "p_dd_le_10": 0.1329,
+        "med_mo": 2.0,
+        "p05_mo": 0.95,
+        "med_dd": 14.96,
+        "p95_dd": 29.34
+      }
+    },
+    "AW22_EW": {
+      "1x": {
+        "p_pos": 1.0,
+        "p_mo_ge_3": 0.5534,
+        "p_dd_le_10": 0.5296,
+        "med_mo": 3.09,
+        "p05_mo": 2.08,
+        "med_dd": 9.74,
+        "p95_dd": 18.11
+      },
+      "2x": {
+        "p_pos": 0.9978,
+        "p_mo_ge_3": 0.0232,
+        "p_dd_le_10": 0.1267,
+        "med_mo": 1.77,
+        "p05_mo": 0.78,
+        "med_dd": 14.9,
+        "p95_dd": 29.26
+      }
+    }
+  },
+  "hist_comp": {
+    "B6_HARD_5_VT6": {
+      "DEV_2x_Daily10": {
+        "mult": 3.052,
+        "dev_1x": {
+          "end": 352.22,
+          "mo_pct": 5.25,
+          "daily_dd": 8.52,
+          "mo_dd": 4.11,
+          "calmar": 7.4,
+          "sharpe": 2.28,
+          "green_mo": "33/48",
+          "comp_end": 1025.27,
+          "comp_dd": 9.5,
+          "geo_mo": 4.97,
+          "worst_day": -8.72,
+          "worst_mo": -9.49
+        },
+        "dev_2x": {
+          "end": 287.28,
+          "mo_pct": 3.9,
+          "daily_dd": 9.95,
+          "mo_dd": 6.0,
+          "calmar": 4.7,
+          "sharpe": 1.79,
+          "green_mo": "27/48",
+          "comp_end": 556.44,
+          "comp_dd": 10.5,
+          "geo_mo": 3.64,
+          "worst_day": -8.96,
+          "worst_mo": -9.86
+        },
+        "ho_1x": {
+          "end": 159.93,
+          "mo_pct": 2.5,
+          "daily_dd": 22.69,
+          "mo_dd": 16.82,
+          "calmar": 1.32,
+          "sharpe": 0.77,
+          "green_mo": "10/24",
+          "comp_end": 160.23,
+          "comp_dd": 16.77,
+          "geo_mo": 1.98,
+          "worst_day": -8.42,
+          "worst_mo": -11.54
+        },
+        "ho_2x": {
+          "end": 134.32,
+          "mo_pct": 1.43,
+          "daily_dd": 26.03,
+          "mo_dd": 20.59,
+          "calmar": 0.66,
+          "sharpe": 0.46,
+          "green_mo": "8/24",
+          "comp_end": 125.78,
+          "comp_dd": 19.89,
+          "geo_mo": 0.96,
+          "worst_day": -9.78,
+          "worst_mo": -12.41
+        },
+        "full_1x": {
+          "end": 412.15,
+          "mo_pct": 4.34,
+          "daily_dd": 8.52,
+          "mo_dd": 4.99,
+          "calmar": 6.11,
+          "sharpe": 1.63,
+          "green_mo": "43/72",
+          "comp_end": 1642.81,
+          "comp_dd": 16.77,
+          "geo_mo": 3.96,
+          "worst_day": -8.72,
+          "worst_mo": -11.54
+        },
+        "full_2x": {
+          "end": 321.6,
+          "mo_pct": 3.08,
+          "daily_dd": 9.95,
+          "mo_dd": 7.37,
+          "calmar": 3.71,
+          "sharpe": 1.22,
+          "green_mo": "35/72",
+          "comp_end": 699.88,
+          "comp_dd": 19.89,
+          "geo_mo": 2.74,
+          "worst_day": -9.78,
+          "worst_mo": -12.41
+        }
+      },
+      "DEV_2x_Monthly10": {
+        "mult": 5.87,
+        "dev_1x": {
+          "end": 585.1,
+          "mo_pct": 10.11,
+          "daily_dd": 14.88,
+          "mo_dd": 6.55,
+          "calmar": 8.15,
+          "sharpe": 2.28,
+          "green_mo": "33/48",
+          "comp_end": 6579.15,
+          "comp_dd": 18.27,
+          "geo_mo": 9.11,
+          "worst_day": -16.78,
+          "worst_mo": -18.26
+        },
+        "dev_2x": {
+          "end": 460.21,
+          "mo_pct": 7.5,
+          "daily_dd": 17.71,
+          "mo_dd": 9.95,
+          "calmar": 5.08,
+          "sharpe": 1.79,
+          "green_mo": "27/48",
+          "comp_end": 2136.7,
+          "comp_dd": 20.07,
+          "geo_mo": 6.59,
+          "worst_day": -17.24,
+          "worst_mo": -18.97
+        },
+        "ho_1x": {
+          "end": 215.26,
+          "mo_pct": 4.8,
+          "daily_dd": 40.99,
+          "mo_dd": 30.69,
+          "calmar": 1.41,
+          "sharpe": 0.77,
+          "green_mo": "10/24",
+          "comp_end": 208.58,
+          "comp_dd": 30.42,
+          "geo_mo": 3.11,
+          "worst_day": -16.2,
+          "worst_mo": -22.2
+        },
+        "ho_2x": {
+          "end": 166.0,
+          "mo_pct": 2.75,
+          "daily_dd": 47.68,
+          "mo_dd": 38.11,
+          "calmar": 0.69,
+          "sharpe": 0.46,
+          "green_mo": "8/24",
+          "comp_end": 132.49,
+          "comp_dd": 35.56,
+          "geo_mo": 1.18,
+          "worst_day": -18.81,
+          "worst_mo": -23.87
+        },
+        "full_1x": {
+          "end": 700.36,
+          "mo_pct": 8.34,
+          "daily_dd": 14.88,
+          "mo_dd": 6.55,
+          "calmar": 6.72,
+          "sharpe": 1.63,
+          "green_mo": "43/72",
+          "comp_end": 13722.61,
+          "comp_dd": 30.42,
+          "geo_mo": 7.07,
+          "worst_day": -16.78,
+          "worst_mo": -22.2
+        },
+        "full_2x": {
+          "end": 526.21,
+          "mo_pct": 5.92,
+          "daily_dd": 17.71,
+          "mo_dd": 9.95,
+          "calmar": 4.01,
+          "sharpe": 1.22,
+          "green_mo": "35/72",
+          "comp_end": 2830.85,
+          "comp_dd": 35.83,
+          "geo_mo": 4.75,
+          "worst_day": -18.81,
+          "worst_mo": -23.87
+        }
+      }
+    },
+    "BASE_Top6_CTRL": {
+      "DEV_2x_Daily10": {
+        "mult": 1.294,
+        "dev_1x": {
+          "end": 158.95,
+          "mo_pct": 1.23,
+          "daily_dd": 9.95,
+          "mo_dd": 6.5,
+          "calmar": 1.48,
+          "sharpe": 1.44,
+          "green_mo": "31/48",
+          "comp_end": 176.12,
+          "comp_dd": 7.31,
+          "geo_mo": 1.19,
+          "worst_day": -2.5,
+          "worst_mo": -4.46
+        },
+        "dev_2x": {
+          "end": 100.64,
+          "mo_pct": 0.01,
+          "daily_dd": 27.17,
+          "mo_dd": 23.68,
+          "calmar": 0.01,
+          "sharpe": 0.02,
+          "green_mo": "24/48",
+          "comp_end": 98.92,
+          "comp_dd": 22.01,
+          "geo_mo": -0.02,
+          "worst_day": -2.95,
+          "worst_mo": -5.48
+        },
+        "ho_1x": {
+          "end": 128.16,
+          "mo_pct": 1.17,
+          "daily_dd": 6.48,
+          "mo_dd": 2.78,
+          "calmar": 2.17,
+          "sharpe": 1.49,
+          "green_mo": "15/24",
+          "comp_end": 131.24,
+          "comp_dd": 3.17,
+          "geo_mo": 1.14,
+          "worst_day": -1.71,
+          "worst_mo": -2.25
+        },
+        "ho_2x": {
+          "end": 106.06,
+          "mo_pct": 0.25,
+          "daily_dd": 11.08,
+          "mo_dd": 6.79,
+          "calmar": 0.27,
+          "sharpe": 0.38,
+          "green_mo": "10/24",
+          "comp_end": 105.62,
+          "comp_dd": 7.19,
+          "geo_mo": 0.23,
+          "worst_day": -1.91,
+          "worst_mo": -2.86
+        },
+        "full_1x": {
+          "end": 187.1,
+          "mo_pct": 1.21,
+          "daily_dd": 9.95,
+          "mo_dd": 6.5,
+          "calmar": 1.46,
+          "sharpe": 1.47,
+          "green_mo": "46/72",
+          "comp_end": 231.13,
+          "comp_dd": 7.31,
+          "geo_mo": 1.17,
+          "worst_day": -2.5,
+          "worst_mo": -4.46
+        },
+        "full_2x": {
+          "end": 106.7,
+          "mo_pct": 0.09,
+          "daily_dd": 27.17,
+          "mo_dd": 23.68,
+          "calmar": 0.04,
+          "sharpe": 0.13,
+          "green_mo": "34/72",
+          "comp_end": 104.48,
+          "comp_dd": 22.01,
+          "geo_mo": 0.06,
+          "worst_day": -2.95,
+          "worst_mo": -5.48
+        }
+      },
+      "DEV_2x_Monthly10": {
+        "mult": 1.294,
+        "dev_1x": {
+          "end": 158.95,
+          "mo_pct": 1.23,
+          "daily_dd": 9.95,
+          "mo_dd": 6.5,
+          "calmar": 1.48,
+          "sharpe": 1.44,
+          "green_mo": "31/48",
+          "comp_end": 176.12,
+          "comp_dd": 7.31,
+          "geo_mo": 1.19,
+          "worst_day": -2.5,
+          "worst_mo": -4.46
+        },
+        "dev_2x": {
+          "end": 100.64,
+          "mo_pct": 0.01,
+          "daily_dd": 27.17,
+          "mo_dd": 23.68,
+          "calmar": 0.01,
+          "sharpe": 0.02,
+          "green_mo": "24/48",
+          "comp_end": 98.92,
+          "comp_dd": 22.01,
+          "geo_mo": -0.02,
+          "worst_day": -2.95,
+          "worst_mo": -5.48
+        },
+        "ho_1x": {
+          "end": 128.16,
+          "mo_pct": 1.17,
+          "daily_dd": 6.48,
+          "mo_dd": 2.78,
+          "calmar": 2.17,
+          "sharpe": 1.49,
+          "green_mo": "15/24",
+          "comp_end": 131.24,
+          "comp_dd": 3.17,
+          "geo_mo": 1.14,
+          "worst_day": -1.71,
+          "worst_mo": -2.25
+        },
+        "ho_2x": {
+          "end": 106.06,
+          "mo_pct": 0.25,
+          "daily_dd": 11.08,
+          "mo_dd": 6.79,
+          "calmar": 0.27,
+          "sharpe": 0.38,
+          "green_mo": "10/24",
+          "comp_end": 105.62,
+          "comp_dd": 7.19,
+          "geo_mo": 0.23,
+          "worst_day": -1.91,
+          "worst_mo": -2.86
+        },
+        "full_1x": {
+          "end": 187.1,
+          "mo_pct": 1.21,
+          "daily_dd": 9.95,
+          "mo_dd": 6.5,
+          "calmar": 1.46,
+          "sharpe": 1.47,
+          "green_mo": "46/72",
+          "comp_end": 231.13,
+          "comp_dd": 7.31,
+          "geo_mo": 1.17,
+          "worst_day": -2.5,
+          "worst_mo": -4.46
+        },
+        "full_2x": {
+          "end": 106.7,
+          "mo_pct": 0.09,
+          "daily_dd": 27.17,
+          "mo_dd": 23.68,
+          "calmar": 0.04,
+          "sharpe": 0.13,
+          "green_mo": "34/72",
+          "comp_end": 104.48,
+          "comp_dd": 22.01,
+          "geo_mo": 0.06,
+          "worst_day": -2.95,
+          "worst_mo": -5.48
+        }
+      }
+    }
+  }
+}

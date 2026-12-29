@@ -32,7 +32,7 @@ from engine.core_engine.execution_costs import ExecutionEngine
 from engine.core_engine.position_manager import PositionManager, PositionManagerConfig
 from engine.data_feeder.data_loader import load_bars
 from BacktesterScripts.goal_holdout_2022_2023 import STARTING_EQ, _atr, _clip, _rsi, _sp
-from BacktesterScripts.promax_holdout_2022_2023 import NORM_SYMS, REAL_SPREAD_FLOOR, _trade_metrics
+from BacktesterScripts.promax_holdout_2022_2023 import NORM_SYMS, REAL_SPREAD_FLOOR, _load_full_pre2024, _trade_metrics
 
 DEV_START = pd.Timestamp("2018-01-01 00:00:00", tz="UTC")
 DEV_END = pd.Timestamp("2022-01-01 00:00:00", tz="UTC")
@@ -55,7 +55,7 @@ def _bars(sym: str, tf: int) -> pd.DataFrame:
     k = (sym, tf)
     if k in _BC:
         return _BC[k]
-    df, _ = load_bars(sym, tf, "pre2023")
+    df = _load_full_pre2024(sym, tf, "S008")
     df = df[(df.index >= pd.Timestamp("2017-01-01", tz="UTC")) & (df.index < HO_END)].copy()
     _BC[k] = df
     return df

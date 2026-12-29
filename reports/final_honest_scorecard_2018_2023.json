@@ -1,0 +1,410 @@
+{
+  "summary": {
+    "AW22 Crisis12 (1.06x)": {
+      "norm_6yr_2x": {
+        "years": [
+          16.15,
+          44.05,
+          70.91,
+          28.9,
+          1.02,
+          -17.03
+        ],
+        "raw_mo": 2.0,
+        "med_yr": 22.53,
+        "shave_med_mo": 1.26,
+        "shave_36_mo": 1.58,
+        "yrs_pos": 5
+      },
+      "norm_6yr_1x": {
+        "years": [
+          31.24,
+          67.32,
+          88.74,
+          47.8,
+          10.28,
+          -0.66
+        ],
+        "raw_mo": 3.4,
+        "med_yr": 39.52,
+        "shave_med_mo": 2.57,
+        "shave_36_mo": 2.47,
+        "yrs_pos": 5
+      },
+      "norm_dev_2x": {
+        "years": [
+          16.15,
+          44.05,
+          70.91,
+          28.9
+        ],
+        "raw_mo": 3.33,
+        "med_yr": 36.48,
+        "shave_med_mo": 2.72,
+        "shave_36_mo": 2.71,
+        "yrs_pos": 4
+      },
+      "norm_dev_1x": {
+        "years": [
+          31.24,
+          67.32,
+          88.74,
+          47.8
+        ],
+        "raw_mo": 4.9,
+        "med_yr": 57.56,
+        "shave_med_mo": 4.3,
+        "shave_36_mo": 3.5,
+        "yrs_pos": 4
+      },
+      "dd_6yr_2x": 13.07,
+      "mdd_6yr_2x": 12.55,
+      "sh_6yr_2x": 1.16,
+      "dd_6yr_1x": 8.9,
+      "sh_6yr_1x": 1.94,
+      "ho_2x_mo": -0.67,
+      "ho_2x_ddd": 31.16,
+      "ho_1x_mo": 0.4,
+      "ho_1x_ddd": 20.48
+    },
+    "AW22 EW 1/22  (0.71x)": {
+      "norm_6yr_2x": {
+        "years": [
+          20.13,
+          32.82,
+          64.93,
+          19.22,
+          -5.54,
+          -3.41
+        ],
+        "raw_mo": 1.78,
+        "med_yr": 19.67,
+        "shave_med_mo": 1.21,
+        "shave_36_mo": 1.5,
+        "yrs_pos": 4
+      },
+      "norm_6yr_1x": {
+        "years": [
+          33.91,
+          54.67,
+          80.53,
+          36.77,
+          3.83,
+          13.2
+        ],
+        "raw_mo": 3.1,
+        "med_yr": 35.34,
+        "shave_med_mo": 2.45,
+        "shave_36_mo": 2.47,
+        "yrs_pos": 6
+      },
+      "norm_dev_2x": {
+        "years": [
+          20.13,
+          32.82,
+          64.93,
+          19.22
+        ],
+        "raw_mo": 2.86,
+        "med_yr": 26.47,
+        "shave_med_mo": 2.2,
+        "shave_36_mo": 2.43,
+        "yrs_pos": 4
+      },
+      "norm_dev_1x": {
+        "years": [
+          33.91,
+          54.67,
+          80.53,
+          36.77
+        ],
+        "raw_mo": 4.29,
+        "med_yr": 45.72,
+        "shave_med_mo": 3.65,
+        "shave_36_mo": 3.36,
+        "yrs_pos": 4
+      },
+      "dd_6yr_2x": 12.58,
+      "mdd_6yr_2x": 12.49,
+      "sh_6yr_2x": 1.07,
+      "dd_6yr_1x": 6.51,
+      "sh_6yr_1x": 1.82,
+      "ho_2x_mo": -0.37,
+      "ho_2x_ddd": 27.41,
+      "ho_1x_mo": 0.71,
+      "ho_1x_ddd": 17.29
+    },
+    "AW20 BktBal   (1.10x)": {
+      "norm_6yr_2x": {
+        "years": [
+          19.92,
+          39.1,
+          73.46,
+          23.81,
+          -3.41,
+          -18.74
+        ],
+        "raw_mo": 1.86,
+        "med_yr": 21.86,
+        "shave_med_mo": 1.17,
+        "shave_36_mo": 1.47,
+        "yrs_pos": 4
+      },
+      "norm_6yr_1x": {
+        "years": [
+          35.12,
+          62.36,
+          91.48,
+          42.86,
+          5.75,
+          -2.31
+        ],
+        "raw_mo": 3.27,
+        "med_yr": 38.99,
+        "shave_med_mo": 2.49,
+        "shave_36_mo": 2.41,
+        "yrs_pos": 5
+      },
+      "norm_dev_2x": {
+        "years": [
+          19.92,
+          39.1,
+          73.46,
+          23.81
+        ],
+        "raw_mo": 3.26,
+        "med_yr": 31.45,
+        "shave_med_mo": 2.53,
+        "shave_36_mo": 2.66,
+        "yrs_pos": 4
+      },
+      "norm_dev_1x": {
+        "years": [
+          35.12,
+          62.36,
+          91.48,
+          42.86
+        ],
+        "raw_mo": 4.83,
+        "med_yr": 52.61,
+        "shave_med_mo": 4.12,
+        "shave_36_mo": 3.54,
+        "yrs_pos": 4
+      },
+      "dd_6yr_2x": 14.08,
+      "mdd_6yr_2x": 13.32,
+      "sh_6yr_2x": 1.1,
+      "dd_6yr_1x": 8.89,
+      "sh_6yr_1x": 1.9,
+      "ho_2x_mo": -0.92,
+      "ho_2x_ddd": 33.85,
+      "ho_1x_mo": 0.14,
+      "ho_1x_ddd": 22.08
+    },
+    "AW20 EW 1/20  (0.68x)": {
+      "norm_6yr_2x": {
+        "years": [
+          20.79,
+          28.76,
+          62.7,
+          15.65,
+          -8.42,
+          -3.26
+        ],
+        "raw_mo": 1.61,
+        "med_yr": 18.22,
+        "shave_med_mo": 1.05,
+        "shave_36_mo": 1.35,
+        "yrs_pos": 4
+      },
+      "norm_6yr_1x": {
+        "years": [
+          33.81,
+          49.43,
+          77.43,
+          32.26,
+          0.31,
+          12.54
+        ],
+        "raw_mo": 2.86,
+        "med_yr": 33.03,
+        "shave_med_mo": 2.26,
+        "shave_36_mo": 2.32,
+        "yrs_pos": 6
+      },
+      "norm_dev_2x": {
+        "years": [
+          20.79,
+          28.76,
+          62.7,
+          15.65
+        ],
+        "raw_mo": 2.66,
+        "med_yr": 24.77,
+        "shave_med_mo": 2.05,
+        "shave_36_mo": 2.28,
+        "yrs_pos": 4
+      },
+      "norm_dev_1x": {
+        "years": [
+          33.81,
+          49.43,
+          77.43,
+          32.26
+        ],
+        "raw_mo": 4.02,
+        "med_yr": 41.62,
+        "shave_med_mo": 3.38,
+        "shave_36_mo": 3.22,
+        "yrs_pos": 4
+      },
+      "dd_6yr_2x": 12.7,
+      "mdd_6yr_2x": 12.59,
+      "sh_6yr_2x": 1.02,
+      "dd_6yr_1x": 6.65,
+      "sh_6yr_1x": 1.78,
+      "ho_2x_mo": -0.49,
+      "ho_2x_ddd": 27.15,
+      "ho_1x_mo": 0.54,
+      "ho_1x_ddd": 17.78
+    },
+    "TwoSided-13   (0.83x)": {
+      "norm_6yr_2x": {
+        "years": [
+          15.43,
+          20.84,
+          36.57,
+          15.85,
+          9.89,
+          -24.36
+        ],
+        "raw_mo": 1.03,
+        "med_yr": 15.64,
+        "shave_med_mo": 0.77,
+        "shave_36_mo": 1.03,
+        "yrs_pos": 5
+      },
+      "norm_6yr_1x": {
+        "years": [
+          24.22,
+          32.08,
+          45.89,
+          24.98,
+          15.63,
+          -15.01
+        ],
+        "raw_mo": 1.77,
+        "med_yr": 24.6,
+        "shave_med_mo": 1.49,
+        "shave_36_mo": 1.68,
+        "yrs_pos": 5
+      },
+      "norm_dev_2x": {
+        "years": [
+          15.43,
+          20.84,
+          36.57,
+          15.85
+        ],
+        "raw_mo": 1.85,
+        "med_yr": 18.34,
+        "shave_med_mo": 1.55,
+        "shave_36_mo": 1.84,
+        "yrs_pos": 4
+      },
+      "norm_dev_1x": {
+        "years": [
+          24.22,
+          32.08,
+          45.89,
+          24.98
+        ],
+        "raw_mo": 2.65,
+        "med_yr": 28.53,
+        "shave_med_mo": 2.34,
+        "shave_36_mo": 2.51,
+        "yrs_pos": 4
+      },
+      "dd_6yr_2x": 16.11,
+      "mdd_6yr_2x": 15.69,
+      "sh_6yr_2x": 0.73,
+      "dd_6yr_1x": 10.45,
+      "sh_6yr_1x": 1.27,
+      "ho_2x_mo": -0.6,
+      "ho_2x_ddd": 28.23,
+      "ho_1x_mo": 0.03,
+      "ho_1x_ddd": 21.05
+    },
+    "Non-US100-14  (1.05x)": {
+      "norm_6yr_2x": {
+        "years": [
+          17.43,
+          14.02,
+          52.88,
+          1.73,
+          1.19,
+          -28.64
+        ],
+        "raw_mo": 0.81,
+        "med_yr": 7.87,
+        "shave_med_mo": 0.22,
+        "shave_36_mo": 0.65,
+        "yrs_pos": 5
+      },
+      "norm_6yr_1x": {
+        "years": [
+          30.73,
+          30.69,
+          67.81,
+          16.38,
+          10.66,
+          -16.59
+        ],
+        "raw_mo": 1.94,
+        "med_yr": 23.54,
+        "shave_med_mo": 1.37,
+        "shave_36_mo": 1.63,
+        "yrs_pos": 5
+      },
+      "norm_dev_2x": {
+        "years": [
+          17.43,
+          14.02,
+          52.88,
+          1.73
+        ],
+        "raw_mo": 1.79,
+        "med_yr": 15.72,
+        "shave_med_mo": 1.23,
+        "shave_36_mo": 1.55,
+        "yrs_pos": 4
+      },
+      "norm_dev_1x": {
+        "years": [
+          30.73,
+          30.69,
+          67.81,
+          16.38
+        ],
+        "raw_mo": 3.03,
+        "med_yr": 30.71,
+        "shave_med_mo": 2.49,
+        "shave_36_mo": 2.57,
+        "yrs_pos": 4
+      },
+      "dd_6yr_2x": 22.74,
+      "mdd_6yr_2x": 21.46,
+      "sh_6yr_2x": 0.51,
+      "dd_6yr_1x": 12.78,
+      "sh_6yr_1x": 1.19,
+      "ho_2x_mo": -1.14,
+      "ho_2x_ddd": 39.4,
+      "ho_1x_mo": -0.25,
+      "ho_1x_ddd": 27.38
+    }
+  },
+  "spearman_pf2": -0.029,
+  "val_pos_2x": 9,
+  "val_pos_1x": 11,
+  "chart": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c0d51aff-d960-46e4-ba82-b82fb1290479/final_normalized_scorecard_2018_2023.png"
+}
