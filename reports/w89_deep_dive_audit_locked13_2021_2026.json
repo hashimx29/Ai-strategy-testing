@@ -1,0 +1,516 @@
+{
+  "period": "2021-01-01..2026-07-16",
+  "holdout_locked": "2018-2020",
+  "book_net1_usd": 17324.1,
+  "book_fee_1x_usd": 4469.6,
+  "sleeves": [
+    {
+      "sleeve": "S002_Gotobi_UJ_S",
+      "asset": "USDJPY",
+      "engine": "ExecutionEngine(no swap)",
+      "active_days": 342,
+      "gross_usd": 1561.0,
+      "fee_1x_usd": 1150.7,
+      "fee_pct_gross": 73.7,
+      "net1_usd": 410.3,
+      "net2_usd": -740.3,
+      "share_book_net_pct": 2.4,
+      "share_book_fee_pct": 25.7,
+      "dd_usd": 262.9
+    },
+    {
+      "sleeve": "D90_7_Yen_FR_nWed",
+      "asset": "USDJPY",
+      "engine": "ExecutionEngine(full+swap)",
+      "active_days": 985,
+      "gross_usd": 1972.0,
+      "fee_1x_usd": 772.7,
+      "fee_pct_gross": 39.2,
+      "net1_usd": 1199.4,
+      "net2_usd": 426.7,
+      "share_book_net_pct": 6.9,
+      "share_book_fee_pct": 17.3,
+      "dd_usd": 218.1
+    },
+    {
+      "sleeve": "D90_3_Lon_BO_r30",
+      "asset": "USDJPY",
+      "engine": "ExecutionEngine(no swap, intraday)",
+      "active_days": 323,
+      "gross_usd": 1649.4,
+      "fee_1x_usd": 552.7,
+      "fee_pct_gross": 33.5,
+      "net1_usd": 1096.7,
+      "net2_usd": 544.0,
+      "share_book_net_pct": 6.3,
+      "share_book_fee_pct": 12.4,
+      "dd_usd": 186.9
+    },
+    {
+      "sleeve": "S001_TokyoCoil",
+      "asset": "USDJPY",
+      "engine": "Simple(1.0p flat, no swap/real sp)",
+      "active_days": 656,
+      "gross_usd": 1880.2,
+      "fee_1x_usd": 478.3,
+      "fee_pct_gross": 25.4,
+      "net1_usd": 1401.9,
+      "net2_usd": 923.6,
+      "share_book_net_pct": 8.1,
+      "share_book_fee_pct": 10.7,
+      "dd_usd": 349.9
+    },
+    {
+      "sleeve": "D90_2_Yen_BO",
+      "asset": "USDJPY",
+      "engine": "ExecutionEngine(full+swap)",
+      "active_days": 231,
+      "gross_usd": 2113.2,
+      "fee_1x_usd": 467.8,
+      "fee_pct_gross": 22.1,
+      "net1_usd": 1645.4,
+      "net2_usd": 1177.6,
+      "share_book_net_pct": 9.5,
+      "share_book_fee_pct": 10.5,
+      "dd_usd": 355.3
+    },
+    {
+      "sleeve": "S005_ORB30_24h",
+      "asset": "US100",
+      "engine": "Simple(1.0pt flat, intraday)",
+      "active_days": 1004,
+      "gross_usd": 7439.9,
+      "fee_1x_usd": 357.1,
+      "fee_pct_gross": 4.8,
+      "net1_usd": 7082.8,
+      "net2_usd": 6725.7,
+      "share_book_net_pct": 40.9,
+      "share_book_fee_pct": 8.0,
+      "dd_usd": 316.8
+    },
+    {
+      "sleeve": "D90_1_Gold_BO_H14",
+      "asset": "XAUUSD",
+      "engine": "ExecutionEngine(full+swap)",
+      "active_days": 282,
+      "gross_usd": 1322.4,
+      "fee_1x_usd": 286.3,
+      "fee_pct_gross": 21.7,
+      "net1_usd": 1036.1,
+      "net2_usd": 749.8,
+      "share_book_net_pct": 6.0,
+      "share_book_fee_pct": 6.4,
+      "dd_usd": 201.9
+    },
+    {
+      "sleeve": "D90_5_NQ_Dip",
+      "asset": "US100",
+      "engine": "ExecutionEngine(full+swap)",
+      "active_days": 79,
+      "gross_usd": 699.5,
+      "fee_1x_usd": 148.1,
+      "fee_pct_gross": 21.2,
+      "net1_usd": 551.3,
+      "net2_usd": 403.2,
+      "share_book_net_pct": 3.2,
+      "share_book_fee_pct": 3.3,
+      "dd_usd": 271.5
+    },
+    {
+      "sleeve": "H0_RISK_S_BR_2d",
+      "asset": "BRENT",
+      "engine": "ExecutionEngine(full+swap)",
+      "active_days": 73,
+      "gross_usd": 391.4,
+      "fee_1x_usd": 99.7,
+      "fee_pct_gross": 25.5,
+      "net1_usd": 291.7,
+      "net2_usd": 192.1,
+      "share_book_net_pct": 1.7,
+      "share_book_fee_pct": 2.2,
+      "dd_usd": 67.4
+    },
+    {
+      "sleeve": "S004_Turtle_3R",
+      "asset": "US100",
+      "engine": "Simple(~1.0pt flat, NO SWAP!)",
+      "active_days": 74,
+      "gross_usd": 1374.1,
+      "fee_1x_usd": 87.9,
+      "fee_pct_gross": 6.4,
+      "net1_usd": 1286.3,
+      "net2_usd": 1198.4,
+      "share_book_net_pct": 7.4,
+      "share_book_fee_pct": 2.0,
+      "dd_usd": 459.6
+    },
+    {
+      "sleeve": "ROFF_BR_S_z125_h5",
+      "asset": "BRENT",
+      "engine": "ExecutionEngine(full+swap)",
+      "active_days": 22,
+      "gross_usd": 182.4,
+      "fee_1x_usd": 31.1,
+      "fee_pct_gross": 17.1,
+      "net1_usd": 151.3,
+      "net2_usd": 120.2,
+      "share_book_net_pct": 0.9,
+      "share_book_fee_pct": 0.7,
+      "dd_usd": 95.6
+    },
+    {
+      "sleeve": "ROFF_AU_L_z125_h5",
+      "asset": "XAUUSD",
+      "engine": "ExecutionEngine(full+swap)",
+      "active_days": 23,
+      "gross_usd": 590.1,
+      "fee_1x_usd": 24.8,
+      "fee_pct_gross": 4.2,
+      "net1_usd": 565.2,
+      "net2_usd": 540.4,
+      "share_book_net_pct": 3.3,
+      "share_book_fee_pct": 0.6,
+      "dd_usd": 45.6
+    },
+    {
+      "sleeve": "S003_Apollo_NQ",
+      "asset": "US100",
+      "engine": "Simple(1.0pt flat, NO SWAP!)",
+      "active_days": 216,
+      "gross_usd": 617.9,
+      "fee_1x_usd": 12.4,
+      "fee_pct_gross": 2.0,
+      "net1_usd": 605.6,
+      "net2_usd": 593.2,
+      "share_book_net_pct": 3.5,
+      "share_book_fee_pct": 0.3,
+      "dd_usd": 273.7
+    }
+  ],
+  "by_asset": {
+    "USDJPY": {
+      "n_sleeves": 5,
+      "net1_usd": 5753.8,
+      "share_net_pct": 33.2,
+      "fee_1x_usd": 3422.2,
+      "share_fee_pct": 76.6,
+      "dd_usd": 668.9
+    },
+    "US100": {
+      "n_sleeves": 4,
+      "net1_usd": 9526.0,
+      "share_net_pct": 55.0,
+      "fee_1x_usd": 605.4,
+      "share_fee_pct": 13.5,
+      "dd_usd": 426.9
+    },
+    "XAUUSD": {
+      "n_sleeves": 2,
+      "net1_usd": 1601.3,
+      "share_net_pct": 9.2,
+      "fee_1x_usd": 311.2,
+      "share_fee_pct": 7.0,
+      "dd_usd": 243.2
+    },
+    "BRENT": {
+      "n_sleeves": 2,
+      "net1_usd": 443.0,
+      "share_net_pct": 2.6,
+      "fee_1x_usd": 130.8,
+      "share_fee_pct": 2.9,
+      "dd_usd": 138.8
+    }
+  },
+  "top_monthly_corr": [
+    {
+      "pair": "ROFF_BR_S_z125_h5 <-> H0_RISK_S_BR_2d",
+      "corr": 0.815
+    },
+    {
+      "pair": "D90_2_Yen_BO <-> D90_3_Lon_BO_r30",
+      "corr": 0.401
+    },
+    {
+      "pair": "S003_Apollo_NQ <-> D90_5_NQ_Dip",
+      "corr": 0.384
+    },
+    {
+      "pair": "ROFF_AU_L_z125_h5 <-> ROFF_BR_S_z125_h5",
+      "corr": 0.358
+    },
+    {
+      "pair": "ROFF_AU_L_z125_h5 <-> H0_RISK_S_BR_2d",
+      "corr": 0.35
+    },
+    {
+      "pair": "D90_1_Gold_BO_H14 <-> ROFF_AU_L_z125_h5",
+      "corr": 0.305
+    },
+    {
+      "pair": "D90_2_Yen_BO <-> D90_1_Gold_BO_H14",
+      "corr": -0.296
+    },
+    {
+      "pair": "S002_Gotobi_UJ_S <-> D90_3_Lon_BO_r30",
+      "corr": 0.28
+    },
+    {
+      "pair": "S003_Apollo_NQ <-> H0_RISK_S_BR_2d",
+      "corr": -0.243
+    },
+    {
+      "pair": "D90_7_Yen_FR_nWed <-> ROFF_BR_S_z125_h5",
+      "corr": -0.23
+    },
+    {
+      "pair": "D90_7_Yen_FR_nWed <-> H0_RISK_S_BR_2d",
+      "corr": -0.225
+    },
+    {
+      "pair": "D90_3_Lon_BO_r30 <-> S003_Apollo_NQ",
+      "corr": -0.217
+    },
+    {
+      "pair": "D90_7_Yen_FR_nWed <-> S005_ORB30_24h",
+      "corr": 0.217
+    },
+    {
+      "pair": "S001_TokyoCoil <-> ROFF_BR_S_z125_h5",
+      "corr": 0.216
+    },
+    {
+      "pair": "S002_Gotobi_UJ_S <-> D90_5_NQ_Dip",
+      "corr": -0.204
+    }
+  ],
+  "top_daily_corr": [
+    {
+      "pair": "ROFF_AU_L_z125_h5 <-> ROFF_BR_S_z125_h5",
+      "corr": 0.166
+    },
+    {
+      "pair": "S003_Apollo_NQ <-> D90_5_NQ_Dip",
+      "corr": 0.122
+    },
+    {
+      "pair": "D90_5_NQ_Dip <-> ROFF_BR_S_z125_h5",
+      "corr": 0.077
+    },
+    {
+      "pair": "ROFF_AU_L_z125_h5 <-> H0_RISK_S_BR_2d",
+      "corr": 0.063
+    },
+    {
+      "pair": "D90_5_NQ_Dip <-> H0_RISK_S_BR_2d",
+      "corr": -0.054
+    },
+    {
+      "pair": "D90_2_Yen_BO <-> S004_Turtle_3R",
+      "corr": 0.052
+    },
+    {
+      "pair": "D90_3_Lon_BO_r30 <-> ROFF_BR_S_z125_h5",
+      "corr": 0.044
+    },
+    {
+      "pair": "S001_TokyoCoil <-> ROFF_BR_S_z125_h5",
+      "corr": 0.043
+    },
+    {
+      "pair": "D90_5_NQ_Dip <-> ROFF_AU_L_z125_h5",
+      "corr": 0.04
+    },
+    {
+      "pair": "D90_7_Yen_FR_nWed <-> H0_RISK_S_BR_2d",
+      "corr": -0.039
+    },
+    {
+      "pair": "S002_Gotobi_UJ_S <-> H0_RISK_S_BR_2d",
+      "corr": -0.039
+    },
+    {
+      "pair": "D90_2_Yen_BO <-> S005_ORB30_24h",
+      "corr": -0.036
+    },
+    {
+      "pair": "D90_2_Yen_BO <-> D90_3_Lon_BO_r30",
+      "corr": 0.035
+    },
+    {
+      "pair": "S001_TokyoCoil <-> D90_3_Lon_BO_r30",
+      "corr": -0.031
+    },
+    {
+      "pair": "S005_ORB30_24h <-> D90_5_NQ_Dip",
+      "corr": -0.031
+    }
+  ],
+  "spread_checks": {
+    "US100_all_med_p90_mean": [
+      3.222,
+      3.505,
+      2.428
+    ],
+    "US100_nyopen_med_p90_mean": [
+      1.442,
+      3.452,
+      1.731
+    ],
+    "USDJPY_all_med_p90_mean_pips": [
+      0.6,
+      1.0,
+      0.764
+    ],
+    "XAUUSD_all_med_p90_mean": [
+      0.384,
+      0.68,
+      0.449
+    ]
+  },
+  "worst_months": [
+    {
+      "month": "2024-05",
+      "pnl_usd": -180.7,
+      "top_losers": [
+        [
+          "D90_3_Lon_BO_r30",
+          -98.0
+        ],
+        [
+          "S004_Turtle_3R",
+          -56.2
+        ],
+        [
+          "S005_ORB30_24h",
+          -25.5
+        ]
+      ]
+    },
+    {
+      "month": "2026-02",
+      "pnl_usd": -173.0,
+      "top_losers": [
+        [
+          "S004_Turtle_3R",
+          -113.4
+        ],
+        [
+          "S002_Gotobi_UJ_S",
+          -107.9
+        ],
+        [
+          "S001_TokyoCoil",
+          -27.6
+        ]
+      ]
+    },
+    {
+      "month": "2023-08",
+      "pnl_usd": -53.5,
+      "top_losers": [
+        [
+          "S004_Turtle_3R",
+          -57.3
+        ],
+        [
+          "S001_TokyoCoil",
+          -48.3
+        ],
+        [
+          "D90_5_NQ_Dip",
+          -28.7
+        ]
+      ]
+    },
+    {
+      "month": "2025-07",
+      "pnl_usd": -40.6,
+      "top_losers": [
+        [
+          "S005_ORB30_24h",
+          -71.7
+        ],
+        [
+          "S004_Turtle_3R",
+          -56.1
+        ],
+        [
+          "S002_Gotobi_UJ_S",
+          -47.7
+        ]
+      ]
+    },
+    {
+      "month": "2026-06",
+      "pnl_usd": -28.0,
+      "top_losers": [
+        [
+          "D90_2_Yen_BO",
+          -90.0
+        ],
+        [
+          "S004_Turtle_3R",
+          -56.0
+        ],
+        [
+          "D90_7_Yen_FR_nWed",
+          -54.0
+        ]
+      ]
+    },
+    {
+      "month": "2023-09",
+      "pnl_usd": -16.0,
+      "top_losers": [
+        [
+          "D90_2_Yen_BO",
+          -55.5
+        ],
+        [
+          "ROFF_AU_L_z125_h5",
+          -41.3
+        ],
+        [
+          "S002_Gotobi_UJ_S",
+          -36.9
+        ]
+      ]
+    },
+    {
+      "month": "2025-01",
+      "pnl_usd": -14.2,
+      "top_losers": [
+        [
+          "S004_Turtle_3R",
+          -56.3
+        ],
+        [
+          "D90_3_Lon_BO_r30",
+          -34.9
+        ],
+        [
+          "D90_7_Yen_FR_nWed",
+          -34.9
+        ]
+      ]
+    },
+    {
+      "month": "2023-07",
+      "pnl_usd": -8.4,
+      "top_losers": [
+        [
+          "D90_2_Yen_BO",
+          -69.0
+        ],
+        [
+          "D90_1_Gold_BO_H14",
+          -64.6
+        ],
+        [
+          "S004_Turtle_3R",
+          -56.2
+        ]
+      ]
+    }
+  ]
+}
