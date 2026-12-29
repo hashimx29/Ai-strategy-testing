@@ -1,0 +1,14 @@
+{
+  "period": "2018-2020_HOLDOUT_BLIND",
+  "cost_model": "1x_FULL_ExecutionEngine_plus_swaps",
+  "numeric_values_suppressed": true,
+  "verdicts": {
+    "V6_CLEAN_9": "BAD",
+    "V6_CLEAN_10_S01_w20": "BAD",
+    "V1_FULLCOST_13": "BAD"
+  },
+  "relative_to_V1_FULLCOST_13": {
+    "V6_CLEAN_9": "BETTER",
+    "V6_CLEAN_10_S01_w20": "BETTER"
+  }
+}
