@@ -1,0 +1,90 @@
+{
+ "PRE2018_USDJPY_2016-07..2017-12": {
+  "D90_2_Yen_BO": {
+   "n": 37,
+   "net_usd": -69.45,
+   "ret_pct": -0.69,
+   "per_yr_pct": -0.46,
+   "maxdd_pct": 3.84,
+   "pf": 0.94,
+   "win_pct": 32.4,
+   "calmar": -0.12,
+   "by_year_pct": {
+    "2016": 2.68,
+    "2017": -3.37
+   }
+  },
+  "D90_3_Lon_BO_r30": {
+   "n": 104,
+   "net_usd": 111.29,
+   "ret_pct": 1.11,
+   "per_yr_pct": 0.74,
+   "maxdd_pct": 3.39,
+   "pf": 1.07,
+   "win_pct": 46.2,
+   "calmar": 0.22,
+   "by_year_pct": {
+    "2016": 2.15,
+    "2017": -1.04
+   }
+  }
+ },
+ "PRE2018_GOLD_2012..2017": {
+  "D90_1_Gold_BO_H14": {
+   "n": 8,
+   "net_usd": -527.42,
+   "ret_pct": -5.27,
+   "per_yr_pct": -0.88,
+   "maxdd_pct": 6.47,
+   "pf": 0.47,
+   "win_pct": 12.5,
+   "calmar": -0.14,
+   "by_year_pct": {
+    "2012": 0.26,
+    "2013": -5.53
+   }
+  },
+  "IBS_L_XAUUSD_1d": {
+   "n": 18,
+   "net_usd": 131.11,
+   "ret_pct": 1.31,
+   "per_yr_pct": 0.22,
+   "maxdd_pct": 0.95,
+   "pf": 1.73,
+   "win_pct": 61.1,
+   "calmar": 0.23,
+   "by_year_pct": {
+    "2012": 2.21,
+    "2013": -0.9
+   }
+  }
+ },
+ "TAIL_USDJPY_2026-07-17..08-14": {
+  "D90_2_Yen_BO": {
+   "n": 2,
+   "net_usd": 75.13,
+   "ret_pct": 0.75,
+   "per_yr_pct": 9.8,
+   "maxdd_pct": 0.45,
+   "pf": 2.67,
+   "win_pct": 50.0,
+   "calmar": 21.84,
+   "by_year_pct": {
+    "2026": 0.75
+   }
+  },
+  "D90_3_Lon_BO_r30": {
+   "n": 4,
+   "net_usd": -29.31,
+   "ret_pct": -0.29,
+   "per_yr_pct": -3.82,
+   "maxdd_pct": 0.37,
+   "pf": 0.56,
+   "win_pct": 25.0,
+   "calmar": -10.34,
+   "by_year_pct": {
+    "2026": -0.29
+   }
+  }
+ }
+}
