@@ -1,0 +1,12 @@
+# Runtime & local-only files inside live_bot/
+.venv/
+config/config.yaml
+data/
+locks/
+logs/
+backups/
+__pycache__/
+*.pyc
+*.db-wal
+*.db-shm
+*.tmp

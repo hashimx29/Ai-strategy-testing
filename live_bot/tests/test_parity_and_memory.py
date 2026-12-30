@@ -1,0 +1,139 @@
+"""Backtest-to-Live Regime Parity Test, End-to-End Bot Cycle Test, Dashboard & Memory Budget Test."""
+
+from __future__ import annotations
+
+import gc
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+BOT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(BOT_ROOT))
+
+from engine.core_engine.regime_filters import compute_asset_regime
+from engine.core_engine.risk_engine import RegimeRiskEngine, UnifiedRegimeRiskConfig
+from src.bot_main import ChampionV6Bot, HARD_LOCK_EXIT_CODE
+from src.mt5_gateway import (
+    ACCOUNT_MARGIN_MODE_RETAIL_HEDGING,
+    ACCOUNT_TRADE_MODE_DEMO,
+    AccountSnapshot,
+    OrderResult,
+    SYMBOL_TRADE_MODE_FULL,
+    SymbolSpec,
+    TickSnapshot,
+)
+from src.regime_engine import LiveRegimeRiskEngine, compute_live_asset_regime
+from src.sleeves import SLEEVE_REGISTRY
+from src.terminal_ui import current_rss_mb, render_dashboard
+
+
+def _synthetic_ohlc(n_days: int = 320, base_px: float = 150.0, seed: int = 42) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    dates = pd.bdate_range("2025-01-01", periods=n_days, tz="UTC")
+    rets = rng.normal(0.0004, 0.008, size=n_days)
+    close = base_px * np.exp(np.cumsum(rets))
+    op = np.roll(close, 1); op[0] = base_px
+    hi = np.maximum(op, close) * (1.0 + rng.uniform(0.001, 0.008, size=n_days))
+    lo = np.minimum(op, close) * (1.0 - rng.uniform(0.001, 0.008, size=n_days))
+    return pd.DataFrame({"open": op, "high": hi, "low": lo, "close": close, "volume": 1000.0, "spread": 0.01}, index=dates)
+
+
+def test_exact_regime_engine_parity_with_backtest():
+    """Assert LiveRegimeRiskEngine matches engine/core_engine/risk_engine.py bit-for-bit."""
+    uj = _synthetic_ohlc(320, 150.0, 1)
+    nq = _synthetic_ohlc(320, 20000.0, 2)
+    au = _synthetic_ohlc(320, 2500.0, 3)
+
+    # In backtest, day t sees completed bars up to t-1 via shift(1).
+    # In live, on day t we pass only completed bars up to t-1 (iloc[:-1]).
+    target_day = uj.index[-1].tz_convert(None).normalize()
+    idx = pd.DatetimeIndex([target_day])
+
+    bt_regs = {
+        "USDJPY": compute_asset_regime(uj, idx),
+        "US100": compute_asset_regime(nq, idx),
+        "XAUUSD": compute_asset_regime(au, idx),
+    }
+    bt_eng = RegimeRiskEngine(UnifiedRegimeRiskConfig.champion_v6())
+    bt_mults = bt_eng._compute_regime_mults(list(SLEEVE_REGISTRY.keys()), idx, bt_regs)
+
+    live_regs = {}
+    for sym, df in (("USDJPY", uj), ("US100", nq), ("XAUUSD", au)):
+        d = df.iloc[:-1].copy()
+        d.index = d.index.tz_convert(None).normalize()
+        live_regs[sym] = compute_live_asset_regime(d, sym)
+
+    live_eng = LiveRegimeRiskEngine()
+    for sleeve in SLEEVE_REGISTRY:
+        bt_v = float(bt_mults.loc[target_day, sleeve])
+        live_v = live_eng.sleeve_market_multiplier(sleeve, live_regs)
+        assert abs(bt_v - live_v) < 1e-12, f"Parity mismatch on {sleeve}: backtest={bt_v}, live={live_v}"
+
+
+class _FullMockGW:
+    def __init__(self):
+        self._dfs = {
+            "USDJPY": _synthetic_ohlc(300, 150.0, 10),
+            "US100": _synthetic_ohlc(300, 20000.0, 20),
+            "XAUUSD": _synthetic_ohlc(300, 2500.0, 30),
+            "US30": _synthetic_ohlc(300, 42000.0, 40),
+            "BRENT": _synthetic_ohlc(300, 75.0, 50),
+        }
+        self._specs = [
+            SymbolSpec(s, s, 2, 0.01, 1.0, 0.01, 0.01, 0.01, 100.0, 0.01, 10, 5, 3, SYMBOL_TRADE_MODE_FULL, "USD", "USD")
+            for s in self._dfs
+        ]
+        self.last_latency_ms = 2.5
+
+    def connect(self): return True
+    def shutdown(self): pass
+    def is_connected(self): return True
+    def server_utc_offset_sec(self): return 7200
+    def account_info(self):
+        return AccountSnapshot(1, "Mock", "USD", 10000.0, 10000.0, 0.0, 10000.0, ACCOUNT_TRADE_MODE_DEMO, ACCOUNT_MARGIN_MODE_RETAIL_HEDGING, 100, False)
+    def list_symbols(self): return self._specs
+    def symbol_info(self, s): return next((x for x in self._specs if x.broker_symbol == s), None)
+    def ensure_symbol_selected(self, s): return True
+    def get_tick(self, s):
+        px = float(self._dfs[s]["close"].iloc[-1])
+        return TickSnapshot(s, pd.Timestamp.now(tz="UTC"), px, px + 0.02)
+    def copy_rates_from_pos(self, s, tf_min, count):
+        df = self._dfs[s]
+        return df.iloc[-min(count, len(df)):].copy()
+    def positions_get(self, symbol=None): return []
+    def history_deals_get(self, s, e): return []
+    def order_check(self, req): return OrderResult(0, "OK")
+    def order_send(self, req): return OrderResult(10009, "Done", order=1001, deal=2001, volume=req["volume"], price=req["price"])
+
+
+def test_end_to_end_cycles_dashboard_hard_lock_and_memory(tmp_path: Path):
+    # Copy symbol_aliases.yaml and config.example.yaml into isolated temp bot root
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "symbol_aliases.yaml").write_text((BOT_ROOT / "config" / "symbol_aliases.yaml").read_text())
+    cfg_path = tmp_path / "config" / "config.yaml"
+    cfg_path.write_text((BOT_ROOT / "config" / "config.example.yaml").read_text())
+
+    bot = ChampionV6Bot(base_dir=tmp_path, config_path=cfg_path, gw=_FullMockGW())
+    assert bot.startup() is None
+
+    # Run 50 cycles and verify zero memory leak & clean Rich dashboard render
+    gc.collect()
+    rss_start = current_rss_mb()
+    for _ in range(50):
+        assert bot.run_single_cycle() is None
+    layout = render_dashboard(bot.ui)
+    assert layout is not None
+    gc.collect()
+    rss_end = current_rss_mb()
+    assert (rss_end - rss_start) < 25.0, f"Unexpected RSS growth: {rss_end - rss_start:.1f} MB"
+    bot.storage.close()
+
+    # Verify Hard Lock blocks restart immediately with exit code 42
+    bot.lock_mgr.engage_hard_lock("all_time", 12.5, 12.0, 8750.0, 8750.0, "flatten_all")
+    bot2 = ChampionV6Bot(base_dir=tmp_path, config_path=cfg_path, gw=_FullMockGW())
+    assert bot2.startup() == HARD_LOCK_EXIT_CODE
+    bot2.storage.close()

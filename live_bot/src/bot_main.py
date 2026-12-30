@@ -1,0 +1,421 @@
+"""CHAMPION_V6 Live MetaTrader 5 Trading Bot — Main Orchestrator Loop."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import signal
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
+
+import pandas as pd
+from rich.live import Live
+
+from .config_schema import BotConfig, load_config
+from .execution_engine import ExecutionEngine
+from .lock_manager import HardLockManager
+from .market_data import MarketDataCache
+from .mt5_gateway import LiveMT5Gateway, MT5GatewayProtocol
+from .position_mode import PositionModeManager, VirtualSleevePosition
+from .regime_engine import LiveRegimeRiskEngine, compute_live_asset_regime
+from .risk_manager import RiskManager, price_diff_to_account_value
+from .signal_guard import SignalGuard
+from .sleeves import scan_all_sleeves
+from .storage import TradeStorage
+from .symbol_resolver import SymbolResolver
+from .terminal_ui import DashboardState, render_dashboard
+
+HARD_LOCK_EXIT_CODE = 42
+
+
+def setup_logging(logs_dir: Path, max_mb: int, max_files: int) -> logging.Logger:
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    logger = logging.getLogger("champion_v6_bot")
+    logger.setLevel(logging.INFO)
+    logger.handlers.clear()
+    fh = RotatingFileHandler(
+        logs_dir / "bot.log", maxBytes=max_mb * 1024 * 1024, backupCount=max_files, encoding="utf-8"
+    )
+    fh.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
+    logger.addHandler(fh)
+    return logger
+
+
+class ChampionV6Bot:
+    """Production orchestrator connecting MT5, 12 CHAMPION_V6 sleeves, RiskManager, Storage, and UI."""
+
+    def __init__(self, base_dir: Path, config_path: Path, gw: MT5GatewayProtocol | None = None):
+        self.base_dir = base_dir
+        self.config_path = config_path
+        self.cfg, self.config_hash = load_config(config_path)
+
+        self.logs_dir = base_dir / "logs"
+        self.data_dir = base_dir / "data"
+        self.locks_dir = base_dir / "locks"
+        self.backups_dir = base_dir / "backups"
+        self.aliases_path = base_dir / "config" / "symbol_aliases.yaml"
+
+        self.logger = setup_logging(self.logs_dir, self.cfg.storage.max_log_mb, self.cfg.storage.max_log_files)
+        self.lock_mgr = HardLockManager(self.locks_dir)
+        self.storage = TradeStorage(self.data_dir, self.backups_dir, self.logs_dir, config_path=config_path)
+        self.gw: MT5GatewayProtocol = gw or LiveMT5Gateway(terminal_path=self.cfg.bot.mt5_terminal_path)
+
+        saved_state = self.storage.load_state()
+        # Automatic backup before applying a changed config.yaml
+        prev_hash = saved_state.get("config_hash")
+        if prev_hash and prev_hash != self.config_hash:
+            bp = self.storage.create_zip_backup("config_change", keep_count=self.cfg.storage.backup_keep_count)
+            self.logger.info("Config changed; created backup %s", bp.name)
+
+        self.startup_utc = pd.Timestamp.now(tz="UTC")
+        self.risk_mgr = RiskManager(self.cfg, state=saved_state.get("risk_state"))
+        self.regime_eng = LiveRegimeRiskEngine(initial_dd_tier_idx=int(saved_state.get("dd_tier_idx", -1)))
+        self.pos_mgr = PositionModeManager(
+            self.cfg.position_rules, configured_mode=self.cfg.bot.account_mode, magic_base=self.cfg.bot.magic_base
+        )
+        self.sig_guard = SignalGuard(self.cfg.signal_guards, startup_utc=self.startup_utc)
+        self.exec_eng = ExecutionEngine(self.cfg, self.gw)
+
+        self.ui = DashboardState(
+            mode=self.cfg.bot.mode,
+            balance_mode=self.cfg.sizing.balance_mode,
+        )
+        self._stop_requested = False
+        self._last_backup_date: str = saved_state.get("last_backup_date", "")
+        self._last_daily_refresh_date: str = ""
+        self._resolved = {}
+        self._specs_by_broker = {}
+        self._broker_to_canon = {}
+        self._cache: MarketDataCache | None = None
+        self._account_mode: str = "hedging"
+
+    def _persist_state(self) -> None:
+        self.storage.save_state(
+            {
+                "config_hash": self.config_hash,
+                "dd_tier_idx": self.regime_eng.dd_tier_idx,
+                "last_backup_date": self._last_backup_date,
+                "risk_state": self.risk_mgr.export_state(),
+            }
+        )
+
+    def startup(self) -> int | None:
+        """Verify lock file, connect to MT5, resolve symbols, and warm up market data."""
+        if self.lock_mgr.is_locked():
+            info = self.lock_mgr.read_lock()
+            self.logger.critical("REFUSING START: DD_HARD_LOCK.lock exists: %s", info)
+            print(f"[HARD LOCK ACTIVE] Delete {self.lock_mgr.lock_path} manually to resume.\n{info}")
+            return HARD_LOCK_EXIT_CODE
+
+        if not self.gw.connect():
+            raise ConnectionError("Failed to attach to running MT5 terminal. Open MT5 and log in first.")
+
+        acc = self.gw.account_info()
+        self._account_mode = self.pos_mgr.resolve_account_mode(acc)
+        self.ui.connected = True
+        self.ui.account = acc
+        self.ui.account_mode = self._account_mode
+
+        resolver = SymbolResolver(self.aliases_path)
+        self._resolved = resolver.resolve_all(
+            self.gw,
+            overrides=self.cfg.symbols.overrides,
+            verify_price_bounds=self.cfg.execution.verify_dukascopy_price_sanity,
+        )
+        for canon, r in self._resolved.items():
+            self._specs_by_broker[r.broker_symbol] = r.spec
+            self._broker_to_canon[r.broker_symbol] = canon
+            if not r.sanity_ok:
+                self.ui.push_event("WARN", f"{canon}->{r.broker_symbol}: {r.sanity_note}")
+                self.logger.warning("Sanity check warning for %s: %s", canon, r.sanity_note)
+
+        self._cache = MarketDataCache(self.gw, self._resolved)
+        now_utc = pd.Timestamp.now(tz="UTC")
+        self._cache.refresh_all_for_cycle(now_utc, include_daily=True)
+        self.risk_mgr.sync_account(acc, now_utc, self.gw.server_utc_offset_sec())
+        self._persist_state()
+        self.ui.push_event("INFO", f"Connected ({acc.server} | {acc.currency} | {self._account_mode.upper()})")
+        return None
+
+    def _reconcile_closed_trades(self, now_utc: pd.Timestamp) -> None:
+        """Detect bot trades that closed via SL/TP on MT5 and log them into SQLite + CSV."""
+        open_db = self.storage.get_open_trades()
+        if not open_db:
+            return
+        live_tickets = {p.ticket for p in self.gw.positions_get()}
+        acc = self.gw.account_info()
+        deals = self.gw.history_deals_get(
+            (now_utc - pd.Timedelta(days=2)).to_pydatetime(),
+            (now_utc + pd.Timedelta(minutes=2)).to_pydatetime(),
+        )
+        for row in open_db:
+            tk = int(row["mt5_ticket"])
+            if tk == 0 or tk in live_tickets:
+                continue
+            # Find matching OUT deal
+            out_deals = [d for d in deals if d.position_id == tk and d.entry in (1, 2)]
+            if out_deals:
+                d = out_deals[-1]
+                gross = float(d.profit)
+                comm = float(d.commission)
+                swap = float(d.swap)
+                net = gross + comm + swap
+                self.storage.close_trade(
+                    internal_trade_id=row["internal_trade_id"],
+                    mt5_deal_out=d.ticket,
+                    exit_date_utc=d.time_utc.strftime("%Y-%m-%d"),
+                    exit_time_utc=d.time_utc.strftime("%H:%M:%S"),
+                    exit_price=d.price,
+                    gross_pnl_usd=gross,
+                    commission_usd=comm,
+                    swap_usd=swap,
+                    net_pnl_usd=net,
+                    exit_reason="mt5_sl_tp_close",
+                    account_balance_after=acc.balance,
+                )
+                self.risk_mgr.record_closed_trade_pnl(net, acc.equity, acc.balance)
+                self.ui.push_event("TRADE", f"CLOSED {row['sleeve']} #{tk} net={net:+.2f}")
+
+    def _enforce_time_exits(self, now_utc: pd.Timestamp) -> None:
+        """Close open bot positions whose backtest max-hold / EOD exit timestamp has been reached."""
+        open_db = self.storage.get_open_trades()
+        if not open_db:
+            return
+        live_by_tk = {p.ticket: p for p in self.gw.positions_get()}
+        for row in open_db:
+            ex_str = row.get("max_hold_exit_utc") or ""
+            if not ex_str:
+                continue
+            ex_ts = pd.Timestamp(ex_str)
+            if ex_ts.tzinfo is None:
+                ex_ts = ex_ts.tz_localize("UTC")
+            if now_utc < ex_ts:
+                continue
+            tk = int(row["mt5_ticket"])
+            pos = live_by_tk.get(tk)
+            if pos is None:
+                continue
+            spec = self._specs_by_broker.get(pos.symbol)
+            if spec:
+                res = self.exec_eng.close_position(pos, spec, reason="time_exit")
+                if res.ok:
+                    self.ui.push_event("TRADE", f"TIME EXIT {row['sleeve']} #{tk} @ {res.price}")
+
+    def run_single_cycle(self, now_utc: pd.Timestamp | None = None) -> int | None:
+        """Execute one complete scan/risk/execution cycle. Returns exit code if hard-locked."""
+        now_utc = now_utc or pd.Timestamp.now(tz="UTC")
+        if self.lock_mgr.is_locked():
+            self.ui.lock_status = "HARD LOCKED"
+            return HARD_LOCK_EXIT_CODE
+
+        if not self.gw.is_connected():
+            self.ui.connected = False
+            self.ui.push_event("WARN", "MT5 disconnected — attempting reconnect...")
+            if not self.gw.connect():
+                return None
+            self.ui.connected = True
+
+        self.ui.latency_ms = getattr(self.gw, "last_latency_ms", 0.0)
+        acc = self.gw.account_info()
+        self.ui.account = acc
+        self.risk_mgr.sync_account(acc, now_utc, self.gw.server_utc_offset_sec())
+        self.ui.loss_streak = self.risk_mgr.loss_streak
+        self.ui.loss_cut_mult = self.risk_mgr.loss_cut_multiplier()
+
+        # Reconcile closed trades & enforce time-based exits
+        self.ui.scan_stage = "Reconciling positions..."
+        self._reconcile_closed_trades(now_utc)
+        self._enforce_time_exits(now_utc)
+        open_positions = self.gw.positions_get()
+        self.ui.open_positions = open_positions
+        self.ui.open_meta_by_ticket = {int(r["mt5_ticket"]): r for r in self.storage.get_open_trades()}
+        self.ui.recent_closed = self.storage.get_recent_closed_trades(limit=6)
+
+        # Continuous Worst-Case DD check across all 4 windows
+        self.ui.scan_stage = "Checking DD limits..."
+        dd_map = self.risk_mgr.evaluate_drawdowns(acc, open_positions, self._specs_by_broker, self._broker_to_canon)
+        self.ui.dd_windows = dd_map
+        for w, st in dd_map.items():
+            if st.breached:
+                if st.on_breach_action == "flatten_all":
+                    self.exec_eng.flatten_all_bot_positions(open_positions, self._specs_by_broker, self.cfg.bot.magic_base, f"dd_{w}")
+                if st.lock_type == "hard":
+                    self.lock_mgr.engage_hard_lock(
+                        window=w, dd_pct=st.worst_case_dd_pct, limit_pct=st.limit_pct,
+                        balance=acc.balance, equity=acc.equity, action_taken=st.on_breach_action,
+                    )
+                    self.storage.create_zip_backup(f"hard_lock_{w}", keep_count=self.cfg.storage.backup_keep_count)
+                    self.ui.lock_status = f"HARD LOCK ({w.upper()})"
+                    self.ui.push_event("ERROR", f"HARD DD LOCK on {w}: {st.worst_case_dd_pct:.2f}% >= {st.limit_pct:.2f}%")
+                    self._persist_state()
+                    return HARD_LOCK_EXIT_CODE
+                else:
+                    self.risk_mgr.windows[w]["soft_blocked"] = True
+                    self.ui.push_event("WARN", f"SOFT DD BLOCK on {w}: {st.worst_case_dd_pct:.2f}% >= {st.limit_pct:.2f}%")
+
+        # Refresh market data & causal daily regimes
+        self.ui.scan_stage = "Scanning 12 CHAMPION_V6 sleeves..."
+        assert self._cache is not None
+        today_str = now_utc.strftime("%Y-%m-%d")
+        need_daily = today_str != self._last_daily_refresh_date
+        self._cache.refresh_all_for_cycle(now_utc, include_daily=need_daily)
+        if need_daily:
+            self._last_daily_refresh_date = today_str
+
+        regimes = {
+            sym: compute_live_asset_regime(self._cache.get_weekday_daily(sym), sym)
+            for sym in ("USDJPY", "US100", "XAUUSD")
+        }
+        self.ui.regimes = regimes
+
+        # Evaluate all 12 sleeves on strictly closed bars
+        closed_dd = self.risk_mgr.closed_all_time_dd_pct(acc)
+        signals = scan_all_sleeves(self._cache, now_utc)
+        for sig in signals:
+            res_sym = self._resolved[sig.symbol]
+            tick = self.gw.get_tick(res_sym.broker_symbol)
+            verdict = self.sig_guard.check(sig, now_utc, tick, self.storage.is_signal_recorded)
+            if not verdict.allowed:
+                if verdict.code not in ("DUPLICATE", "PRE_STARTUP"):
+                    self.storage.record_signal(verdict.signal_id, sig.sleeve, sig.symbol, sig.bar_open_utc.isoformat(), verdict.code, verdict.reason)
+                    self.ui.push_event("WARN", f"SKIP {sig.sleeve}: {verdict.code} ({verdict.reason})")
+                continue
+
+            ok_pos, pos_rsn = self.pos_mgr.can_open_signal(sig, now_utc, open_positions, self._broker_to_canon)
+            if not ok_pos:
+                self.storage.record_signal(verdict.signal_id, sig.sleeve, sig.symbol, sig.bar_open_utc.isoformat(), "POS_RULE_SKIP", pos_rsn)
+                self.ui.push_event("WARN", f"SKIP {sig.sleeve}: {pos_rsn}")
+                continue
+
+            reg_m = self.regime_eng.total_multiplier(sig.sleeve, regimes, closed_dd, entry_utc=now_utc)
+            assert tick is not None
+            entry_px = tick.ask if sig.direction == 1 else tick.bid
+            sizing = self.risk_mgr.size_and_validate_entry(
+                sig, entry_px, res_sym.spec, acc, reg_m, open_positions, self._specs_by_broker, self._broker_to_canon
+            )
+            if not sizing.approved:
+                self.storage.record_signal(verdict.signal_id, sig.sleeve, sig.symbol, sig.bar_open_utc.isoformat(), "RISK_SKIP", sizing.reason)
+                self.ui.push_event("WARN", f"RISK SKIP {sig.sleeve}: {sizing.reason}")
+                continue
+
+            # DD recheck callback for self-healing volume/stop adjustments
+            def _dd_recheck(new_lots: float, new_sl: float) -> bool:
+                sl_r = price_diff_to_account_value(abs(entry_px - new_sl), new_lots, res_sym.spec)
+                gb = sl_r * self.cfg.drawdown_limits.overnight_gap_buffer_mult if sig.hold_overnight else 0.0
+                chk_dd = self.risk_mgr.evaluate_drawdowns(acc, open_positions, self._specs_by_broker, self._broker_to_canon, sl_r, gb)
+                return not any(x.breached or x.soft_blocked for x in chk_dd.values())
+
+            magic = self.cfg.bot.magic_base + sig.magic_offset
+            outcome = self.exec_eng.open_market_order(
+                broker_symbol=res_sym.broker_symbol,
+                magic=magic,
+                direction=sig.direction,
+                lots=sizing.lots,
+                sl_price=sig.sl_price,
+                tp_price=sig.tp_price,
+                spec=res_sym.spec,
+                dd_recheck_fn=_dd_recheck,
+                send_sl_tp_to_broker=(self._account_mode == "hedging"),
+            )
+            self.storage.record_signal(
+                verdict.signal_id, sig.sleeve, sig.symbol, sig.bar_open_utc.isoformat(),
+                "EXECUTED" if outcome.success else "EXEC_FAILED", outcome.message,
+            )
+            if outcome.success:
+                self.pos_mgr.record_entry(sig, now_utc)
+                if self._account_mode == "netting":
+                    self.pos_mgr.virtual_positions[outcome.internal_trade_id] = VirtualSleevePosition(
+                        internal_trade_id=outcome.internal_trade_id, sleeve=sig.sleeve, magic=magic,
+                        symbol_canonical=sig.symbol, symbol_broker=res_sym.broker_symbol, direction=sig.direction,
+                        volume=outcome.filled_volume, entry_price=outcome.filled_price,
+                        sl_price=outcome.sl_price, tp_price=outcome.tp_price,
+                        entry_time_utc=now_utc, max_hold_exit_utc=sig.max_hold_exit_utc,
+                    )
+                self.storage.insert_open_trade(
+                    {
+                        "internal_trade_id": outcome.internal_trade_id,
+                        "mt5_ticket": outcome.mt5_ticket,
+                        "mt5_deal_in": outcome.mt5_deal,
+                        "mt5_deal_out": 0,
+                        "magic": magic,
+                        "sleeve": sig.sleeve,
+                        "symbol_canonical": sig.symbol,
+                        "symbol_broker": res_sym.broker_symbol,
+                        "direction": sig.direction,
+                        "status": "OPEN",
+                        "entry_date_utc": now_utc.strftime("%Y-%m-%d"),
+                        "entry_time_utc": now_utc.strftime("%H:%M:%S"),
+                        "entry_price": outcome.filled_price,
+                        "sl_price": outcome.sl_price,
+                        "tp_price": outcome.tp_price,
+                        "planned_rr": sig.planned_rr,
+                        "lot_size": outcome.filled_volume,
+                        "risk_pct": round(sizing.risk_pct_actual, 4),
+                        "risk_usd_planned": round(sizing.risk_usd_actual, 2),
+                        "regime_mult": round(sizing.regime_mult, 4),
+                        "loss_cut_mult": round(sizing.loss_cut_mult, 4),
+                        "account_mode": self._account_mode,
+                        "max_hold_exit_utc": sig.max_hold_exit_utc.isoformat() if sig.max_hold_exit_utc else "",
+                    }
+                )
+                self.ui.push_event(
+                    "TRADE",
+                    f"OPEN {sig.sleeve} {sig.symbol} {'BUY' if sig.direction == 1 else 'SELL'} "
+                    f"{outcome.filled_volume:.2f}L @ {outcome.filled_price:.5g} (risk {sizing.risk_pct_actual:.2f}%)",
+                )
+                open_positions = self.gw.positions_get()
+            else:
+                self.ui.push_event("ERROR", f"EXEC FAIL {sig.sleeve}: {outcome.message}")
+
+        # Daily automated ZIP backup
+        if now_utc.hour == self.cfg.storage.backup_daily_utc_hour and today_str != self._last_backup_date:
+            bp = self.storage.create_zip_backup("daily", keep_count=self.cfg.storage.backup_keep_count)
+            self._last_backup_date = today_str
+            self.ui.push_event("INFO", f"Daily backup created: {bp.name}")
+
+        self.ui.last_scan_utc = datetime.now(timezone.utc)
+        self.ui.scan_count += 1
+        self.ui.scan_stage = "Idle (waiting next poll)"
+        self._persist_state()
+        return None
+
+    def run_forever(self) -> int:
+        def _sig_handler(signum, frame):
+            self._stop_requested = True
+
+        signal.signal(signal.SIGINT, _sig_handler)
+        signal.signal(signal.SIGTERM, _sig_handler)
+
+        code = self.startup()
+        if code is not None:
+            return code
+
+        try:
+            with Live(render_dashboard(self.ui, self.cfg.storage.memory_warning_mb), refresh_per_second=1, screen=True) as live:
+                while not self._stop_requested:
+                    exit_code = self.run_single_cycle()
+                    live.update(render_dashboard(self.ui, self.cfg.storage.memory_warning_mb))
+                    if exit_code is not None:
+                        return exit_code
+                    time.sleep(self.cfg.bot.poll_interval_sec)
+        finally:
+            self._persist_state()
+            self.gw.shutdown()
+            self.storage.close()
+        return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="CHAMPION_V6 Live MetaTrader 5 Trading Bot")
+    parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[1] / "config" / "config.yaml")
+    args = parser.parse_args()
+    base_dir = Path(__file__).resolve().parents[1]
+    bot = ChampionV6Bot(base_dir=base_dir, config_path=args.config)
+    return bot.run_forever()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

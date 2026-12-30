@@ -1,0 +1,131 @@
+# ============================================================================
+# CHAMPION_V6 Live MetaTrader 5 Trading Bot — Configuration Template
+# Copy to live_bot/config/config.yaml and customize before running.
+# ============================================================================
+
+bot:
+  # Run mode:
+  #   "dry_run" -> computes signals, sizing, DD checks, logs everything; sends ZERO MT5 orders
+  #   "demo"    -> sends real orders ONLY if MT5 account_info().trade_mode == ACCOUNT_TRADE_MODE_DEMO
+  #   "live"    -> sends real orders on live or demo MT5 accounts
+  mode: "dry_run"
+  poll_interval_sec: 2.0
+  # Attach to already-open, logged-in MT5 terminal (zero passwords stored on disk)
+  mt5_terminal_path: ""   # Optional explicit path to terminal64.exe; empty = attach to running MT5
+  magic_base: 6100        # Sleeves use magic 6101..6112
+  comment_prefix: "CV6"   # Short tag for idempotent order matching
+  # Account hedging/netting handling: "auto" | "hedging" | "netting"
+  account_mode: "auto"
+
+sizing:
+  # "static"      -> always sizes off static_base_balance (matches backtest zero compounding)
+  # "compounding" -> sizes off live account balance (updated on every entry)
+  balance_mode: "static"
+  # Used in static mode; if null, automatically captured from MT5 balance on first boot & persisted
+  static_base_balance: null
+  # Portfolio risk multiplier mapped onto CHAMPION_V6 backtest weights:
+  #   book_default_risk_pct = 1.0 means 1.0x backtest sizing on $10k (MaxDD 4.35%, +1.85%/mo)
+  #   Set risk_pct: 0.5 for half size, 2.0 for 2x size, etc.
+  risk_pct: 1.0
+  book_default_risk_pct: 1.0
+  # Lot rounding rule:
+  #   If calculated lot < broker volume_min, round UP to volume_min ONLY IF
+  #   worst-case drawdown check still passes (no target-risk multiplier cap).
+  round_up_to_min_lot_if_dd_ok: true
+
+loss_stepdown:
+  # Global 10%-per-consecutive-loss risk cut, stacked on top of RegimeRiskEngine:
+  #   final_size = base * regime_mult * loss_cut_mult
+  enabled: true
+  cut_per_loss: 0.10      # -10% per consecutive closed losing trade
+  floor_mult: 0.40        # Never cuts below 40% of base risk
+  reset_on_new_equity_hwm: true
+
+drawdown_limits:
+  # Worst-case open-exposure DD formula:
+  #   WorstCaseDD = max(0, -PeriodClosedPnL - FloatingPnL + Sum(OpenSLRisk) + NewTradeSLRisk + GapBuffer)
+  # Reference base: static_base_balance in static mode; HWM closed balance in compounding mode.
+  overnight_gap_buffer_mult: 0.50   # +0.50x SL risk buffer on index/gold positions held overnight
+  manual_no_sl_fallback_pct: 2.0    # Assumed SL risk % for manual positions without a stop-loss
+  # Per-window settings:
+  #   max_dd_pct:       maximum allowed worst-case DD % (0 or null disables that window)
+  #   on_breach_action: "block_new" (keep open trades to SL/TP) | "flatten_all" (close bot trades immediately)
+  #   lock_type:        "soft" (auto-resumes next window reset) | "hard" (writes locks/DD_HARD_LOCK.lock & exits)
+  daily:
+    enabled: true
+    max_dd_pct: 3.0
+    on_breach_action: "block_new"
+    lock_type: "soft"
+  weekly:
+    enabled: true
+    max_dd_pct: 5.0
+    on_breach_action: "block_new"
+    lock_type: "soft"
+  monthly:
+    enabled: true
+    max_dd_pct: 8.0
+    on_breach_action: "flatten_all"
+    lock_type: "soft"               # Change to "hard" if you want manual unlock on monthly breach
+  all_time:
+    enabled: true
+    max_dd_pct: 12.0
+    on_breach_action: "flatten_all"
+    lock_type: "hard"               # ALWAYS writes locks/DD_HARD_LOCK.lock; must be manually deleted
+
+position_rules:
+  # Per-symbol entry cooldown:
+  #   0                  -> disabled (multiple sleeves on same symbol can enter anytime)
+  #   1, 2, 3, ...       -> wait N hours after last bot entry on same symbol
+  #   "never_while_open" -> never open a new bot position on a symbol while one is already open
+  symbol_cooldown: 0
+  # Opposite-direction hedging guard (Note: all 12 CHAMPION_V6 sleeves are single-direction per symbol)
+  allow_same_direction: true
+  opposite_direction_mode: "calmar_priority"  # "allow" | "calmar_priority" | "block"
+  opposite_direction_cooldown_min: 0          # 0 or minutes (e.g., 15..2880) or "never_while_open"
+
+signal_guards:
+  # Freshness limits (seconds after signal bar close; strictly blocks stale signals)
+  max_age_sec_intraday: 180   # M1/M5/M15 (3 min)
+  max_age_sec_swing: 300      # H2/H4 (5 min)
+  max_age_sec_daily: 420      # D1 (7 min)
+  # Skip entry if live price moved > 25% of SL distance away from signal bar close
+  max_entry_drift_sl_pct: 25.0
+  # Rollover blackout (UTC): backtest-verified (+190.6% -> +192.4%, Calmar 5.13 -> 5.17)
+  rollover_blackout_enabled: true
+  rollover_start_utc: "21:50"
+  rollover_end_utc: "22:15"
+  # Spread-to-SL ratio guard (blocks true news/broker spread spikes without hurting normal US100 opens)
+  max_spread_to_sl_pct: 15.0
+  # Optional median spread multiplier guard (disabled by default: backtest showed 3x hurts US100 by -30%)
+  max_spread_median_mult: null
+  # Stale market feed protection
+  stale_tick_sec: 30.0
+  # [PENDING - FUTURE] News calendar filter (off by default per backtest)
+  news_filter:
+    enabled: false
+    impact_levels: ["HIGH"]
+    currencies: ["USD"]
+    window_minutes: 15
+
+execution:
+  # Sequential retry backoff (seconds) on transient MT5 errors (requote, off quotes, timeout)
+  retry_delays_sec: [0.5, 1.5, 3.0, 6.0]
+  max_slippage_points: 30
+  verify_dukascopy_price_sanity: true
+
+symbols:
+  # Leave empty for automatic 4-stage broker symbol discovery via symbol_aliases.yaml.
+  # Fill in an exact broker symbol name (e.g. "USTEC.r") only to override auto-discovery.
+  overrides:
+    USDJPY: ""
+    US100: ""
+    XAUUSD: ""
+    US30: ""
+    BRENT: ""
+
+storage:
+  backup_daily_utc_hour: 0
+  backup_keep_count: 30
+  max_log_mb: 5
+  max_log_files: 5
+  memory_warning_mb: 200
