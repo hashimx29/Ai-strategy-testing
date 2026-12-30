@@ -39,16 +39,16 @@ if exist "%LOCK_FILE%" (
 )
 
 if "%EXIT_CODE%"=="0" (
-    echo [%date% %time%] Bot exited cleanly (code 0). Watchdog stopping.
+    echo [%date% %time%] Bot exited cleanly with code 0. Watchdog stopping.
     exit /b 0
 )
 
 if "%EXIT_CODE%"=="42" (
-    echo [%date% %time%] Hard lock exit code (42). Watchdog stopping.
+    echo [%date% %time%] Hard lock exit code 42. Watchdog stopping.
     pause
     exit /b 42
 )
 
-echo [%date% %time%] Bot crashed with exit code %EXIT_CODE%. Restarting in 10 seconds...
+echo [%date% %time%] Bot exited with code %EXIT_CODE%. Restarting in 10 seconds...
 timeout /t 10 /nobreak >nul
 goto LOOP
