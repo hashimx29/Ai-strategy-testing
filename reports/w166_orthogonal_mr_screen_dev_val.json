@@ -1,0 +1,198 @@
+{
+  "rows": {
+    "RSI2_L_US100": {
+      "n_d": 23,
+      "n_v": 30,
+      "pf_d1": 0.85,
+      "pf_v1": 1.73,
+      "pf_d2": 0.77,
+      "pf_v2": 1.59,
+      "corr": 0.043,
+      "passed": false
+    },
+    "RSI2_S_US100": {
+      "n_d": 12,
+      "n_v": 2,
+      "pf_d1": 1.35,
+      "pf_v1": 0.31,
+      "pf_d2": 1.29,
+      "pf_v2": 0.29,
+      "corr": -0.012,
+      "passed": false
+    },
+    "RSI2_L_XAUUSD": {
+      "n_d": 16,
+      "n_v": 25,
+      "pf_d1": 0.31,
+      "pf_v1": 2.06,
+      "pf_d2": 0.27,
+      "pf_v2": 1.94,
+      "corr": 0.016,
+      "passed": false
+    },
+    "RSI2_S_XAUUSD": {
+      "n_d": 15,
+      "n_v": 1,
+      "pf_d1": 0.79,
+      "pf_v1": 99.0,
+      "pf_d2": 0.73,
+      "pf_v2": 99.0,
+      "corr": -0.043,
+      "passed": false
+    },
+    "RSI2_L_USDJPY": {
+      "n_d": 29,
+      "n_v": 14,
+      "pf_d1": 0.83,
+      "pf_v1": 0.46,
+      "pf_d2": 0.77,
+      "pf_v2": 0.41,
+      "corr": 0.011,
+      "passed": false
+    },
+    "RSI2_L_EURUSD": {
+      "n_d": 48,
+      "n_v": 43,
+      "pf_d1": 0.64,
+      "pf_v1": 1.22,
+      "pf_d2": 0.56,
+      "pf_v2": 0.98,
+      "corr": -0.043,
+      "passed": false
+    },
+    "RSI2_S_EURUSD": {
+      "n_d": 47,
+      "n_v": 40,
+      "pf_d1": 1.6,
+      "pf_v1": 0.87,
+      "pf_d2": 1.49,
+      "pf_v2": 0.8,
+      "corr": -0.015,
+      "passed": false
+    },
+    "IBS_L_US100_1d": {
+      "n_d": 84,
+      "n_v": 78,
+      "pf_d1": 1.48,
+      "pf_v1": 1.11,
+      "pf_d2": 1.41,
+      "pf_v2": 1.07,
+      "corr": 0.03,
+      "passed": false
+    },
+    "IBS_L_US100_2d": {
+      "n_d": 74,
+      "n_v": 74,
+      "pf_d1": 1.49,
+      "pf_v1": 1.31,
+      "pf_d2": 1.38,
+      "pf_v2": 1.24,
+      "corr": 0.068,
+      "passed": true
+    },
+    "IBS_S_US100_1d": {
+      "n_d": 200,
+      "n_v": 164,
+      "pf_d1": 0.86,
+      "pf_v1": 0.77,
+      "pf_d2": 0.83,
+      "pf_v2": 0.74,
+      "corr": -0.023,
+      "passed": false
+    },
+    "IBS_L_XAUUSD_1d": {
+      "n_d": 64,
+      "n_v": 66,
+      "pf_d1": 1.41,
+      "pf_v1": 2.16,
+      "pf_d2": 1.27,
+      "pf_v2": 2.03,
+      "corr": -0.009,
+      "passed": true
+    },
+    "IBS_S_EURUSD_1d": {
+      "n_d": 148,
+      "n_v": 121,
+      "pf_d1": 0.83,
+      "pf_v1": 1.0,
+      "pf_d2": 0.74,
+      "pf_v2": 0.86,
+      "corr": 0.037,
+      "passed": false
+    },
+    "IBS_L_EURUSD_1d": {
+      "n_d": 144,
+      "n_v": 117,
+      "pf_d1": 0.71,
+      "pf_v1": 1.47,
+      "pf_d2": 0.63,
+      "pf_v2": 1.28,
+      "corr": 0.004,
+      "passed": false
+    },
+    "TOM_US100_2_3": {
+      "n_d": 36,
+      "n_v": 31,
+      "pf_d1": 1.39,
+      "pf_v1": 0.61,
+      "pf_d2": 1.25,
+      "pf_v2": 0.55,
+      "corr": 0.047,
+      "passed": false
+    },
+    "TOM_XAUUSD_2_3": {
+      "n_d": 36,
+      "n_v": 31,
+      "pf_d1": 0.96,
+      "pf_v1": 3.21,
+      "pf_d2": 0.86,
+      "pf_v2": 3.01,
+      "corr": -0.034,
+      "passed": false
+    },
+    "BBF_EURUSD_H2_2.5": {
+      "n_d": 310,
+      "n_v": 257,
+      "pf_d1": 1.01,
+      "pf_v1": 0.95,
+      "pf_d2": 0.86,
+      "pf_v2": 0.79,
+      "corr": 0.025,
+      "passed": false
+    },
+    "BBF_EURUSD_H4_2.5": {
+      "n_d": 167,
+      "n_v": 136,
+      "pf_d1": 0.99,
+      "pf_v1": 0.88,
+      "pf_d2": 0.86,
+      "pf_v2": 0.76,
+      "corr": -0.021,
+      "passed": false
+    },
+    "BBF_USDJPY_H2_2.5": {
+      "n_d": 313,
+      "n_v": 261,
+      "pf_d1": 0.73,
+      "pf_v1": 0.8,
+      "pf_d2": 0.62,
+      "pf_v2": 0.69,
+      "corr": -0.063,
+      "passed": false
+    },
+    "BBF_XAUUSD_H2_3.0": {
+      "n_d": 219,
+      "n_v": 176,
+      "pf_d1": 0.75,
+      "pf_v1": 0.82,
+      "pf_d2": 0.65,
+      "pf_v2": 0.76,
+      "corr": 0.004,
+      "passed": false
+    }
+  },
+  "winners": [
+    "IBS_L_US100_2d",
+    "IBS_L_XAUUSD_1d"
+  ]
+}

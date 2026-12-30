@@ -1,11 +1,11 @@
 {
-  "start_epoch": 1798574006.9111583,
-  "end_epoch": 1798579706.9111583,
-  "start_utc": "2026-12-29T19:53:26Z",
-  "target_end_utc": "2026-12-29T21:28:26Z",
-  "holdout_max": 8,
+  "start_epoch": 1798606492.0,
+  "end_epoch": 1798610092.0,
+  "start_utc": "2026-12-30T04:54:52Z",
+  "target_end_utc": "2026-12-30T05:54:52Z",
+  "holdout_max": 10,
   "holdout_reserved_emergency": 1,
-  "holdout_used": 8,
+  "holdout_used": 9,
   "holdout_log": [
     {
       "try": 1,
@@ -55,7 +55,13 @@
       "utc": "2026-12-29T20:51:45Z",
       "script": "w156_holdout8_final_production_2018_2026.py",
       "purpose": "Checkpoint 8 (8/8): final production RiskEngine v3 (dd_freeze_at_entry + BB coiled ER20 + optional overext/Gold panic vol) across 2018-Jul 2026"
+    },
+    {
+      "try": 9,
+      "utc": "2026-12-30T05:03:36Z",
+      "script": "w171_holdout9_consistency_v4_2018_2026.py",
+      "purpose": "Checkpoint 9 (9/10): verify consistency+Calmar upgrades (RYS_SH_UJ_L_5d, IBS_L_XAUUSD_1d 0.5x, VOL63 [0.70, 1.30]) on CHAMPION_V3"
     }
   ],
-  "bonus_trials_granted": 5
+  "bonus_trials_granted": 7
 }
