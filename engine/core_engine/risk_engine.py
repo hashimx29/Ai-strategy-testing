@@ -361,6 +361,19 @@ class UnifiedRegimeRiskConfig:
             gold_vol_high_mult=0.25,
         )
 
+    @classmethod
+    def champion_v5(cls, base_capital: float = 10000.0) -> "UnifiedRegimeRiskConfig":
+        """Verified 02_V4_U80 production configuration (w181 Holdout #10):
+        V3 engine + IBS_L_XAUUSD_1d (0.50x, explicit +23:55 UTC exit) + US100 x 0.80 asset balance.
+        """
+        return cls.champion_v3(base_capital=base_capital)
+
+
+# Asset-class balance multiplier for CHAMPION_V5 (02_V4_U80): reduces 4-sleeve US100
+# concentration relative to 2-sleeve USDJPY and 3-sleeve XAUUSD.
+CHAMPION_V5_US100_MULT: float = 0.80
+CHAMPION_V5_IBS_AU_MULT: float = 0.50
+
 
 class RegimeRiskEngine:
     """ONE unified, strictly causal Risk Engine with BOTH scale-UP and scale-DOWN.

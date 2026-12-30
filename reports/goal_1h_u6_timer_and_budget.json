@@ -5,7 +5,7 @@
   "target_end_utc": "2026-12-30T05:54:52Z",
   "holdout_max": 10,
   "holdout_reserved_emergency": 1,
-  "holdout_used": 9,
+  "holdout_used": 10,
   "holdout_log": [
     {
       "try": 1,
@@ -61,6 +61,12 @@
       "utc": "2026-12-30T05:03:36Z",
       "script": "w171_holdout9_consistency_v4_2018_2026.py",
       "purpose": "Checkpoint 9 (9/10): verify consistency+Calmar upgrades (RYS_SH_UJ_L_5d, IBS_L_XAUUSD_1d 0.5x, VOL63 [0.70, 1.30]) on CHAMPION_V3"
+    },
+    {
+      "try": 10,
+      "utc": "2026-12-30T05:13:37Z",
+      "script": "w181_holdout10_final_v5_2018_2026.py",
+      "purpose": "Checkpoint 10 (10/10): final consistency+Calmar verification (V4_U80, IBSS_UJ_1d thr=0.75, CDN_UJ_2d_h2 0.35x) across 2018-Jul 2026"
     }
   ],
   "bonus_trials_granted": 7

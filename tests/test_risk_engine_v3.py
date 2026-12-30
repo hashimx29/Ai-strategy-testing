@@ -9,7 +9,12 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from engine.core_engine.risk_engine import RegimeRiskEngine, UnifiedRegimeRiskConfig
+from engine.core_engine.risk_engine import (
+    CHAMPION_V5_IBS_AU_MULT,
+    CHAMPION_V5_US100_MULT,
+    RegimeRiskEngine,
+    UnifiedRegimeRiskConfig,
+)
 
 
 @dataclass
@@ -45,6 +50,13 @@ def test_champion_v3_preset_values():
     assert cfg.gold_vol_high_mult == 0.25
     assert cfg.use_lon_active_hrs is True
     assert cfg.use_nq_vol_regime is True
+
+
+def test_champion_v5_preset_values():
+    cfg = UnifiedRegimeRiskConfig.champion_v5()
+    assert cfg == UnifiedRegimeRiskConfig.champion_v3()
+    assert np.isclose(CHAMPION_V5_US100_MULT, 0.80)
+    assert np.isclose(CHAMPION_V5_IBS_AU_MULT, 0.50)
 
 
 def test_dd_freeze_at_entry_does_not_resize_already_open_trade():
