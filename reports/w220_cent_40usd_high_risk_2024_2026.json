@@ -1,0 +1,332 @@
+{
+  "1.0x": {
+    "all_12": [
+      {
+        "risk_mult": 5.0,
+        "fx_au_only": false,
+        "taken": 531,
+        "skipped": 5,
+        "skip_pct": 0.9,
+        "total_profit_usd": 176.88,
+        "ending_balance_usd": 216.88,
+        "avg_yr_usd": 69.69,
+        "avg_mo_usd": 5.81,
+        "max_dd_usd": 6.16,
+        "max_dd_pct": 15.4,
+        "min_equity_usd": 38.35,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -4.04,
+        "worst_mo_usd": -3.27,
+        "green_mo_pct": 83.9,
+        "yearly_usd": {
+          "2024": 80.99,
+          "2025": 72.48,
+          "2026*": 23.41
+        }
+      },
+      {
+        "risk_mult": 10.0,
+        "fx_au_only": false,
+        "taken": 535,
+        "skipped": 1,
+        "skip_pct": 0.2,
+        "total_profit_usd": 355.55,
+        "ending_balance_usd": 395.55,
+        "avg_yr_usd": 140.09,
+        "avg_mo_usd": 11.67,
+        "max_dd_usd": 12.22,
+        "max_dd_pct": 30.54,
+        "min_equity_usd": 36.67,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -8.05,
+        "worst_mo_usd": -6.57,
+        "green_mo_pct": 87.1,
+        "yearly_usd": {
+          "2024": 161.54,
+          "2025": 147.55,
+          "2026*": 46.46
+        }
+      },
+      {
+        "risk_mult": 12.0,
+        "fx_au_only": false,
+        "taken": 536,
+        "skipped": 0,
+        "skip_pct": 0.0,
+        "total_profit_usd": 419.1,
+        "ending_balance_usd": 459.1,
+        "avg_yr_usd": 165.13,
+        "avg_mo_usd": 13.76,
+        "max_dd_usd": 14.42,
+        "max_dd_pct": 36.05,
+        "min_equity_usd": 36.01,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -9.91,
+        "worst_mo_usd": -9.17,
+        "green_mo_pct": 87.1,
+        "yearly_usd": {
+          "2024": 193.29,
+          "2025": 178.73,
+          "2026*": 47.09
+        }
+      },
+      {
+        "risk_mult": 15.0,
+        "fx_au_only": false,
+        "taken": 536,
+        "skipped": 0,
+        "skip_pct": 0.0,
+        "total_profit_usd": 531.67,
+        "ending_balance_usd": 571.67,
+        "avg_yr_usd": 209.48,
+        "avg_mo_usd": 17.46,
+        "max_dd_usd": 18.04,
+        "max_dd_pct": 45.09,
+        "min_equity_usd": 35.0,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -12.09,
+        "worst_mo_usd": -9.83,
+        "green_mo_pct": 83.9,
+        "yearly_usd": {
+          "2024": 242.48,
+          "2025": 220.17,
+          "2026*": 69.02
+        }
+      },
+      {
+        "risk_mult": 17.0,
+        "fx_au_only": false,
+        "taken": 536,
+        "skipped": 0,
+        "skip_pct": 0.0,
+        "total_profit_usd": 600.41,
+        "ending_balance_usd": 640.41,
+        "avg_yr_usd": 236.57,
+        "avg_mo_usd": 19.71,
+        "max_dd_usd": 20.69,
+        "max_dd_pct": 51.73,
+        "min_equity_usd": 34.31,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -13.92,
+        "worst_mo_usd": -11.13,
+        "green_mo_pct": 83.9,
+        "yearly_usd": {
+          "2024": 273.87,
+          "2025": 253.53,
+          "2026*": 73.0
+        }
+      },
+      {
+        "risk_mult": 20.0,
+        "fx_au_only": false,
+        "taken": 536,
+        "skipped": 0,
+        "skip_pct": 0.0,
+        "total_profit_usd": 709.58,
+        "ending_balance_usd": 749.58,
+        "avg_yr_usd": 279.58,
+        "avg_mo_usd": 23.3,
+        "max_dd_usd": 24.2,
+        "max_dd_pct": 60.5,
+        "min_equity_usd": 33.34,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -17.26,
+        "worst_mo_usd": -13.77,
+        "green_mo_pct": 83.9,
+        "yearly_usd": {
+          "2024": 322.89,
+          "2025": 302.24,
+          "2026*": 84.45
+        }
+      }
+    ],
+    "fx_au_17x": {
+      "risk_mult": 17.0,
+      "fx_au_only": true,
+      "taken": 256,
+      "skipped": 0,
+      "skip_pct": 0.0,
+      "total_profit_usd": 355.74,
+      "ending_balance_usd": 395.74,
+      "avg_yr_usd": 140.17,
+      "avg_mo_usd": 11.68,
+      "max_dd_usd": 30.36,
+      "max_dd_pct": 75.89,
+      "min_equity_usd": 31.87,
+      "blown_if_start_2018": false,
+      "worst_day_usd": -7.98,
+      "worst_mo_usd": -20.03,
+      "green_mo_pct": 77.4,
+      "yearly_usd": {
+        "2024": 141.99,
+        "2025": 179.34,
+        "2026*": 34.41
+      }
+    }
+  },
+  "2.0x": {
+    "all_12": [
+      {
+        "risk_mult": 5.0,
+        "fx_au_only": false,
+        "taken": 531,
+        "skipped": 5,
+        "skip_pct": 0.9,
+        "total_profit_usd": 150.42,
+        "ending_balance_usd": 190.42,
+        "avg_yr_usd": 59.27,
+        "avg_mo_usd": 4.94,
+        "max_dd_usd": 7.19,
+        "max_dd_pct": 17.98,
+        "min_equity_usd": 37.82,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -4.16,
+        "worst_mo_usd": -4.4,
+        "green_mo_pct": 83.9,
+        "yearly_usd": {
+          "2024": 67.16,
+          "2025": 63.41,
+          "2026*": 19.85
+        }
+      },
+      {
+        "risk_mult": 10.0,
+        "fx_au_only": false,
+        "taken": 535,
+        "skipped": 1,
+        "skip_pct": 0.2,
+        "total_profit_usd": 302.69,
+        "ending_balance_usd": 342.69,
+        "avg_yr_usd": 119.27,
+        "avg_mo_usd": 9.94,
+        "max_dd_usd": 14.3,
+        "max_dd_pct": 35.75,
+        "min_equity_usd": 35.61,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -8.3,
+        "worst_mo_usd": -8.82,
+        "green_mo_pct": 80.6,
+        "yearly_usd": {
+          "2024": 133.92,
+          "2025": 129.43,
+          "2026*": 39.35
+        }
+      },
+      {
+        "risk_mult": 12.0,
+        "fx_au_only": false,
+        "taken": 536,
+        "skipped": 0,
+        "skip_pct": 0.0,
+        "total_profit_usd": 355.73,
+        "ending_balance_usd": 395.73,
+        "avg_yr_usd": 140.16,
+        "avg_mo_usd": 11.68,
+        "max_dd_usd": 16.92,
+        "max_dd_pct": 42.3,
+        "min_equity_usd": 34.73,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -10.2,
+        "worst_mo_usd": -10.6,
+        "green_mo_pct": 83.9,
+        "yearly_usd": {
+          "2024": 160.16,
+          "2025": 156.98,
+          "2026*": 38.58
+        }
+      },
+      {
+        "risk_mult": 15.0,
+        "fx_au_only": false,
+        "taken": 536,
+        "skipped": 0,
+        "skip_pct": 0.0,
+        "total_profit_usd": 452.27,
+        "ending_balance_usd": 492.27,
+        "avg_yr_usd": 178.2,
+        "avg_mo_usd": 14.85,
+        "max_dd_usd": 21.16,
+        "max_dd_pct": 52.9,
+        "min_equity_usd": 33.4,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -12.46,
+        "worst_mo_usd": -13.22,
+        "green_mo_pct": 83.9,
+        "yearly_usd": {
+          "2024": 200.98,
+          "2025": 192.95,
+          "2026*": 58.34
+        }
+      },
+      {
+        "risk_mult": 17.0,
+        "fx_au_only": false,
+        "taken": 536,
+        "skipped": 0,
+        "skip_pct": 0.0,
+        "total_profit_usd": 510.57,
+        "ending_balance_usd": 550.57,
+        "avg_yr_usd": 201.17,
+        "avg_mo_usd": 16.76,
+        "max_dd_usd": 24.23,
+        "max_dd_pct": 60.58,
+        "min_equity_usd": 32.5,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -14.34,
+        "worst_mo_usd": -14.95,
+        "green_mo_pct": 83.9,
+        "yearly_usd": {
+          "2024": 226.92,
+          "2025": 222.7,
+          "2026*": 60.96
+        }
+      },
+      {
+        "risk_mult": 20.0,
+        "fx_au_only": false,
+        "taken": 536,
+        "skipped": 0,
+        "skip_pct": 0.0,
+        "total_profit_usd": 603.72,
+        "ending_balance_usd": 643.72,
+        "avg_yr_usd": 237.87,
+        "avg_mo_usd": 19.82,
+        "max_dd_usd": 28.38,
+        "max_dd_pct": 70.95,
+        "min_equity_usd": 31.22,
+        "blown_if_start_2018": false,
+        "worst_day_usd": -17.77,
+        "worst_mo_usd": -18.03,
+        "green_mo_pct": 80.6,
+        "yearly_usd": {
+          "2024": 267.56,
+          "2025": 265.92,
+          "2026*": 70.24
+        }
+      }
+    ],
+    "fx_au_17x": {
+      "risk_mult": 17.0,
+      "fx_au_only": true,
+      "taken": 256,
+      "skipped": 0,
+      "skip_pct": 0.0,
+      "total_profit_usd": 314.5,
+      "ending_balance_usd": 354.5,
+      "avg_yr_usd": 123.92,
+      "avg_mo_usd": 10.33,
+      "max_dd_usd": 34.38,
+      "max_dd_pct": 85.95,
+      "min_equity_usd": 29.9,
+      "blown_if_start_2018": false,
+      "worst_day_usd": -8.06,
+      "worst_mo_usd": -22.61,
+      "green_mo_pct": 71.0,
+      "yearly_usd": {
+        "2024": 121.06,
+        "2025": 165.91,
+        "2026*": 27.54
+      }
+    }
+  }
+}
