@@ -238,18 +238,38 @@ class LiveMT5Gateway:
         return bool(ti is not None and getattr(ti, "connected", False))
 
     def _calibrate_utc_offset(self) -> None:
-        """Infer broker server clock offset relative to UTC (rounded to nearest 15 minutes)."""
+        """Infer broker server clock offset relative to UTC (rounded to nearest 15 minutes).
+
+        Only trusts ticks within +-14 hours of system UTC so stale/delisted symbols
+        (e.g. a 2024 tick) can NEVER corrupt the offset or bar timestamps.
+        """
         if mt5 is None:
             return
         now_utc = time.time()
+        max_offset_sec = 14 * 3600  # Real broker offsets are always within UTC-12..UTC+14
+        best_tick_time: float | None = None
+        best_abs_diff = float("inf")
+
         syms = mt5.symbols_get() or []
-        for s in syms[:40]:
+        for s in syms:
             tick = mt5.symbol_info_tick(s.name)
-            if tick is not None and tick.time > 0:
-                raw_diff = float(tick.time) - now_utc
-                # Round to nearest 900s (15m) to eliminate network/tick jitter
-                self._utc_offset_sec = int(round(raw_diff / 900.0) * 900)
-                return
+            if tick is None or tick.time <= 0:
+                continue
+            raw_diff = float(tick.time) - now_utc
+            if abs(raw_diff) <= max_offset_sec:
+                # Pick the tick closest to now_utc (most actively quoting symbol)
+                if abs(raw_diff) < best_abs_diff:
+                    best_abs_diff = abs(raw_diff)
+                    best_tick_time = float(tick.time)
+                if best_abs_diff < 3 * 3600 + 120:
+                    # Within ~3h of UTC and fresh; good enough once we find an active quote
+                    break
+
+        if best_tick_time is not None:
+            raw_diff = best_tick_time - now_utc
+            self._utc_offset_sec = int(round(raw_diff / 900.0) * 900)
+        else:
+            self._utc_offset_sec = 0
 
     def server_utc_offset_sec(self) -> int:
         return self._utc_offset_sec

@@ -69,12 +69,13 @@ def render_dashboard(st: DashboardState, mem_warn_mb: int = 200) -> Layout:
     flt_str = f"{acc.profit:+,.2f}" if acc else "—"
 
     hdr = Text.from_markup(
-        f"[bold white]CHAMPION_V6 MT5 BOT[/bold white]  |  "
-        f"Mode: [{mode_style}]{st.mode.upper()}[/{mode_style}]  |  "
-        f"Acct: [bold]{st.account_mode.upper()}[/bold] ({st.balance_mode})  |  "
-        f"MT5: {conn_txt} ({st.latency_ms:.0f}ms)  |  "
-        f"Bal: [bold]{bal_str}[/bold]  Eq: [bold]{eq_str}[/bold] ({flt_str})  |  "
-        f"RAM: [{mem_style}]{rss:.1f} MB[/{mem_style}]  |  Lock: {lock_txt}"
+        f"[bold white]CHAMPION_V6[/bold white] | "
+        f"[{mode_style}]{st.mode.upper()}[/{mode_style}] | "
+        f"{st.account_mode.upper()}({st.balance_mode}) | "
+        f"MT5:{conn_txt}({st.latency_ms:.0f}ms) | "
+        f"Bal:[bold]{bal_str}[/bold] Eq:[bold]{eq_str}[/bold]({flt_str}) | "
+        f"RAM:[{mem_style}]{rss:.0f}MB[/{mem_style}] | "
+        f"Lock:{lock_txt}"
     )
 
     # Panel 2: Scanner & Regime Status
