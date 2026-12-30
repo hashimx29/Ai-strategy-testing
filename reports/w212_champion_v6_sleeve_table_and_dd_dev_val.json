@@ -1,0 +1,179 @@
+{
+  "sleeves": {
+    "D90_2_Yen_BO": {
+      "n": 114,
+      "scale": 0.70095,
+      "net1_usd": 1948.4,
+      "net2_usd": 1646.0,
+      "dd1_usd": 287.3,
+      "corr_rest": -0.021,
+      "swap1_usd": 98.7
+    },
+    "D90_3_Lon_BO_r30": {
+      "n": 323,
+      "scale": 0.2789,
+      "net1_usd": 1830.1,
+      "net2_usd": 1280.5,
+      "dd1_usd": 271.4,
+      "corr_rest": -0.002,
+      "swap1_usd": 0.0
+    },
+    "S003_Apollo_NQ": {
+      "n": 216,
+      "scale": 0.23595,
+      "net1_usd": 1615.9,
+      "net2_usd": 1153.6,
+      "dd1_usd": 404.2,
+      "corr_rest": 0.046,
+      "swap1_usd": 415.6
+    },
+    "D90_5_NQ_Dip": {
+      "n": 79,
+      "scale": 0.43845,
+      "net1_usd": 613.0,
+      "net2_usd": 499.5,
+      "dd1_usd": 96.8,
+      "corr_rest": 0.013,
+      "swap1_usd": 80.9
+    },
+    "D90_1_Gold_BO_H14": {
+      "n": 65,
+      "scale": 0.41205,
+      "net1_usd": 2357.5,
+      "net2_usd": 2119.7,
+      "dd1_usd": 485.0,
+      "corr_rest": -0.007,
+      "swap1_usd": 244.8
+    },
+    "ROFF_AU_L_z125_h5": {
+      "n": 23,
+      "scale": 108.29,
+      "net1_usd": 1395.5,
+      "net2_usd": 1331.8,
+      "dd1_usd": 123.5,
+      "corr_rest": 0.012,
+      "swap1_usd": 42.6
+    },
+    "H0_RISK_S_BR_2d": {
+      "n": 73,
+      "scale": 82.3639,
+      "net1_usd": 603.2,
+      "net2_usd": 406.7,
+      "dd1_usd": 138.9,
+      "corr_rest": -0.006,
+      "swap1_usd": 0.0
+    },
+    "STR_YJ_U30_1d": {
+      "n": 34,
+      "scale": 0.8929,
+      "net1_usd": 371.2,
+      "net2_usd": 346.7,
+      "dd1_usd": 196.1,
+      "corr_rest": -0.023,
+      "swap1_usd": 0.0
+    },
+    "BB_H2_US100": {
+      "n": 92,
+      "scale": 0.2106,
+      "net1_usd": 1640.4,
+      "net2_usd": 1227.4,
+      "dd1_usd": 448.7,
+      "corr_rest": 0.023,
+      "swap1_usd": 239.2
+    },
+    "BB_H4_US100": {
+      "n": 34,
+      "scale": 0.20483,
+      "net1_usd": 1104.6,
+      "net2_usd": 933.3,
+      "dd1_usd": 185.2,
+      "corr_rest": -0.018,
+      "swap1_usd": 132.1
+    },
+    "IBS_L_XAUUSD_1d": {
+      "n": 130,
+      "scale": 1.38957,
+      "net1_usd": 592.8,
+      "net2_usd": 469.3,
+      "dd1_usd": 143.3,
+      "corr_rest": -0.008,
+      "swap1_usd": 50.6
+    },
+    "IBS2_L_US100_1d": {
+      "n": 76,
+      "scale": 0.90095,
+      "net1_usd": 256.6,
+      "net2_usd": 245.0,
+      "dd1_usd": 100.0,
+      "corr_rest": 0.02,
+      "swap1_usd": 0.0
+    }
+  },
+  "top_corr_pairs": [
+    {
+      "a": "H0_RISK_S_BR_2d",
+      "b": "STR_YJ_U30_1d",
+      "r": -0.156
+    },
+    {
+      "a": "S003_Apollo_NQ",
+      "b": "D90_5_NQ_Dip",
+      "r": 0.11
+    },
+    {
+      "a": "S003_Apollo_NQ",
+      "b": "BB_H2_US100",
+      "r": 0.104
+    },
+    {
+      "a": "STR_YJ_U30_1d",
+      "b": "IBS2_L_US100_1d",
+      "r": 0.064
+    },
+    {
+      "a": "ROFF_AU_L_z125_h5",
+      "b": "H0_RISK_S_BR_2d",
+      "r": 0.056
+    }
+  ],
+  "dd_episodes_1x": [
+    {
+      "peak": "2023-09-05",
+      "trough": "2023-10-09",
+      "recovery": "2023-11-21",
+      "dd_pct": 4.25
+    },
+    {
+      "peak": "2021-09-07",
+      "trough": "2021-10-08",
+      "recovery": "2021-10-26",
+      "dd_pct": 3.65
+    },
+    {
+      "peak": "2023-02-09",
+      "trough": "2023-02-27",
+      "recovery": "2023-03-20",
+      "dd_pct": 3.32
+    }
+  ],
+  "dd_episodes_2x": [
+    {
+      "peak": "2023-08-14",
+      "trough": "2023-10-09",
+      "recovery": "2023-12-13",
+      "dd_pct": 5.05
+    },
+    {
+      "peak": "2021-07-15",
+      "trough": "2021-10-08",
+      "recovery": "2021-11-02",
+      "dd_pct": 4.15
+    },
+    {
+      "peak": "2023-02-09",
+      "trough": "2023-02-27",
+      "recovery": "2023-03-20",
+      "dd_pct": 3.58
+    }
+  ]
+}
