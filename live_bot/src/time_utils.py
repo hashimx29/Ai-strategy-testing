@@ -78,3 +78,27 @@ def add_trading_bars_utc(start_utc: pd.Timestamp, tf_min: int, num_bars: int) ->
             continue
         mins_left -= step_m
     return cur
+
+
+def next_trading_day_open_utc(bar_open_utc: pd.Timestamp) -> pd.Timestamp:
+    """Return the next weekday 00:00 UTC trading open after a completed D1 bar.
+    Mon-Thu -> next day 00:00 UTC; Friday -> Monday 00:00 UTC (never Saturday)."""
+    ts = bar_open_utc if bar_open_utc.tzinfo else bar_open_utc.tz_localize("UTC")
+    nxt = ts.normalize() + pd.Timedelta(days=1)
+    while nxt.day_of_week >= 5:
+        nxt += pd.Timedelta(days=1)
+    return nxt
+
+
+def next_session_open_after_bar_utc(bar_close_utc: pd.Timestamp) -> pd.Timestamp:
+    """If an intraday/swing bar closes into the weekend closure (Fri >= 21:50 UTC .. Sun < 22:00 UTC),
+    advance its effective tradable open to Sunday 22:00 UTC so Monday/Sunday-open signals are not falsely stale."""
+    ts = bar_close_utc if bar_close_utc.tzinfo else bar_close_utc.tz_localize("UTC")
+    wd = ts.day_of_week
+    mins = ts.hour * 60 + ts.minute
+    if (wd == 4 and mins >= 21 * 60 + 50) or wd == 5 or (wd == 6 and mins < 22 * 60):
+        # Advance to Sunday 22:00 UTC
+        days_to_sun = (6 - wd) % 7
+        return (ts.normalize() + pd.Timedelta(days=days_to_sun, hours=22))
+    return ts
+

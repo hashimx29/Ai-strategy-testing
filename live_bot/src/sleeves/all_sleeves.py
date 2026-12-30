@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from ..market_data import MarketDataCache
-from ..time_utils import add_trading_bars_utc
+from ..time_utils import add_trading_bars_utc, next_session_open_after_bar_utc, next_trading_day_open_utc
 from .base import SleeveMeta, SleeveSignal, calc_atr_sma, calc_d1_features, calc_global_risk_z5
 
 
@@ -102,7 +102,7 @@ def _eval_bb_breakout(
         return None
 
     bar_open = df.index[-1]
-    bar_close = bar_open + pd.Timedelta(minutes=meta.timeframe_min)
+    bar_close = next_session_open_after_bar_utc(bar_open + pd.Timedelta(minutes=meta.timeframe_min))
     sl_dist = sl_atr_mult * ai
     sl_px = c_now - sl_dist
     exit_utc = add_trading_bars_utc(bar_close, meta.timeframe_min, max_bars)
@@ -318,7 +318,7 @@ def eval_d90_5_nq_dip(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSi
     if not (np.isfinite(ai) and ai > 0 and (c_now - c_prev) <= -0.9 * ai):
         return None
     bar_open = pd.Timestamp(d1.index[-1], tz="UTC")
-    bar_close = bar_open + pd.Timedelta(days=1)
+    bar_close = next_trading_day_open_utc(bar_open)
     sl_dist = 4.0 * ai
     exit_utc = add_trading_bars_utc(bar_close, 1440, 6)  # Exact 6 weekday bars
     return SleeveSignal(
@@ -348,7 +348,7 @@ def eval_roff_au_l(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSigna
         return None
     c_now = float(d1_au["close"].iloc[-1])
     bar_open = pd.Timestamp(d1_au.index[-1], tz="UTC")
-    bar_close = bar_open + pd.Timedelta(days=1)
+    bar_close = next_trading_day_open_utc(bar_open)
     sl_dist = 2.5 * atr
     exit_utc = add_trading_bars_utc(bar_close, 1440, 5)  # Exact 5 weekday bars
     return SleeveSignal(
@@ -456,7 +456,7 @@ def eval_ibs_l_xauusd(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSi
         return None
     c_ref = float(d1["close"].iloc[-1])
     bar_open = pd.Timestamp(d1.index[-1], tz="UTC")
-    bar_close = bar_open + pd.Timedelta(days=1)
+    bar_close = next_trading_day_open_utc(bar_open)
     exit_utc = bar_close + pd.Timedelta(hours=23, minutes=55)
     sl_dist = 3.0 * ai
     return SleeveSignal(
@@ -487,7 +487,7 @@ def eval_ibs2_l_us100(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSi
     if not (float(ibs2) < 0.25 and c_prev > float(sma200)):
         return None
     bar_open = pd.Timestamp(d1.index[-1], tz="UTC")
-    bar_close = bar_open + pd.Timedelta(days=1)
+    bar_close = next_trading_day_open_utc(bar_open)
     exit_utc = bar_close + pd.Timedelta(hours=23, minutes=55)
     sl_dist = 3.0 * ai
     return SleeveSignal(

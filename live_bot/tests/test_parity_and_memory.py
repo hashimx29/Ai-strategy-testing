@@ -212,4 +212,26 @@ def test_pkt_timezone_dst_and_trading_bar_calendar():
     assert BAR_LIMITS[1440] >= 350  # 252d weekday ATR percentile
     assert BAR_LIMITS[5] >= 4000    # S003_Apollo_NQ NY RTH EMA(10) TR
 
+    # Friday D1 bar must map its next tradable open to Monday 00:00 UTC (never Saturday)
+    from src.time_utils import next_session_open_after_bar_utc, next_trading_day_open_utc
+    fri_d1 = pd.Timestamp("2026-12-25 00:00:00", tz="UTC")
+    assert next_trading_day_open_utc(fri_d1) == pd.Timestamp("2026-12-28 00:00:00", tz="UTC")
+    # Friday 22:00 UTC H2/H4 close must reopen Sunday 22:00 UTC
+    fri_22 = pd.Timestamp("2026-12-25 22:00:00", tz="UTC")
+    assert next_session_open_after_bar_utc(fri_22) == pd.Timestamp("2026-12-27 22:00:00", tz="UTC")
+
+    # UTC+2/UTC+3 broker Monday D1 bar (opens Sunday 21:00/22:00 UTC) must NOT be dropped as Sunday!
+    from src.market_data import MarketDataCache
+    from src.symbol_resolver import ResolvedSymbol
+    gw_d1 = _FullMockGW()
+    mon_utc2 = pd.DataFrame(
+        {"open": [150.0], "high": [151.0], "low": [149.0], "close": [150.5], "volume": [100.0], "spread": [0.01]},
+        index=pd.DatetimeIndex([pd.Timestamp("2026-12-27 22:00:00", tz="UTC")]),
+    )
+    cache = MarketDataCache(gw_d1, {"USDJPY": ResolvedSymbol("USDJPY", "USDJPY", gw_d1._specs[0], "exact")})
+    cache._cache[("USDJPY", 1440)] = mon_utc2
+    wd = cache.get_weekday_daily("USDJPY")
+    assert len(wd) == 1 and wd.index[0] == pd.Timestamp("2026-12-28")
+
+
 

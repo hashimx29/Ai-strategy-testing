@@ -82,12 +82,18 @@ class MarketDataCache:
         return self._cache.get((canonical, tf_min), pd.DataFrame())
 
     def get_weekday_daily(self, canonical: str) -> pd.DataFrame:
-        """Return completed UTC weekday daily bars (tz-naive date index) matching backtest."""
+        """Return completed UTC weekday daily bars (tz-naive date index) matching backtest.
+
+        Shifts by +6h before `.normalize()` so UTC+1/UTC+2/UTC+3 broker D1 bars
+        (which open at 21:00-23:00 UTC the evening before) map cleanly to their exact
+        calendar trading day instead of shifting Monday onto Sunday and getting dropped.
+        """
         d1 = self.get_closed(canonical, 1440)
         if d1.empty:
             return d1
         out = d1.copy()
-        out.index = out.index.tz_convert(None).normalize() if out.index.tz is not None else out.index.normalize()
+        idx = out.index.tz_convert("UTC") if out.index.tz is not None else out.index.tz_localize("UTC")
+        out.index = (idx + pd.Timedelta(hours=6)).tz_convert(None).normalize()
         out = out[out.index.day_of_week < 5]
         return out[~out.index.duplicated(keep="last")].sort_index()
 

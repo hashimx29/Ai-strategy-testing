@@ -280,7 +280,7 @@ class RiskManager:
         base_cap = self.sizing_base(acc)
         risk_ratio = self.cfg.sizing.risk_pct / self.cfg.sizing.book_default_risk_pct
         total_mult = (base_cap / 10000.0) * risk_ratio * regime_mult * loss_mult
-        sl_dist = abs(entry_price - sig.sl_price)
+        sl_dist = sig.sl_distance if (sig.anchor_sl_to_fill and sig.sl_distance > 0) else abs(entry_price - sig.sl_price)
         if sl_dist <= 0:
             ws = self.evaluate_drawdowns(acc, open_positions, specs_by_broker_sym, broker_to_canonical)
             return SizingDecision(False, 0.0, 0.0, 0.0, False, regime_mult, loss_mult, "Invalid SL distance <= 0", ws)
