@@ -137,3 +137,55 @@ def test_end_to_end_cycles_dashboard_hard_lock_and_memory(tmp_path: Path):
     bot2 = ChampionV6Bot(base_dir=tmp_path, config_path=cfg_path, gw=_FullMockGW())
     assert bot2.startup() == HARD_LOCK_EXIT_CODE
     bot2.storage.close()
+
+
+def test_initial_deposit_cashflows_and_account_switching(tmp_path: Path):
+    """Regression test: initial demo deposit must NOT double-count into 50% fake DD;
+    subsequent deposits/withdrawals adjust base without affecting P&L; account switch isolates state."""
+    from src.mt5_gateway import DEAL_TYPE_BALANCE, DealSnapshot
+
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "symbol_aliases.yaml").write_text((BOT_ROOT / "config" / "symbol_aliases.yaml").read_text())
+    cfg_path = tmp_path / "config" / "config.yaml"
+    cfg_path.write_text((BOT_ROOT / "config" / "config.example.yaml").read_text())
+
+    gw = _FullMockGW()
+    t0 = pd.Timestamp.now(tz="UTC")
+    cur_acc = [AccountSnapshot(1001, "Exness-Demo", "USD", 10000.0, 10000.0, 0.0, 10000.0, ACCOUNT_TRADE_MODE_DEMO, ACCOUNT_MARGIN_MODE_RETAIL_HEDGING, 100, False)]
+    # Historical initial deposit 10 minutes BEFORE startup
+    deals = [DealSnapshot(5001, 0, 0, "", 0, 0, 1, 0.0, 0.0, 10000.0, 0.0, 0.0, t0 - pd.Timedelta(minutes=10), "Initial Demo Deposit", deal_type=DEAL_TYPE_BALANCE)]
+    gw.account_info = lambda: cur_acc[0]
+    gw.history_deals_get = lambda s, e: list(deals)
+
+    bot = ChampionV6Bot(base_dir=tmp_path, config_path=cfg_path, gw=gw)
+    assert bot.startup() is None
+    assert bot.run_single_cycle(t0 + pd.Timedelta(seconds=5)) is None
+    assert bot.risk_mgr.static_base_balance == 10000.0
+    assert bot.ui.dd_windows["all_time"].worst_case_dd_pct == 0.0
+    assert not bot.lock_mgr.is_locked()
+
+    # Mid-run deposit +$2,000 AFTER startup -> base becomes $12,000, DD stays 0%
+    cur_acc[0] = AccountSnapshot(1001, "Exness-Demo", "USD", 12000.0, 12000.0, 0.0, 12000.0, ACCOUNT_TRADE_MODE_DEMO, ACCOUNT_MARGIN_MODE_RETAIL_HEDGING, 100, False)
+    deals.append(DealSnapshot(5002, 0, 0, "", 0, 0, 1, 0.0, 0.0, 2000.0, 0.0, 0.0, t0 + pd.Timedelta(minutes=2), "Topup", deal_type=DEAL_TYPE_BALANCE))
+    assert bot.run_single_cycle(t0 + pd.Timedelta(minutes=3)) is None
+    assert bot.risk_mgr.static_base_balance == 12000.0
+    assert bot.ui.dd_windows["all_time"].worst_case_dd_pct == 0.0
+
+    # Mid-run withdrawal -$1,000 -> base becomes $11,000, DD stays 0%
+    cur_acc[0] = AccountSnapshot(1001, "Exness-Demo", "USD", 11000.0, 11000.0, 0.0, 11000.0, ACCOUNT_TRADE_MODE_DEMO, ACCOUNT_MARGIN_MODE_RETAIL_HEDGING, 100, False)
+    deals.append(DealSnapshot(5003, 0, 0, "", 0, 0, 1, 0.0, 0.0, -1000.0, 0.0, 0.0, t0 + pd.Timedelta(minutes=4), "Withdraw", deal_type=DEAL_TYPE_BALANCE))
+    assert bot.run_single_cycle(t0 + pd.Timedelta(minutes=5)) is None
+    assert bot.risk_mgr.static_base_balance == 11000.0
+    assert bot.ui.dd_windows["all_time"].worst_case_dd_pct == 0.0
+    assert (tmp_path / "data" / "cashflows.csv").exists()
+
+    # Switch to a brand-new $40 cent account (4,000 USC) -> isolated state, 0% DD, NO lock!
+    cur_acc[0] = AccountSnapshot(2002, "Exness-Cent", "USC", 4000.0, 4000.0, 0.0, 4000.0, ACCOUNT_TRADE_MODE_DEMO, ACCOUNT_MARGIN_MODE_RETAIL_HEDGING, 100, True)
+    deals.clear()
+    deals.append(DealSnapshot(6001, 0, 0, "", 0, 0, 1, 0.0, 0.0, 4000.0, 0.0, 0.0, t0 + pd.Timedelta(minutes=5), "Cent Init", deal_type=DEAL_TYPE_BALANCE))
+    assert bot.run_single_cycle(t0 + pd.Timedelta(minutes=6)) is None
+    assert bot.risk_mgr.static_base_balance == 4000.0
+    assert bot.ui.dd_windows["all_time"].worst_case_dd_pct == 0.0
+    assert not bot.lock_mgr.is_locked()
+    bot.storage.close()
+

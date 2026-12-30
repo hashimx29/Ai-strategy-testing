@@ -65,8 +65,12 @@ class MarketDataCache:
             return df
 
         bar_delta = pd.Timedelta(minutes=tf_min)
-        # Keep strictly CLOSED bars (bar_open + tf_min <= now_utc)
+        # Drop any currently forming bar(s) at the tail (bar_open + tf_min > now_utc)
         closed = df[df.index + bar_delta <= now_utc]
+        if closed.empty and len(df) > 1:
+            # Fallback if broker server clock has a small DST skew: MT5 copy_rates_from_pos(0, N)
+            # always places the currently forming bar at iloc[-1], so iloc[:-1] are strictly closed.
+            closed = df.iloc[:-1]
         if len(closed) > cap:
             closed = closed.iloc[-cap:].copy()
 

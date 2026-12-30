@@ -97,38 +97,89 @@ class ChampionV6Bot:
         self._cache: MarketDataCache | None = None
         self._account_mode: str = "hedging"
 
+    def _seed_initial_cashflows(self, acc, now_utc: pd.Timestamp) -> None:
+        """Record any existing MT5 balance deals as INITIAL_SEED so they are NEVER double-counted
+        on top of the initial account balance."""
+        now_dt = now_utc.to_pydatetime()
+        deals = self.gw.history_deals_get(now_dt - timedelta(days=7), now_dt + timedelta(minutes=2))
+        for d in deals:
+            if d.deal_type != DEAL_TYPE_BALANCE or abs(d.profit) < 1e-9:
+                continue
+            if self.storage.is_cashflow_recorded(d.ticket):
+                continue
+            self.storage.record_cashflow(
+                account=acc.account_key,
+                mt5_deal_ticket=d.ticket,
+                amount=d.profit,
+                currency=acc.currency,
+                time_utc=d.time_utc.isoformat(),
+                comment=d.comment,
+                base_before=acc.balance,
+                base_after=acc.balance,
+                cashflow_type="INITIAL_SEED",
+            )
+
     def _switch_account_if_needed(self, acc, now_utc: pd.Timestamp) -> None:
         """Detect MT5 account change (login@server) and swap to that account's isolated state."""
         key = acc.account_key
         if key == self._active_account_key:
             return
-        # Save previous account state if one was active
         if self._active_account_key:
             self._account_states[self._active_account_key] = {
                 "risk_state": self.risk_mgr.export_state(),
                 "dd_tier_idx": self.regime_eng.dd_tier_idx,
+                "baseline_utc": self._account_states.get(self._active_account_key, {}).get("baseline_utc", now_utc.isoformat()),
             }
         prev = self._active_account_key
         self._active_account_key = key
+        is_new_account = key not in self._account_states
         acct_st = self._account_states.get(key, {})
         self.risk_mgr = RiskManager(self.cfg, state=acct_st.get("risk_state"))
         self.regime_eng = LiveRegimeRiskEngine(initial_dd_tier_idx=int(acct_st.get("dd_tier_idx", -1)))
+
         if acc.balance > 0:
+            # Guard against stale/corrupted state from an earlier double-counted initial deposit
+            if self.storage.count_account_trades(key) == 0 and self.risk_mgr.static_base_balance > 0:
+                if abs(self.risk_mgr.static_base_balance - acc.balance) / acc.balance > 0.25 and not self.cfg.sizing.static_base_balance:
+                    self.risk_mgr.static_base_balance = acc.balance
+                    self.risk_mgr.hwm_balance = acc.balance
+                    self.risk_mgr.peak_equity = max(acc.balance, acc.equity)
             self.risk_mgr.sync_account(acc, now_utc, self.gw.server_utc_offset_sec())
+            if is_new_account:
+                self._account_states[key] = {
+                    "risk_state": self.risk_mgr.export_state(),
+                    "dd_tier_idx": self.regime_eng.dd_tier_idx,
+                    "baseline_utc": now_utc.isoformat(),
+                }
+                self._seed_initial_cashflows(acc, now_utc)
+
         msg = f"Switched account: {prev or 'NONE'} -> {key} (base={self.risk_mgr.static_base_balance:.2f} {acc.currency})"
         self.ui.push_event("INFO", msg)
         self.logger.info(msg)
 
     def _reconcile_cashflows(self, acc, now_utc: pd.Timestamp) -> None:
-        """Detect MT5 deposits/withdrawals (DEAL_TYPE_BALANCE=2), log to DB/CSV, and adjust baselines."""
-        deals = self.gw.history_deals_get(
-            (now_utc - pd.Timedelta(days=3)).to_pydatetime(),
-            (now_utc + pd.Timedelta(minutes=2)).to_pydatetime(),
-        )
+        """Detect NEW MT5 deposits/withdrawals (DEAL_TYPE_BALANCE=2) after account baseline,
+        log to DB/CSV, and adjust baselines without counting them as P&L."""
+        now_dt = now_utc.to_pydatetime()
+        deals = self.gw.history_deals_get(now_dt - timedelta(days=3), now_dt + timedelta(minutes=2))
+        base_ts_str = self._account_states.get(acc.account_key, {}).get("baseline_utc")
+        base_ts = pd.Timestamp(base_ts_str) if base_ts_str else None
+        if base_ts is not None and base_ts.tzinfo is None:
+            base_ts = base_ts.tz_localize("UTC")
+
         for d in deals:
             if d.deal_type != DEAL_TYPE_BALANCE or abs(d.profit) < 1e-9:
                 continue
             if self.storage.is_cashflow_recorded(d.ticket):
+                continue
+            # If deal occurred at or before initial baseline snapshot, seed it without shifting base
+            if base_ts is not None and d.time_utc <= base_ts:
+                self.storage.record_cashflow(
+                    account=acc.account_key, mt5_deal_ticket=d.ticket, amount=d.profit,
+                    currency=acc.currency, time_utc=d.time_utc.isoformat(), comment=d.comment,
+                    base_before=self.risk_mgr.static_base_balance, base_after=self.risk_mgr.static_base_balance,
+                    cashflow_type="INITIAL_SEED",
+                )
                 continue
             before, after = self.risk_mgr.apply_cashflow(d.profit)
             self.storage.record_cashflow(
@@ -147,9 +198,11 @@ class ChampionV6Bot:
 
     def _persist_state(self) -> None:
         if self._active_account_key:
+            prev_base_utc = self._account_states.get(self._active_account_key, {}).get("baseline_utc", self.startup_utc.isoformat())
             self._account_states[self._active_account_key] = {
                 "risk_state": self.risk_mgr.export_state(),
                 "dd_tier_idx": self.regime_eng.dd_tier_idx,
+                "baseline_utc": prev_base_utc,
             }
         self.storage.save_state(
             {
@@ -174,6 +227,8 @@ class ChampionV6Bot:
             raise ConnectionError("Failed to attach to running MT5 terminal. Open MT5 and log in first.")
 
         acc = self.gw.account_info()
+        now_utc = pd.Timestamp.now(tz="UTC")
+        self._switch_account_if_needed(acc, now_utc)
         self._account_mode = self.pos_mgr.resolve_account_mode(acc)
         self.ui.connected = True
         self.ui.account = acc
@@ -193,29 +248,26 @@ class ChampionV6Bot:
                 self.logger.warning("Sanity check warning for %s: %s", canon, r.sanity_note)
 
         self._cache = MarketDataCache(self.gw, self._resolved)
-        now_utc = pd.Timestamp.now(tz="UTC")
         self._cache.refresh_all_for_cycle(now_utc, include_daily=True)
-        self.risk_mgr.sync_account(acc, now_utc, self.gw.server_utc_offset_sec())
+        if acc.balance > 0:
+            self._reconcile_cashflows(acc, now_utc)
+            self.risk_mgr.sync_account(acc, now_utc, self.gw.server_utc_offset_sec())
         self._persist_state()
-        self.ui.push_event("INFO", f"Connected ({acc.server} | {acc.currency} | {self._account_mode.upper()})")
+        self.ui.push_event("INFO", f"Connected ({acc.account_key} | {acc.currency} | {self._account_mode.upper()})")
         return None
 
-    def _reconcile_closed_trades(self, now_utc: pd.Timestamp) -> None:
-        """Detect bot trades that closed via SL/TP on MT5 and log them into SQLite + CSV."""
-        open_db = self.storage.get_open_trades()
+    def _reconcile_closed_trades(self, acc, now_utc: pd.Timestamp) -> None:
+        """Detect bot trades on the active account that closed via SL/TP on MT5 and log into SQLite + CSV."""
+        open_db = self.storage.get_open_trades(account=acc.account_key)
         if not open_db:
             return
         live_tickets = {p.ticket for p in self.gw.positions_get()}
-        acc = self.gw.account_info()
-        deals = self.gw.history_deals_get(
-            (now_utc - pd.Timedelta(days=2)).to_pydatetime(),
-            (now_utc + pd.Timedelta(minutes=2)).to_pydatetime(),
-        )
+        now_dt = now_utc.to_pydatetime()
+        deals = self.gw.history_deals_get(now_dt - timedelta(days=2), now_dt + timedelta(minutes=2))
         for row in open_db:
             tk = int(row["mt5_ticket"])
             if tk == 0 or tk in live_tickets:
                 continue
-            # Find matching OUT deal
             out_deals = [d for d in deals if d.position_id == tk and d.entry in (1, 2)]
             if out_deals:
                 d = out_deals[-1]
@@ -239,9 +291,9 @@ class ChampionV6Bot:
                 self.risk_mgr.record_closed_trade_pnl(net, acc.equity, acc.balance)
                 self.ui.push_event("TRADE", f"CLOSED {row['sleeve']} #{tk} net={net:+.2f}")
 
-    def _enforce_time_exits(self, now_utc: pd.Timestamp) -> None:
+    def _enforce_time_exits(self, acc, now_utc: pd.Timestamp) -> None:
         """Close open bot positions whose backtest max-hold / EOD exit timestamp has been reached."""
-        open_db = self.storage.get_open_trades()
+        open_db = self.storage.get_open_trades(account=acc.account_key)
         if not open_db:
             return
         live_by_tk = {p.ticket: p for p in self.gw.positions_get()}
@@ -263,6 +315,33 @@ class ChampionV6Bot:
                 res = self.exec_eng.close_position(pos, spec, reason="time_exit")
                 if res.ok:
                     self.ui.push_event("TRADE", f"TIME EXIT {row['sleeve']} #{tk} @ {res.price}")
+
+    def _enforce_virtual_netting_exits(self, acc, now_utc: pd.Timestamp) -> None:
+        """In Netting mode, close individual virtual sleeve positions when their virtual SL/TP/time hits."""
+        if self._account_mode != "netting" or not self.pos_mgr.virtual_positions:
+            return
+        for canon, r in self._resolved.items():
+            tick = self.gw.get_tick(r.broker_symbol)
+            if tick is None:
+                continue
+            exits = self.pos_mgr.check_virtual_exits(canon, tick.bid, tick.ask, now_utc)
+            for vp, rsn in exits:
+                # Send opposite netting delta order to close just this sleeve's volume
+                out = self.exec_eng.open_market_order(
+                    broker_symbol=vp.symbol_broker, magic=vp.magic, direction=-vp.direction,
+                    lots=vp.volume, sl_price=0.0, tp_price=None, spec=r.spec, send_sl_tp_to_broker=False,
+                )
+                if out.success:
+                    self.pos_mgr.virtual_positions.pop(vp.internal_trade_id, None)
+                    pnl = price_diff_to_account_value(
+                        (out.filled_price - vp.entry_price) * vp.direction, vp.volume, r.spec
+                    ) * (1.0 if (out.filled_price - vp.entry_price) * vp.direction >= 0 else -1.0)
+                    self.storage.close_trade(
+                        vp.internal_trade_id, out.mt5_deal, now_utc.strftime("%Y-%m-%d"),
+                        now_utc.strftime("%H:%M:%S"), out.filled_price, pnl, 0.0, 0.0, pnl, rsn, acc.balance,
+                    )
+                    self.risk_mgr.record_closed_trade_pnl(pnl, acc.equity, acc.balance)
+                    self.ui.push_event("TRADE", f"NETTING EXIT {vp.sleeve} ({rsn}) net={pnl:+.2f}")
 
     def run_single_cycle(self, now_utc: pd.Timestamp | None = None) -> int | None:
         """Execute one complete scan/risk/execution cycle. Returns exit code if hard-locked."""
@@ -293,10 +372,11 @@ class ChampionV6Bot:
         self.ui.loss_streak = self.risk_mgr.loss_streak
         self.ui.loss_cut_mult = self.risk_mgr.loss_cut_multiplier()
 
-        # Reconcile closed trades & enforce time-based exits
+        # Reconcile closed trades & enforce time/netting exits
         self.ui.scan_stage = "Reconciling positions..."
-        self._reconcile_closed_trades(now_utc)
-        self._enforce_time_exits(now_utc)
+        self._reconcile_closed_trades(acc, now_utc)
+        self._enforce_time_exits(acc, now_utc)
+        self._enforce_virtual_netting_exits(acc, now_utc)
         open_positions = self.gw.positions_get()
         self.ui.open_positions = open_positions
         self.ui.open_meta_by_ticket = {int(r["mt5_ticket"]): r for r in self.storage.get_open_trades(account=acc.account_key)}
@@ -314,6 +394,7 @@ class ChampionV6Bot:
                     self.lock_mgr.engage_hard_lock(
                         window=w, dd_pct=st.worst_case_dd_pct, limit_pct=st.limit_pct,
                         balance=acc.balance, equity=acc.equity, action_taken=st.on_breach_action,
+                        extra={"account": acc.account_key},
                     )
                     self.storage.create_zip_backup(f"hard_lock_{w}", keep_count=self.cfg.storage.backup_keep_count)
                     self.ui.lock_status = f"HARD LOCK ({w.upper()})"

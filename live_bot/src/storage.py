@@ -179,8 +179,9 @@ class TradeStorage:
         comment: str,
         base_before: float,
         base_after: float,
+        cashflow_type: str | None = None,
     ) -> None:
-        cf_type = "DEPOSIT" if amount >= 0 else "WITHDRAWAL"
+        cf_type = cashflow_type or ("DEPOSIT" if amount >= 0 else "WITHDRAWAL")
         self.conn.execute(
             """
             INSERT OR IGNORE INTO cashflows(
@@ -191,6 +192,10 @@ class TradeStorage:
         )
         self.conn.commit()
         self.export_cashflows_csv_atomic()
+
+    def count_account_trades(self, account: str) -> int:
+        row = self.conn.execute("SELECT COUNT(*) AS n FROM trades WHERE account = ?", (account,)).fetchone()
+        return int(row["n"]) if row else 0
 
     def export_cashflows_csv_atomic(self) -> None:
         rows = self.conn.execute(
