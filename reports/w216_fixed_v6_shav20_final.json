@@ -1,0 +1,128 @@
+{
+  "full_1x": {
+    "shav20_total_ret_pct": 150.11,
+    "shav20_avg_yr_pct": 17.71,
+    "shav20_avg_mo_pct": 1.48,
+    "max_dd_pct": 4.35,
+    "shav_cal_20": 4.07,
+    "shav20_min_yr_pct": 3.71,
+    "shav20_max_yr_pct": 25.08,
+    "shav20_yr_cv": 0.39,
+    "shav20_sharpe": 2.23,
+    "green_mo_pct": 75.7,
+    "green_years": "9/9",
+    "years_shav20_ann_pct": {
+      "2018": 9.99,
+      "2019": 3.71,
+      "2020": 23.88,
+      "2021": 12.87,
+      "2022": 20.11,
+      "2023": 19.26,
+      "2024": 25.08,
+      "2025": 24.38,
+      "2026*": 20.07
+    }
+  },
+  "full_2x": {
+    "shav20_total_ret_pct": 118.45,
+    "shav20_avg_yr_pct": 14.03,
+    "shav20_avg_mo_pct": 1.17,
+    "max_dd_pct": 5.14,
+    "shav_cal_20": 2.73,
+    "shav20_min_yr_pct": -3.36,
+    "shav20_max_yr_pct": 23.35,
+    "shav20_yr_cv": 0.616,
+    "shav20_sharpe": 1.71,
+    "green_mo_pct": 72.8,
+    "green_years": "8/9",
+    "years_shav20_ann_pct": {
+      "2018": 5.11,
+      "2019": -3.36,
+      "2020": 22.26,
+      "2021": 8.53,
+      "2022": 17.23,
+      "2023": 12.92,
+      "2024": 23.35,
+      "2025": 23.25,
+      "2026*": 16.98
+    }
+  },
+  "holdout_1x": {
+    "shav20_total_ret_pct": 37.58,
+    "shav20_avg_yr_pct": 12.53,
+    "shav20_avg_mo_pct": 1.04,
+    "max_dd_pct": 4.35,
+    "shav_cal_20": 2.88,
+    "shav20_min_yr_pct": 3.71,
+    "shav20_max_yr_pct": 23.88,
+    "shav20_yr_cv": 0.673,
+    "shav20_sharpe": 1.7,
+    "green_mo_pct": 72.2,
+    "green_years": "3/3",
+    "years_shav20_ann_pct": {
+      "2018": 9.99,
+      "2019": 3.71,
+      "2020": 23.88
+    }
+  },
+  "holdout_2x": {
+    "shav20_total_ret_pct": 24.01,
+    "shav20_avg_yr_pct": 8.0,
+    "shav20_avg_mo_pct": 0.67,
+    "max_dd_pct": 4.82,
+    "shav_cal_20": 1.66,
+    "shav20_min_yr_pct": -3.36,
+    "shav20_max_yr_pct": 22.26,
+    "shav20_yr_cv": 1.332,
+    "shav20_sharpe": 1.04,
+    "green_mo_pct": 63.9,
+    "green_years": "2/3",
+    "years_shav20_ann_pct": {
+      "2018": 5.11,
+      "2019": -3.36,
+      "2020": 22.26
+    }
+  },
+  "dev_val_1x": {
+    "shav20_total_ret_pct": 112.53,
+    "shav20_avg_yr_pct": 20.3,
+    "shav20_avg_mo_pct": 1.69,
+    "max_dd_pct": 4.26,
+    "shav_cal_20": 4.76,
+    "shav20_min_yr_pct": 12.87,
+    "shav20_max_yr_pct": 25.08,
+    "shav20_yr_cv": 0.197,
+    "shav20_sharpe": 2.51,
+    "green_mo_pct": 77.6,
+    "green_years": "6/6",
+    "years_shav20_ann_pct": {
+      "2021": 12.87,
+      "2022": 20.11,
+      "2023": 19.26,
+      "2024": 25.08,
+      "2025": 24.38,
+      "2026*": 20.07
+    }
+  },
+  "dev_val_2x": {
+    "shav20_total_ret_pct": 94.44,
+    "shav20_avg_yr_pct": 17.04,
+    "shav20_avg_mo_pct": 1.42,
+    "max_dd_pct": 5.14,
+    "shav_cal_20": 3.31,
+    "shav20_min_yr_pct": 8.53,
+    "shav20_max_yr_pct": 23.35,
+    "shav20_yr_cv": 0.31,
+    "shav20_sharpe": 2.06,
+    "green_mo_pct": 77.6,
+    "green_years": "6/6",
+    "years_shav20_ann_pct": {
+      "2021": 8.53,
+      "2022": 17.23,
+      "2023": 12.92,
+      "2024": 23.35,
+      "2025": 23.25,
+      "2026*": 16.98
+    }
+  }
+}

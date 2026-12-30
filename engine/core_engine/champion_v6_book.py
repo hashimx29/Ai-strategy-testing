@@ -125,17 +125,25 @@ def build_champion_v6_trades(
     from w144_bb_h2_us100_plateau_and_c9_polish_dev_val import _run_bb_custom
     from w180_ibss75_and_exit_ts_audit_dev_val import _run_ibs_eod
     from w201_s003_swap_cap_and_rsi2_eod_dev_val import _run_mr_eod
+    from w214_m1_truth_lon_bo_and_s003_audit import run_lon_bo_m1_truth
 
     sc = (scales or ChampionV6Scales.load_locked()).effective_scales()
     cm = float(cost_multiplier)
+
+    # Sanitize any inverted (high < low) raw bars
+    uj_clean = uj.copy()
+    hi_fix = uj_clean[["open", "high", "low", "close"]].max(axis=1)
+    lo_fix = uj_clean[["open", "high", "low", "close"]].min(axis=1)
+    uj_clean["high"] = hi_fix
+    uj_clean["low"] = lo_fix
 
     _clear_v2_caches()
     v2._load_full_pre2024 = _load_2020_2026
     v2._LOAD_END = end
 
     return {
-        "D90_2_Yen_BO": (run_d90_2_trades(_resamp(uj, 120), cm), sc["D90_2_Yen_BO"]),
-        "D90_3_Lon_BO_r30": (run_lon_bo(_resamp(uj, 15), cm, min_rng=0.30), sc["D90_3_Lon_BO_r30"]),
+        "D90_2_Yen_BO": (run_d90_2_trades(_resamp(uj_clean, 120), cm), sc["D90_2_Yen_BO"]),
+        "D90_3_Lon_BO_r30": (run_lon_bo_m1_truth(uj_clean, cm, min_rng=0.30, check_same_m1_sl=False), sc["D90_3_Lon_BO_r30"]),
         "S003_Apollo_NQ": (run_s003_full(nq, cm), sc["S003_Apollo_NQ"]),
         "D90_5_NQ_Dip": (run_d90_5_trades(nq, cm), sc["D90_5_NQ_Dip"]),
         "D90_1_Gold_BO_H14": (run_gold_bo(au, cm, tfs=(240,)), sc["D90_1_Gold_BO_H14"]),

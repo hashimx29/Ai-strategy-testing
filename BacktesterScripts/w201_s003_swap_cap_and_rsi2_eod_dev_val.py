@@ -133,7 +133,7 @@ def _run_mr_eod(df_w: pd.DataFrame, sym: str, cm: float = 1.0, mode: str = "rsi2
     c1 = d1["close"].shift(1)
     atr = _atr(d1, 14).shift(1)
 
-    eng = ExecutionEngine(cost_multiplier=cm, include_swap=False)
+    eng = ExecutionEngine(cost_multiplier=cm, include_swap=True)
     pm = PositionManager(PositionManagerConfig(f"MRE_{sym}", 10, "backtester", BASE), eng)
     o, h, l, c = d1["open"].to_numpy(), d1["high"].to_numpy(), d1["low"].to_numpy(), d1["close"].to_numpy()
     idxs = d1.index
