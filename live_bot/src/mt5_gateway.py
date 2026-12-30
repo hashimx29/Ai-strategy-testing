@@ -37,6 +37,7 @@ ACCOUNT_MARGIN_MODE_EXCHANGE = 1
 ACCOUNT_MARGIN_MODE_RETAIL_HEDGING = 2
 TRADE_RETCODE_DONE = 10009
 TRADE_RETCODE_DONE_PARTIAL = 10010
+DEAL_TYPE_BALANCE = 2
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,10 @@ class AccountSnapshot:
     @property
     def is_demo(self) -> bool:
         return self.trade_mode == ACCOUNT_TRADE_MODE_DEMO
+
+    @property
+    def account_key(self) -> str:
+        return f"{self.login}@{self.server}"
 
 
 @dataclass(frozen=True)
@@ -137,6 +142,7 @@ class DealSnapshot:
     swap: float
     time_utc: pd.Timestamp
     comment: str
+    deal_type: int = 0   # 0=BUY, 1=SELL, 2=BALANCE (deposit/withdrawal), etc.
 
 
 @dataclass(frozen=True)
@@ -391,6 +397,7 @@ class LiveMT5Gateway:
                     swap=float(getattr(d, "swap", 0.0)),
                     time_utc=self._server_ts_to_utc(float(d.time)),
                     comment=str(getattr(d, "comment", "")),
+                    deal_type=int(getattr(d, "type", 0)),
                 )
             )
         return out

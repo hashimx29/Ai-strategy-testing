@@ -120,17 +120,18 @@ class RiskManager:
         }
 
     def sync_account(self, acc: AccountSnapshot, now_utc: pd.Timestamp, server_utc_offset_sec: int) -> None:
-        """Initialize baselines, roll period windows on broker midnight/Monday/1st, and update HWM."""
-        if self.static_base_balance <= 0:
-            self.static_base_balance = acc.balance
-        if self.hwm_balance <= 0 or acc.balance > self.hwm_balance:
-            self.hwm_balance = acc.balance
-        if self.peak_equity <= 0:
-            self.peak_equity = max(acc.balance, acc.equity)
-        elif acc.equity >= self.peak_equity:
-            self.peak_equity = acc.equity
-            if self.cfg.loss_stepdown.reset_on_new_equity_hwm and self.loss_streak > 0:
-                self.loss_streak = 0
+        """Initialize baselines (only when balance > 0), roll period windows, and update HWM."""
+        if acc.balance > 0:
+            if self.static_base_balance <= 0:
+                self.static_base_balance = acc.balance
+            if self.hwm_balance <= 0 or acc.balance > self.hwm_balance:
+                self.hwm_balance = acc.balance
+            if self.peak_equity <= 0:
+                self.peak_equity = max(acc.balance, acc.equity)
+            elif acc.equity >= self.peak_equity:
+                self.peak_equity = acc.equity
+                if self.cfg.loss_stepdown.reset_on_new_equity_hwm and self.loss_streak > 0:
+                    self.loss_streak = 0
 
         keys = broker_window_keys(now_utc, server_utc_offset_sec)
         for w, k in keys.items():
@@ -141,6 +142,20 @@ class RiskManager:
                     "closed_pnl": 0.0 if w != "all_time" else float((cur or {}).get("closed_pnl", 0.0)),
                     "soft_blocked": False,
                 }
+
+    def apply_cashflow(self, amount: float) -> tuple[float, float]:
+        """Adjust balance baselines for a deposit (+) or withdrawal (-) WITHOUT affecting P&L or loss streak.
+
+        Returns (static_base_before, static_base_after).
+        """
+        before = self.static_base_balance
+        if self.static_base_balance > 0:
+            self.static_base_balance = max(0.0, self.static_base_balance + float(amount))
+        if self.hwm_balance > 0:
+            self.hwm_balance = max(0.0, self.hwm_balance + float(amount))
+        if self.peak_equity > 0:
+            self.peak_equity = max(0.0, self.peak_equity + float(amount))
+        return before, self.static_base_balance
 
     def record_closed_trade_pnl(self, net_pnl: float, equity_after: float, balance_after: float) -> None:
         """Update period closed P&L, HWM balance, and global consecutive-loss streak."""

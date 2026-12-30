@@ -16,6 +16,7 @@ from .lock_manager import atomic_write_bytes
 
 
 TRADE_CSV_COLUMNS: tuple[str, ...] = (
+    "account",
     "mt5_ticket",
     "mt5_deal_in",
     "mt5_deal_out",
@@ -50,6 +51,18 @@ TRADE_CSV_COLUMNS: tuple[str, ...] = (
     "account_mode",
 )
 
+CASHFLOW_CSV_COLUMNS: tuple[str, ...] = (
+    "account",
+    "mt5_deal_ticket",
+    "cashflow_type",
+    "amount",
+    "currency",
+    "time_utc",
+    "comment",
+    "base_before",
+    "base_after",
+)
+
 
 class TradeStorage:
     """Fast, low-RAM SQLite (WAL) + atomic CSV ledger + online ZIP backup system."""
@@ -64,6 +77,7 @@ class TradeStorage:
 
         self.db_path = self.data_dir / "trades.db"
         self.csv_path = self.data_dir / "trades.csv"
+        self.cashflow_csv_path = self.data_dir / "cashflows.csv"
         self.state_path = self.data_dir / "state.json"
 
         self.conn = sqlite3.connect(str(self.db_path), timeout=30.0)
@@ -81,6 +95,7 @@ class TradeStorage:
             """
             CREATE TABLE IF NOT EXISTS trades (
                 internal_trade_id TEXT PRIMARY KEY,
+                account TEXT DEFAULT '',
                 mt5_ticket INTEGER DEFAULT 0,
                 mt5_deal_in INTEGER DEFAULT 0,
                 mt5_deal_out INTEGER DEFAULT 0,
@@ -115,6 +130,18 @@ class TradeStorage:
                 max_hold_exit_utc TEXT DEFAULT ''
             );
 
+            CREATE TABLE IF NOT EXISTS cashflows (
+                mt5_deal_ticket INTEGER PRIMARY KEY,
+                account TEXT NOT NULL,
+                cashflow_type TEXT NOT NULL,
+                amount REAL NOT NULL,
+                currency TEXT DEFAULT '',
+                time_utc TEXT NOT NULL,
+                comment TEXT DEFAULT '',
+                base_before REAL DEFAULT 0.0,
+                base_after REAL DEFAULT 0.0
+            );
+
             CREATE TABLE IF NOT EXISTS signals (
                 signal_id TEXT PRIMARY KEY,
                 sleeve TEXT NOT NULL,
@@ -131,7 +158,50 @@ class TradeStorage:
             );
             """
         )
+        # Auto-migrate older trades tables missing the `account` column
+        cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(trades)").fetchall()}
+        if "account" not in cols:
+            self.conn.execute("ALTER TABLE trades ADD COLUMN account TEXT DEFAULT ''")
         self.conn.commit()
+
+    # --- Cashflow (Deposits / Withdrawals) Tracking ---
+    def is_cashflow_recorded(self, mt5_deal_ticket: int) -> bool:
+        row = self.conn.execute("SELECT 1 FROM cashflows WHERE mt5_deal_ticket = ?", (int(mt5_deal_ticket),)).fetchone()
+        return row is not None
+
+    def record_cashflow(
+        self,
+        account: str,
+        mt5_deal_ticket: int,
+        amount: float,
+        currency: str,
+        time_utc: str,
+        comment: str,
+        base_before: float,
+        base_after: float,
+    ) -> None:
+        cf_type = "DEPOSIT" if amount >= 0 else "WITHDRAWAL"
+        self.conn.execute(
+            """
+            INSERT OR IGNORE INTO cashflows(
+                mt5_deal_ticket, account, cashflow_type, amount, currency, time_utc, comment, base_before, base_after
+            ) VALUES (?,?,?,?,?,?,?,?,?)
+            """,
+            (int(mt5_deal_ticket), account, cf_type, float(amount), currency, time_utc, comment, float(base_before), float(base_after)),
+        )
+        self.conn.commit()
+        self.export_cashflows_csv_atomic()
+
+    def export_cashflows_csv_atomic(self) -> None:
+        rows = self.conn.execute(
+            f"SELECT {','.join(CASHFLOW_CSV_COLUMNS)} FROM cashflows ORDER BY time_utc, mt5_deal_ticket"
+        ).fetchall()
+        buf = io.StringIO()
+        writer = csv.writer(buf, lineterminator="\n")
+        writer.writerow(CASHFLOW_CSV_COLUMNS)
+        for r in rows:
+            writer.writerow([r[c] if r[c] is not None else "" for c in CASHFLOW_CSV_COLUMNS])
+        atomic_write_bytes(self.cashflow_csv_path, buf.getvalue().encode("utf-8"))
 
     # --- Signal Deduplication ---
     def is_signal_recorded(self, signal_id: str) -> bool:
@@ -148,7 +218,7 @@ class TradeStorage:
     # --- Trade Ledger ---
     def insert_open_trade(self, rec: dict[str, Any]) -> None:
         cols = list(TRADE_CSV_COLUMNS) + ["max_hold_exit_utc"]
-        vals = [rec.get(c, "" if c.endswith("utc") or c in ("status", "exit_reason", "account_mode") else None) for c in cols]
+        vals = [rec.get(c, "" if c.endswith("utc") or c in ("account", "status", "exit_reason", "account_mode") else None) for c in cols]
         placeholders = ",".join("?" for _ in cols)
         self.conn.execute(f"INSERT OR REPLACE INTO trades({','.join(cols)}) VALUES ({placeholders})", vals)
         self.conn.commit()
@@ -190,15 +260,27 @@ class TradeStorage:
         self.conn.commit()
         self.export_csv_atomic()
 
-    def get_open_trades(self) -> list[dict[str, Any]]:
-        rows = self.conn.execute("SELECT * FROM trades WHERE status = 'OPEN' ORDER BY entry_date_utc, entry_time_utc").fetchall()
+    def get_open_trades(self, account: str | None = None) -> list[dict[str, Any]]:
+        if account:
+            rows = self.conn.execute(
+                "SELECT * FROM trades WHERE status = 'OPEN' AND account = ? ORDER BY entry_date_utc, entry_time_utc",
+                (account,),
+            ).fetchall()
+        else:
+            rows = self.conn.execute("SELECT * FROM trades WHERE status = 'OPEN' ORDER BY entry_date_utc, entry_time_utc").fetchall()
         return [dict(r) for r in rows]
 
-    def get_recent_closed_trades(self, limit: int = 8) -> list[dict[str, Any]]:
-        rows = self.conn.execute(
-            "SELECT * FROM trades WHERE status = 'CLOSED' ORDER BY exit_date_utc DESC, exit_time_utc DESC LIMIT ?",
-            (int(limit),),
-        ).fetchall()
+    def get_recent_closed_trades(self, limit: int = 8, account: str | None = None) -> list[dict[str, Any]]:
+        if account:
+            rows = self.conn.execute(
+                "SELECT * FROM trades WHERE status = 'CLOSED' AND account = ? ORDER BY exit_date_utc DESC, exit_time_utc DESC LIMIT ?",
+                (account, int(limit)),
+            ).fetchall()
+        else:
+            rows = self.conn.execute(
+                "SELECT * FROM trades WHERE status = 'CLOSED' ORDER BY exit_date_utc DESC, exit_time_utc DESC LIMIT ?",
+                (int(limit),),
+            ).fetchall()
         return [dict(r) for r in rows]
 
     def export_csv_atomic(self) -> None:

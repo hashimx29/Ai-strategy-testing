@@ -18,7 +18,7 @@ from .config_schema import BotConfig, load_config
 from .execution_engine import ExecutionEngine
 from .lock_manager import HardLockManager
 from .market_data import MarketDataCache
-from .mt5_gateway import LiveMT5Gateway, MT5GatewayProtocol
+from .mt5_gateway import DEAL_TYPE_BALANCE, LiveMT5Gateway, MT5GatewayProtocol
 from .position_mode import PositionModeManager, VirtualSleevePosition
 from .regime_engine import LiveRegimeRiskEngine, compute_live_asset_regime
 from .risk_manager import RiskManager, price_diff_to_account_value
@@ -71,8 +71,13 @@ class ChampionV6Bot:
             self.logger.info("Config changed; created backup %s", bp.name)
 
         self.startup_utc = pd.Timestamp.now(tz="UTC")
-        self.risk_mgr = RiskManager(self.cfg, state=saved_state.get("risk_state"))
-        self.regime_eng = LiveRegimeRiskEngine(initial_dd_tier_idx=int(saved_state.get("dd_tier_idx", -1)))
+        self._active_account_key: str = str(saved_state.get("active_account_key", ""))
+        self._account_states: dict[str, dict] = dict(saved_state.get("account_states", {}))
+        init_acct_state = self._account_states.get(self._active_account_key, {}) if self._active_account_key else {}
+        self.risk_mgr = RiskManager(self.cfg, state=init_acct_state.get("risk_state", saved_state.get("risk_state")))
+        self.regime_eng = LiveRegimeRiskEngine(
+            initial_dd_tier_idx=int(init_acct_state.get("dd_tier_idx", saved_state.get("dd_tier_idx", -1)))
+        )
         self.pos_mgr = PositionModeManager(
             self.cfg.position_rules, configured_mode=self.cfg.bot.account_mode, magic_base=self.cfg.bot.magic_base
         )
@@ -92,10 +97,65 @@ class ChampionV6Bot:
         self._cache: MarketDataCache | None = None
         self._account_mode: str = "hedging"
 
+    def _switch_account_if_needed(self, acc, now_utc: pd.Timestamp) -> None:
+        """Detect MT5 account change (login@server) and swap to that account's isolated state."""
+        key = acc.account_key
+        if key == self._active_account_key:
+            return
+        # Save previous account state if one was active
+        if self._active_account_key:
+            self._account_states[self._active_account_key] = {
+                "risk_state": self.risk_mgr.export_state(),
+                "dd_tier_idx": self.regime_eng.dd_tier_idx,
+            }
+        prev = self._active_account_key
+        self._active_account_key = key
+        acct_st = self._account_states.get(key, {})
+        self.risk_mgr = RiskManager(self.cfg, state=acct_st.get("risk_state"))
+        self.regime_eng = LiveRegimeRiskEngine(initial_dd_tier_idx=int(acct_st.get("dd_tier_idx", -1)))
+        if acc.balance > 0:
+            self.risk_mgr.sync_account(acc, now_utc, self.gw.server_utc_offset_sec())
+        msg = f"Switched account: {prev or 'NONE'} -> {key} (base={self.risk_mgr.static_base_balance:.2f} {acc.currency})"
+        self.ui.push_event("INFO", msg)
+        self.logger.info(msg)
+
+    def _reconcile_cashflows(self, acc, now_utc: pd.Timestamp) -> None:
+        """Detect MT5 deposits/withdrawals (DEAL_TYPE_BALANCE=2), log to DB/CSV, and adjust baselines."""
+        deals = self.gw.history_deals_get(
+            (now_utc - pd.Timedelta(days=3)).to_pydatetime(),
+            (now_utc + pd.Timedelta(minutes=2)).to_pydatetime(),
+        )
+        for d in deals:
+            if d.deal_type != DEAL_TYPE_BALANCE or abs(d.profit) < 1e-9:
+                continue
+            if self.storage.is_cashflow_recorded(d.ticket):
+                continue
+            before, after = self.risk_mgr.apply_cashflow(d.profit)
+            self.storage.record_cashflow(
+                account=acc.account_key,
+                mt5_deal_ticket=d.ticket,
+                amount=d.profit,
+                currency=acc.currency,
+                time_utc=d.time_utc.isoformat(),
+                comment=d.comment,
+                base_before=before,
+                base_after=after,
+            )
+            kind = "DEPOSIT" if d.profit >= 0 else "WITHDRAWAL"
+            self.ui.push_event("INFO", f"{kind} {d.profit:+.2f} {acc.currency} (base {before:.2f} -> {after:.2f})")
+            self.logger.info("%s detected on %s: %.2f %s (base %.2f -> %.2f)", kind, acc.account_key, d.profit, acc.currency, before, after)
+
     def _persist_state(self) -> None:
+        if self._active_account_key:
+            self._account_states[self._active_account_key] = {
+                "risk_state": self.risk_mgr.export_state(),
+                "dd_tier_idx": self.regime_eng.dd_tier_idx,
+            }
         self.storage.save_state(
             {
                 "config_hash": self.config_hash,
+                "active_account_key": self._active_account_key,
+                "account_states": self._account_states,
                 "dd_tier_idx": self.regime_eng.dd_tier_idx,
                 "last_backup_date": self._last_backup_date,
                 "risk_state": self.risk_mgr.export_state(),
@@ -221,6 +281,14 @@ class ChampionV6Bot:
         self.ui.latency_ms = getattr(self.gw, "last_latency_ms", 0.0)
         acc = self.gw.account_info()
         self.ui.account = acc
+        self._switch_account_if_needed(acc, now_utc)
+        self._account_mode = self.pos_mgr.resolve_account_mode(acc)
+        self.ui.account_mode = self._account_mode
+        if acc.balance <= 0:
+            self.ui.scan_stage = "Waiting for non-zero MT5 account balance..."
+            self.ui.push_event("WARN", f"Account {acc.account_key} balance is {acc.balance:.2f} — pausing DD check & entries")
+            return None
+        self._reconcile_cashflows(acc, now_utc)
         self.risk_mgr.sync_account(acc, now_utc, self.gw.server_utc_offset_sec())
         self.ui.loss_streak = self.risk_mgr.loss_streak
         self.ui.loss_cut_mult = self.risk_mgr.loss_cut_multiplier()
@@ -231,8 +299,8 @@ class ChampionV6Bot:
         self._enforce_time_exits(now_utc)
         open_positions = self.gw.positions_get()
         self.ui.open_positions = open_positions
-        self.ui.open_meta_by_ticket = {int(r["mt5_ticket"]): r for r in self.storage.get_open_trades()}
-        self.ui.recent_closed = self.storage.get_recent_closed_trades(limit=6)
+        self.ui.open_meta_by_ticket = {int(r["mt5_ticket"]): r for r in self.storage.get_open_trades(account=acc.account_key)}
+        self.ui.recent_closed = self.storage.get_recent_closed_trades(limit=6, account=acc.account_key)
 
         # Continuous Worst-Case DD check across all 4 windows
         self.ui.scan_stage = "Checking DD limits..."
@@ -336,6 +404,7 @@ class ChampionV6Bot:
                     )
                 self.storage.insert_open_trade(
                     {
+                        "account": acc.account_key,
                         "internal_trade_id": outcome.internal_trade_id,
                         "mt5_ticket": outcome.mt5_ticket,
                         "mt5_deal_in": outcome.mt5_deal,
