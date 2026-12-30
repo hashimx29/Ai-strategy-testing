@@ -147,9 +147,68 @@ def test_atomic_storage_csv_columns_and_zip_backup(tmp_path: Path):
     assert rows[0]["status"] == "CLOSED"
     assert float(rows[0]["net_pnl_usd"]) == 195.3
 
+    st.record_cashflow("99999@Demo", 70001, 1000.0, "USD", "2026-06-15T00:00:00+00:00", "deposit", 10000.0, 11000.0)
     zp = st.create_zip_backup("test_daily", keep_count=2)
     assert zp.exists()
     with zipfile.ZipFile(zp) as zf:
         names = set(zf.namelist())
-        assert "data/trades.db" in names and "data/trades.csv" in names and "config/config.yaml" in names
+        assert "data/trades.db" in names and "data/trades.csv" in names and "data/cashflows.csv" in names and "config/config.yaml" in names
     st.close()
+
+
+def test_periodic_daily_refresh_and_netting_reload_on_restart(tmp_path: Path):
+    from src.bot_main import ChampionV6Bot
+
+    cfg_dir = tmp_path / "config"
+    cfg_dir.mkdir(parents=True, exist_ok=True)
+    cfg_path = cfg_dir / "config.yaml"
+    cfg_path.write_text("bot:\n  mode: dry_run\n  account_mode: netting\n", encoding="utf-8")
+
+    bot = ChampionV6Bot(base_dir=tmp_path, config_path=cfg_path, gw=_FaultyMockGW([]))
+
+    # 1. Daily refresh: 30s interval in 00:00-00:15 UTC rollover window, 300s midday
+    t0 = pd.Timestamp("2026-06-15 00:00:01", tz="UTC")
+    assert bot._should_refresh_daily(t0) is True
+    bot._last_daily_refresh_utc = t0
+    assert bot._should_refresh_daily(t0 + pd.Timedelta(seconds=10)) is False
+    assert bot._should_refresh_daily(t0 + pd.Timedelta(seconds=31)) is True
+
+    t_mid = pd.Timestamp("2026-06-15 12:00:00", tz="UTC")
+    bot._last_daily_refresh_utc = t_mid
+    assert bot._should_refresh_daily(t_mid + pd.Timedelta(seconds=60)) is False
+    assert bot._should_refresh_daily(t_mid + pd.Timedelta(seconds=301)) is True
+
+    # 2. Netting virtual positions reload cleanly from SQLite on restart
+    bot.storage.insert_open_trade({
+        "account": "99999@Demo",
+        "internal_trade_id": "net_t001",
+        "mt5_ticket": 88801,
+        "mt5_deal_in": 88801,
+        "mt5_deal_out": 0,
+        "magic": 6105,
+        "sleeve": "D90_1_Gold_BO_H14",
+        "symbol_canonical": "XAUUSD",
+        "symbol_broker": "XAUUSD",
+        "direction": 1,
+        "status": "OPEN",
+        "entry_date_utc": "2026-06-15",
+        "entry_time_utc": "08:00:05",
+        "entry_price": 2500.4,
+        "sl_price": 2450.0,
+        "tp_price": None,
+        "planned_rr": None,
+        "lot_size": 0.05,
+        "risk_pct": 0.41,
+        "risk_usd_planned": 41.2,
+        "regime_mult": 1.0,
+        "loss_cut_mult": 1.0,
+        "account_mode": "netting",
+        "max_hold_exit_utc": "2026-06-17T16:00:00+00:00",
+    })
+    bot._account_mode = "netting"
+    bot._reload_netting_virtual_positions("99999@Demo")
+    assert "net_t001" in bot.pos_mgr.virtual_positions
+    vp = bot.pos_mgr.virtual_positions["net_t001"]
+    assert vp.sleeve == "D90_1_Gold_BO_H14" and vp.sl_price == 2450.0 and vp.volume == 0.05
+    bot.storage.close()
+

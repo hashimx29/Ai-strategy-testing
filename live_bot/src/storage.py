@@ -376,6 +376,8 @@ class TradeStorage:
                     zf.write(snap_db, arcname="data/trades.db")
                 if self.csv_path.exists():
                     zf.write(self.csv_path, arcname="data/trades.csv")
+                if self.cashflow_csv_path.exists():
+                    zf.write(self.cashflow_csv_path, arcname="data/cashflows.csv")
                 if self.state_path.exists():
                     zf.write(self.state_path, arcname="data/state.json")
                 if self.config_path and self.config_path.exists():

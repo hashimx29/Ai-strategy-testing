@@ -95,7 +95,7 @@ class ChampionV6Bot:
         )
         self._stop_requested = False
         self._last_backup_date: str = saved_state.get("last_backup_date", "")
-        self._last_daily_refresh_date: str = ""
+        self._last_daily_refresh_utc: pd.Timestamp | None = None
         self._last_offset_cal_utc: pd.Timestamp | None = None
         self._resolved = {}
         self._specs_by_broker = {}
@@ -187,6 +187,8 @@ class ChampionV6Bot:
                     currency=acc.currency, time_utc=d.time_utc.isoformat(), comment=d.comment,
                     base_before=self.risk_mgr.static_base_balance, base_after=self.risk_mgr.static_base_balance,
                     cashflow_type="INITIAL_SEED",
+                    time_local=format_local_ts(d.time_utc, self.display_tz),
+                    display_tz=self.display_tz_label,
                 )
                 continue
             before, after = self.risk_mgr.apply_cashflow(d.profit)
@@ -205,6 +207,51 @@ class ChampionV6Bot:
             kind = "DEPOSIT" if d.profit >= 0 else "WITHDRAWAL"
             self.ui.push_event("INFO", f"{kind} {d.profit:+.2f} {acc.currency} (base {before:.2f} -> {after:.2f})")
             self.logger.info("%s detected on %s: %.2f %s (base %.2f -> %.2f)", kind, acc.account_key, d.profit, acc.currency, before, after)
+
+    def _reload_netting_virtual_positions(self, account_key: str) -> None:
+        """Reload open Netting virtual sleeve positions from SQLite after restart or account switch."""
+        self.pos_mgr.virtual_positions.clear()
+        if self._account_mode != "netting":
+            return
+        for row in self.storage.get_open_trades(account=account_key):
+            if str(row.get("account_mode", "")) != "netting":
+                continue
+            entry_ts_raw = f"{row['entry_date_utc']}T{row['entry_time_utc']}Z"
+            entry_ts = pd.Timestamp(entry_ts_raw)
+            if entry_ts.tzinfo is None:
+                entry_ts = entry_ts.tz_localize("UTC")
+            ex_str = row.get("max_hold_exit_utc") or ""
+            ex_ts = pd.Timestamp(ex_str) if ex_str else None
+            if ex_ts is not None and ex_ts.tzinfo is None:
+                ex_ts = ex_ts.tz_localize("UTC")
+            self.pos_mgr.virtual_positions[row["internal_trade_id"]] = VirtualSleevePosition(
+                internal_trade_id=row["internal_trade_id"],
+                sleeve=row["sleeve"],
+                magic=int(row["magic"]),
+                symbol_canonical=row["symbol_canonical"],
+                symbol_broker=row["symbol_broker"],
+                direction=int(row["direction"]),
+                volume=float(row["lot_size"]),
+                entry_price=float(row["entry_price"]),
+                sl_price=float(row["sl_price"]),
+                tp_price=float(row["tp_price"]) if row.get("tp_price") is not None else None,
+                entry_time_utc=entry_ts,
+                max_hold_exit_utc=ex_ts,
+            )
+
+    def _should_refresh_daily(self, now_utc: pd.Timestamp) -> bool:
+        """Refresh D1 bars every 30s during daily rollover windows (00:00-00:15, 21:00-22:15 UTC)
+        and every 5 minutes otherwise so a broker midnight bar delay never freezes D1 sleeves for 24h."""
+        if self._last_daily_refresh_utc is None:
+            return True
+        age_sec = (now_utc - self._last_daily_refresh_utc).total_seconds()
+        in_rollover_window = (
+            (now_utc.hour == 0 and now_utc.minute < 15)
+            or (now_utc.hour == 21)
+            or (now_utc.hour == 22 and now_utc.minute < 15)
+        )
+        interval = 30.0 if in_rollover_window else 300.0
+        return age_sec >= interval
 
     def _persist_state(self) -> None:
         if self._active_account_key:
@@ -240,6 +287,7 @@ class ChampionV6Bot:
         now_utc = pd.Timestamp.now(tz="UTC")
         self._switch_account_if_needed(acc, now_utc)
         self._account_mode = self.pos_mgr.resolve_account_mode(acc)
+        self._reload_netting_virtual_positions(acc.account_key)
         self.ui.connected = True
         self.ui.account = acc
         self.ui.account_mode = self._account_mode
@@ -262,6 +310,7 @@ class ChampionV6Bot:
 
         self._cache = MarketDataCache(self.gw, self._resolved)
         self._cache.refresh_all_for_cycle(now_utc, include_daily=True)
+        self._last_daily_refresh_utc = now_utc
         if acc.balance > 0:
             self._reconcile_cashflows(acc, now_utc)
             self.risk_mgr.sync_account(acc, now_utc, self.gw.server_utc_offset_sec())
@@ -385,6 +434,7 @@ class ChampionV6Bot:
                     self.storage.close_trade(
                         vp.internal_trade_id, out.mt5_deal, now_utc.strftime("%Y-%m-%d"),
                         now_utc.strftime("%H:%M:%S"), out.filled_price, pnl, 0.0, 0.0, pnl, rsn, acc.balance,
+                        exit_time_local=format_local_ts(now_utc, self.display_tz),
                     )
                     self.risk_mgr.record_closed_trade_pnl(pnl, acc.equity, acc.balance)
                     self.ui.push_event("TRADE", f"NETTING EXIT {vp.sleeve} ({rsn}) net={pnl:+.2f}")
@@ -402,13 +452,17 @@ class ChampionV6Bot:
             if not self.gw.connect():
                 return None
             self.ui.connected = True
+            self._recalibrate_broker_clock(now_utc, force=True)
 
         self.ui.latency_ms = getattr(self.gw, "last_latency_ms", 0.0)
         self._recalibrate_broker_clock(now_utc)
         acc = self.gw.account_info()
         self.ui.account = acc
+        prev_acct_key = self._active_account_key
         self._switch_account_if_needed(acc, now_utc)
         self._account_mode = self.pos_mgr.resolve_account_mode(acc)
+        if prev_acct_key != self._active_account_key:
+            self._reload_netting_virtual_positions(acc.account_key)
         self.ui.account_mode = self._account_mode
         if acc.balance <= 0:
             self.ui.scan_stage = "Waiting for non-zero MT5 account balance..."
@@ -457,10 +511,10 @@ class ChampionV6Bot:
         self.ui.scan_stage = "Scanning 12 CHAMPION_V6 sleeves..."
         assert self._cache is not None
         today_str = now_utc.strftime("%Y-%m-%d")
-        need_daily = today_str != self._last_daily_refresh_date
+        need_daily = self._should_refresh_daily(now_utc)
         self._cache.refresh_all_for_cycle(now_utc, include_daily=need_daily)
         if need_daily:
-            self._last_daily_refresh_date = today_str
+            self._last_daily_refresh_utc = now_utc
 
         regimes = {
             sym: compute_live_asset_regime(self._cache.get_weekday_daily(sym), sym)
@@ -476,9 +530,14 @@ class ChampionV6Bot:
             tick = self.gw.get_tick(res_sym.broker_symbol)
             verdict = self.sig_guard.check(sig, now_utc, tick, self.storage.is_signal_recorded)
             if not verdict.allowed:
-                if verdict.code not in ("DUPLICATE", "PRE_STARTUP"):
-                    self.storage.record_signal(verdict.signal_id, sig.sleeve, sig.symbol, sig.bar_open_utc.isoformat(), verdict.code, verdict.reason)
-                    self.ui.push_event("WARN", f"SKIP {sig.sleeve}: {verdict.code} ({verdict.reason})")
+                if verdict.code in ("DUPLICATE", "PRE_STARTUP"):
+                    continue
+                if verdict.code in ("NO_TICK", "STALE_FEED", "SPREAD_TOO_WIDE_SL"):
+                    # Transient microstructure block: log once (deduped) but DO NOT permanently kill signal
+                    self.ui.push_event("WARN", f"WAIT {sig.sleeve}: {verdict.code} ({verdict.reason})")
+                    continue
+                self.storage.record_signal(verdict.signal_id, sig.sleeve, sig.symbol, sig.bar_open_utc.isoformat(), verdict.code, verdict.reason)
+                self.ui.push_event("WARN", f"SKIP {sig.sleeve}: {verdict.code} ({verdict.reason})")
                 continue
 
             ok_pos, pos_rsn = self.pos_mgr.can_open_signal(sig, now_utc, open_positions, self._broker_to_canon)
@@ -593,11 +652,11 @@ class ChampionV6Bot:
         signal.signal(signal.SIGINT, _sig_handler)
         signal.signal(signal.SIGTERM, _sig_handler)
 
-        code = self.startup()
-        if code is not None:
-            return code
-
         try:
+            code = self.startup()
+            if code is not None:
+                return code
+
             with Live(render_dashboard(self.ui, self.cfg.storage.memory_warning_mb), refresh_per_second=1, screen=True) as live:
                 while not self._stop_requested:
                     exit_code = self.run_single_cycle()
@@ -605,6 +664,10 @@ class ChampionV6Bot:
                     if exit_code is not None:
                         return exit_code
                     time.sleep(self.cfg.bot.poll_interval_sec)
+        except Exception as exc:
+            self.logger.exception("Unhandled fatal exception in ChampionV6Bot: %s", exc)
+            print(f"\n[FATAL ERROR] {type(exc).__name__}: {exc}\nSee logs/bot.log for full traceback.", file=sys.stderr)
+            return 1
         finally:
             self._persist_state()
             self.gw.shutdown()
