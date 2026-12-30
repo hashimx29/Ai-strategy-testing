@@ -3,9 +3,9 @@
   "end_epoch": 1798610092.0,
   "start_utc": "2026-12-30T04:54:52Z",
   "target_end_utc": "2026-12-30T05:54:52Z",
-  "holdout_max": 10,
+  "holdout_max": 11,
   "holdout_reserved_emergency": 1,
-  "holdout_used": 10,
+  "holdout_used": 11,
   "holdout_log": [
     {
       "try": 1,
@@ -67,14 +67,20 @@
       "utc": "2026-12-30T05:13:37Z",
       "script": "w181_holdout10_final_v5_2018_2026.py",
       "purpose": "Checkpoint 10 (10/10): final consistency+Calmar verification (V4_U80, IBSS_UJ_1d thr=0.75, CDN_UJ_2d_h2 0.35x) across 2018-Jul 2026"
+    },
+    {
+      "try": 11,
+      "script": "w200_bonus_holdout_don20_uj_2018_2026.py",
+      "purpose": "Final bonus holdout (11/11): DON20_USDJPY Long-only & Long+Short @ 0.50x vs CHAMPION_V5"
     }
   ],
-  "bonus_trials_granted": 7,
+  "bonus_trials_granted": 8,
   "emergency_backup_used": 1,
+  "remaining_bonus_trials": 0,
   "history": [
     {
       "script": "w196_emergency_holdout_all_tr70_2018_2026.py",
-      "note": "Reserved emergency backup (1/1): universal ALL_BO chandelier trail 7.0xATR (plateau 8.0x logged)"
+      "note": "Reserved emergency backup (1/1): universal ALL_BO chandelier trail 7.0xATR (plateau 8.0x logged) \u2014 REJECTED on 2x holdout gate"
     }
   ]
 }
