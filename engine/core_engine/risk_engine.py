@@ -368,11 +368,25 @@ class UnifiedRegimeRiskConfig:
         """
         return cls.champion_v3(base_capital=base_capital)
 
+    @classmethod
+    def champion_v6(cls, base_capital: float = 10000.0) -> "UnifiedRegimeRiskConfig":
+        """Verified 03_V5+IBS2_U75_50 production configuration (w205 Holdout #12):
+        V3 engine + IBS_L_XAUUSD_1d (0.50x) + IBS2_L_US100_1d (thr=0.25, 0.50x, zero swap)
+        + US100 base rebalanced to 0.75x.
+        """
+        return cls.champion_v3(base_capital=base_capital)
+
 
 # Asset-class balance multiplier for CHAMPION_V5 (02_V4_U80): reduces 4-sleeve US100
 # concentration relative to 2-sleeve USDJPY and 3-sleeve XAUUSD.
 CHAMPION_V5_US100_MULT: float = 0.80
 CHAMPION_V5_IBS_AU_MULT: float = 0.50
+
+# Asset-class balance multipliers for CHAMPION_V6 (03_V5+IBS2_U75_50, 12 sleeves).
+CHAMPION_V6_US100_MULT: float = 0.75
+CHAMPION_V6_IBS_AU_MULT: float = 0.50
+CHAMPION_V6_IBS2_US100_MULT: float = 0.50
+
 
 
 class RegimeRiskEngine:

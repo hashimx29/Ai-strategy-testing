@@ -1,0 +1,11 @@
+{
+  "n_trades": 1259,
+  "win_rate_pct": 49.01,
+  "scaled_pf_pre_engine": 1.68,
+  "scaled_fee_pct_of_gross": 19.67,
+  "engine_total_usd": 14329.09,
+  "monthly_csv_total_usd": 14329.08,
+  "recon_diff_usd": 0.0097,
+  "green_months": 52,
+  "total_months": 67
+}

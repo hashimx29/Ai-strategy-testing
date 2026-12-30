@@ -1,11 +1,11 @@
 {
   "start_epoch": 1798606492.0,
-  "end_epoch": 1798610092.0,
+  "end_epoch": 1798611592.0,
   "start_utc": "2026-12-30T04:54:52Z",
-  "target_end_utc": "2026-12-30T05:54:52Z",
-  "holdout_max": 11,
+  "target_end_utc": "2026-12-30T06:19:52Z",
+  "holdout_max": 13,
   "holdout_reserved_emergency": 1,
-  "holdout_used": 11,
+  "holdout_used": 13,
   "holdout_log": [
     {
       "try": 1,
@@ -72,9 +72,19 @@
       "try": 11,
       "script": "w200_bonus_holdout_don20_uj_2018_2026.py",
       "purpose": "Final bonus holdout (11/11): DON20_USDJPY Long-only & Long+Short @ 0.50x vs CHAMPION_V5"
+    },
+    {
+      "try": 12,
+      "script": "w205_bonus_holdout12_ibs2_us100_2018_2026.py",
+      "purpose": "Bonus holdout (12/13): IBS2_L_US100_1d (thr=0.25, zero swap, 9.2% fee drag) @ 0.50x/0.35x/U75 vs CHAMPION_V5"
+    },
+    {
+      "try": 13,
+      "script": "w209_final_bonus_holdout13_v7_2018_2026.py",
+      "purpose": "Final bonus holdout (13/13): US100_ibs3_0.30 + USDJPY_cd3 zero-swap EOD MR vs CHAMPION_V6"
     }
   ],
-  "bonus_trials_granted": 8,
+  "bonus_trials_granted": 10,
   "emergency_backup_used": 1,
   "remaining_bonus_trials": 0,
   "history": [
