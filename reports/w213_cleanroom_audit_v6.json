@@ -1,0 +1,106 @@
+{
+  "uj_inverted_total": 20,
+  "uj_inverted_21_26": 20,
+  "findings": {
+    "1.0x": {
+      "ibs2_orig_net": 284.77,
+      "ibs2_strict_net": 241.46,
+      "ibs2_swap_charged": 43.31,
+      "lbo_orig_net": 5584.06,
+      "lbo_strict_net": -1474.98
+    },
+    "2.0x": {
+      "ibs2_orig_net": 255.82,
+      "ibs2_strict_net": 169.2,
+      "ibs2_swap_charged": 86.63,
+      "lbo_orig_net": 2769.73,
+      "lbo_strict_net": -4290.18
+    }
+  },
+  "comparison": {
+    "1.0x": {
+      "orig": {
+        "ret_pct": 143.29,
+        "dd_pct": 4.25,
+        "raw_cal": 6.09,
+        "shav_cal_20": 4.82,
+        "shav_cal_25": 5.17,
+        "yr_cv": 0.39,
+        "min_yr": 12.94,
+        "grmo_pct": 77.6
+      },
+      "fix1_swap": {
+        "ret_pct": 142.9,
+        "dd_pct": 4.26,
+        "raw_cal": 6.06,
+        "shav_cal_20": 4.8,
+        "shav_cal_25": 5.14,
+        "yr_cv": 0.39,
+        "min_yr": 12.87,
+        "grmo_pct": 77.6
+      },
+      "fix4_entry_sl": {
+        "ret_pct": 126.95,
+        "dd_pct": 4.28,
+        "raw_cal": 5.35,
+        "shav_cal_20": 4.33,
+        "shav_cal_25": 4.63,
+        "yr_cv": 0.451,
+        "min_yr": 11.48,
+        "grmo_pct": 73.1
+      },
+      "both_fixes": {
+        "ret_pct": 126.57,
+        "dd_pct": 4.31,
+        "raw_cal": 5.3,
+        "shav_cal_20": 4.29,
+        "shav_cal_25": 4.59,
+        "yr_cv": 0.452,
+        "min_yr": 11.41,
+        "grmo_pct": 73.1
+      }
+    },
+    "2.0x": {
+      "orig": {
+        "ret_pct": 116.6,
+        "dd_pct": 5.05,
+        "raw_cal": 4.17,
+        "shav_cal_20": 3.45,
+        "shav_cal_25": 3.7,
+        "yr_cv": 0.448,
+        "min_yr": 8.68,
+        "grmo_pct": 77.6
+      },
+      "fix1_swap": {
+        "ret_pct": 115.83,
+        "dd_pct": 5.13,
+        "raw_cal": 4.08,
+        "shav_cal_20": 3.38,
+        "shav_cal_25": 3.62,
+        "yr_cv": 0.45,
+        "min_yr": 8.53,
+        "grmo_pct": 77.6
+      },
+      "fix4_entry_sl": {
+        "ret_pct": 89.93,
+        "dd_pct": 6.13,
+        "raw_cal": 2.65,
+        "shav_cal_20": 2.34,
+        "shav_cal_25": 2.5,
+        "yr_cv": 0.612,
+        "min_yr": 1.35,
+        "grmo_pct": 70.1
+      },
+      "both_fixes": {
+        "ret_pct": 89.58,
+        "dd_pct": 6.23,
+        "raw_cal": 2.6,
+        "shav_cal_20": 2.29,
+        "shav_cal_25": 2.45,
+        "yr_cv": 0.617,
+        "min_yr": 1.21,
+        "grmo_pct": 70.1
+      }
+    }
+  }
+}
