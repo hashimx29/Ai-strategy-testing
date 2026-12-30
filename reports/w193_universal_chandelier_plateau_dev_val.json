@@ -1,0 +1,1160 @@
+{
+  "mutation": {
+    "D90_2_Yen_BO": {
+      "trades": 29,
+      "max_diff": 0.0
+    },
+    "BB_H2_US100": {
+      "trades": 22,
+      "max_diff": 0.0
+    },
+    "BB_H4_US100": {
+      "trades": 7,
+      "max_diff": 0.0
+    },
+    "D90_1_Gold_BO": {
+      "trades": 15,
+      "max_diff": 0.0
+    }
+  },
+  "1x": {
+    "V5_BASE": {
+      "all": {
+        "ret_pct": 144.6,
+        "dd_pct": 4.4,
+        "raw_cal": 5.9,
+        "shav_cal_20": 4.68,
+        "shav_cal_25": 5.07,
+        "shav_ann_20": 20.58,
+        "shav_ann_25": 22.29,
+        "yr_cv": 0.411,
+        "min_yr": 13.21,
+        "mean_mo": 2.16,
+        "med_mo": 1.41,
+        "med_over_mean": 0.65,
+        "sharpe": 2.65,
+        "pf": 2.28,
+        "grmo_pct": 80.6,
+        "raw_yrs": {
+          "2021": 13.21,
+          "2022": 20.34,
+          "2023": 22.1,
+          "2024": 39.51,
+          "2025": 38.02,
+          "2026": 11.44
+        }
+      },
+      "dev": {
+        "ret_pct": 55.7,
+        "dd_pct": 4.4,
+        "raw_cal": 2.27,
+        "shav_cal_20": 4.08,
+        "shav_cal_25": 4.22,
+        "shav_ann_20": 17.94,
+        "shav_ann_25": 18.55,
+        "yr_cv": 0.254,
+        "min_yr": 13.21,
+        "mean_mo": 1.55,
+        "med_mo": 1.12,
+        "med_over_mean": 0.73,
+        "sharpe": 2.04,
+        "pf": 1.91,
+        "grmo_pct": 77.8,
+        "raw_yrs": {
+          "2021": 13.21,
+          "2022": 20.34,
+          "2023": 22.1
+        }
+      },
+      "val": {
+        "ret_pct": 89.0,
+        "dd_pct": 3.0,
+        "raw_cal": 5.41,
+        "shav_cal_20": 7.74,
+        "shav_cal_25": 8.68,
+        "shav_ann_20": 23.23,
+        "shav_ann_25": 26.03,
+        "yr_cv": 0.309,
+        "min_yr": 21.21,
+        "mean_mo": 2.87,
+        "med_mo": 2.35,
+        "med_over_mean": 0.82,
+        "sharpe": 3.4,
+        "pf": 2.71,
+        "grmo_pct": 83.9,
+        "raw_yrs": {
+          "2024": 39.51,
+          "2025": 38.02,
+          "2026": 11.44
+        }
+      }
+    },
+    "ALL_TR4.5": {
+      "all": {
+        "ret_pct": 139.8,
+        "dd_pct": 4.6,
+        "raw_cal": 5.45,
+        "shav_cal_20": 4.42,
+        "shav_cal_25": 4.94,
+        "shav_ann_20": 20.34,
+        "shav_ann_25": 22.71,
+        "yr_cv": 0.347,
+        "min_yr": 13.32,
+        "mean_mo": 2.09,
+        "med_mo": 1.41,
+        "med_over_mean": 0.68,
+        "sharpe": 2.59,
+        "pf": 2.29,
+        "grmo_pct": 83.6,
+        "raw_yrs": {
+          "2021": 13.32,
+          "2022": 18.93,
+          "2023": 23.93,
+          "2024": 32.88,
+          "2025": 37.14,
+          "2026": 13.61
+        }
+      },
+      "dev": {
+        "ret_pct": 56.2,
+        "dd_pct": 4.6,
+        "raw_cal": 2.19,
+        "shav_cal_20": 3.86,
+        "shav_cal_25": 4.07,
+        "shav_ann_20": 17.74,
+        "shav_ann_25": 18.73,
+        "yr_cv": 0.283,
+        "min_yr": 13.32,
+        "mean_mo": 1.56,
+        "med_mo": 1.14,
+        "med_over_mean": 0.73,
+        "sharpe": 2.02,
+        "pf": 1.97,
+        "grmo_pct": 77.8,
+        "raw_yrs": {
+          "2021": 13.32,
+          "2022": 18.93,
+          "2023": 23.93
+        }
+      },
+      "val": {
+        "ret_pct": 83.6,
+        "dd_pct": 3.6,
+        "raw_cal": 4.2,
+        "shav_cal_20": 6.37,
+        "shav_cal_25": 7.41,
+        "shav_ann_20": 22.94,
+        "shav_ann_25": 26.69,
+        "yr_cv": 0.19,
+        "min_yr": 25.24,
+        "mean_mo": 2.7,
+        "med_mo": 2.07,
+        "med_over_mean": 0.77,
+        "sharpe": 3.3,
+        "pf": 2.67,
+        "grmo_pct": 90.3,
+        "raw_yrs": {
+          "2024": 32.88,
+          "2025": 37.14,
+          "2026": 13.61
+        }
+      }
+    },
+    "ALL_TR5.0": {
+      "all": {
+        "ret_pct": 144.8,
+        "dd_pct": 4.4,
+        "raw_cal": 5.91,
+        "shav_cal_20": 4.68,
+        "shav_cal_25": 5.21,
+        "shav_ann_20": 20.57,
+        "shav_ann_25": 22.93,
+        "yr_cv": 0.377,
+        "min_yr": 13.12,
+        "mean_mo": 2.16,
+        "med_mo": 1.51,
+        "med_over_mean": 0.7,
+        "sharpe": 2.66,
+        "pf": 2.32,
+        "grmo_pct": 80.6,
+        "raw_yrs": {
+          "2021": 13.12,
+          "2022": 19.48,
+          "2023": 24.66,
+          "2024": 34.49,
+          "2025": 39.95,
+          "2026": 13.07
+        }
+      },
+      "dev": {
+        "ret_pct": 57.3,
+        "dd_pct": 4.4,
+        "raw_cal": 2.34,
+        "shav_cal_20": 4.07,
+        "shav_cal_25": 4.34,
+        "shav_ann_20": 17.92,
+        "shav_ann_25": 19.09,
+        "yr_cv": 0.303,
+        "min_yr": 13.12,
+        "mean_mo": 1.59,
+        "med_mo": 1.14,
+        "med_over_mean": 0.72,
+        "sharpe": 2.02,
+        "pf": 1.97,
+        "grmo_pct": 72.2,
+        "raw_yrs": {
+          "2021": 13.12,
+          "2022": 19.48,
+          "2023": 24.66
+        }
+      },
+      "val": {
+        "ret_pct": 87.5,
+        "dd_pct": 3.6,
+        "raw_cal": 4.45,
+        "shav_cal_20": 6.45,
+        "shav_cal_25": 7.44,
+        "shav_ann_20": 23.22,
+        "shav_ann_25": 26.78,
+        "yr_cv": 0.243,
+        "min_yr": 24.23,
+        "mean_mo": 2.82,
+        "med_mo": 2.11,
+        "med_over_mean": 0.75,
+        "sharpe": 3.47,
+        "pf": 2.74,
+        "grmo_pct": 90.3,
+        "raw_yrs": {
+          "2024": 34.49,
+          "2025": 39.95,
+          "2026": 13.07
+        }
+      }
+    },
+    "ALL_TR5.5": {
+      "all": {
+        "ret_pct": 146.1,
+        "dd_pct": 4.4,
+        "raw_cal": 5.96,
+        "shav_cal_20": 4.69,
+        "shav_cal_25": 5.26,
+        "shav_ann_20": 20.63,
+        "shav_ann_25": 23.14,
+        "yr_cv": 0.363,
+        "min_yr": 12.72,
+        "mean_mo": 2.18,
+        "med_mo": 1.55,
+        "med_over_mean": 0.71,
+        "sharpe": 2.69,
+        "pf": 2.33,
+        "grmo_pct": 82.1,
+        "raw_yrs": {
+          "2021": 12.72,
+          "2022": 22.99,
+          "2023": 23.73,
+          "2024": 34.93,
+          "2025": 39.15,
+          "2026": 12.61
+        }
+      },
+      "dev": {
+        "ret_pct": 59.4,
+        "dd_pct": 4.4,
+        "raw_cal": 2.43,
+        "shav_cal_20": 4.12,
+        "shav_cal_25": 4.5,
+        "shav_ann_20": 18.13,
+        "shav_ann_25": 19.81,
+        "yr_cv": 0.311,
+        "min_yr": 12.72,
+        "mean_mo": 1.65,
+        "med_mo": 1.14,
+        "med_over_mean": 0.69,
+        "sharpe": 2.13,
+        "pf": 2.0,
+        "grmo_pct": 75.0,
+        "raw_yrs": {
+          "2021": 12.72,
+          "2022": 22.99,
+          "2023": 23.73
+        }
+      },
+      "val": {
+        "ret_pct": 86.7,
+        "dd_pct": 3.3,
+        "raw_cal": 4.7,
+        "shav_cal_20": 7.01,
+        "shav_cal_25": 8.02,
+        "shav_ann_20": 23.12,
+        "shav_ann_25": 26.46,
+        "yr_cv": 0.251,
+        "min_yr": 23.37,
+        "mean_mo": 2.8,
+        "med_mo": 2.07,
+        "med_over_mean": 0.74,
+        "sharpe": 3.38,
+        "pf": 2.71,
+        "grmo_pct": 90.3,
+        "raw_yrs": {
+          "2024": 34.93,
+          "2025": 39.15,
+          "2026": 12.61
+        }
+      }
+    },
+    "ALL_TR6.0": {
+      "all": {
+        "ret_pct": 148.1,
+        "dd_pct": 4.4,
+        "raw_cal": 6.04,
+        "shav_cal_20": 4.69,
+        "shav_cal_25": 5.26,
+        "shav_ann_20": 20.65,
+        "shav_ann_25": 23.13,
+        "yr_cv": 0.382,
+        "min_yr": 12.32,
+        "mean_mo": 2.21,
+        "med_mo": 1.62,
+        "med_over_mean": 0.73,
+        "sharpe": 2.68,
+        "pf": 2.34,
+        "grmo_pct": 80.6,
+        "raw_yrs": {
+          "2021": 12.32,
+          "2022": 22.37,
+          "2023": 24.85,
+          "2024": 37.81,
+          "2025": 38.55,
+          "2026": 12.2
+        }
+      },
+      "dev": {
+        "ret_pct": 59.5,
+        "dd_pct": 4.4,
+        "raw_cal": 2.43,
+        "shav_cal_20": 4.1,
+        "shav_cal_25": 4.51,
+        "shav_ann_20": 18.04,
+        "shav_ann_25": 19.85,
+        "yr_cv": 0.334,
+        "min_yr": 12.32,
+        "mean_mo": 1.65,
+        "med_mo": 1.14,
+        "med_over_mean": 0.69,
+        "sharpe": 2.11,
+        "pf": 2.0,
+        "grmo_pct": 75.0,
+        "raw_yrs": {
+          "2021": 12.32,
+          "2022": 22.37,
+          "2023": 24.85
+        }
+      },
+      "val": {
+        "ret_pct": 88.6,
+        "dd_pct": 3.3,
+        "raw_cal": 4.89,
+        "shav_cal_20": 7.04,
+        "shav_cal_25": 8.0,
+        "shav_ann_20": 23.25,
+        "shav_ann_25": 26.4,
+        "yr_cv": 0.272,
+        "min_yr": 22.63,
+        "mean_mo": 2.86,
+        "med_mo": 2.18,
+        "med_over_mean": 0.76,
+        "sharpe": 3.4,
+        "pf": 2.73,
+        "grmo_pct": 87.1,
+        "raw_yrs": {
+          "2024": 37.81,
+          "2025": 38.55,
+          "2026": 12.2
+        }
+      }
+    },
+    "ALL_TR6.5": {
+      "all": {
+        "ret_pct": 146.9,
+        "dd_pct": 4.4,
+        "raw_cal": 5.99,
+        "shav_cal_20": 4.67,
+        "shav_cal_25": 5.21,
+        "shav_ann_20": 20.55,
+        "shav_ann_25": 22.92,
+        "yr_cv": 0.378,
+        "min_yr": 12.05,
+        "mean_mo": 2.19,
+        "med_mo": 1.62,
+        "med_over_mean": 0.74,
+        "sharpe": 2.69,
+        "pf": 2.32,
+        "grmo_pct": 82.1,
+        "raw_yrs": {
+          "2021": 12.05,
+          "2022": 21.9,
+          "2023": 26.17,
+          "2024": 36.79,
+          "2025": 38.06,
+          "2026": 11.91
+        }
+      },
+      "dev": {
+        "ret_pct": 60.1,
+        "dd_pct": 4.4,
+        "raw_cal": 2.45,
+        "shav_cal_20": 4.1,
+        "shav_cal_25": 4.49,
+        "shav_ann_20": 18.02,
+        "shav_ann_25": 19.75,
+        "yr_cv": 0.361,
+        "min_yr": 12.05,
+        "mean_mo": 1.67,
+        "med_mo": 1.14,
+        "med_over_mean": 0.68,
+        "sharpe": 2.16,
+        "pf": 2.0,
+        "grmo_pct": 77.8,
+        "raw_yrs": {
+          "2021": 12.05,
+          "2022": 21.9,
+          "2023": 26.17
+        }
+      },
+      "val": {
+        "ret_pct": 86.8,
+        "dd_pct": 3.4,
+        "raw_cal": 4.67,
+        "shav_cal_20": 6.79,
+        "shav_cal_25": 7.68,
+        "shav_ann_20": 23.08,
+        "shav_ann_25": 26.1,
+        "yr_cv": 0.275,
+        "min_yr": 22.08,
+        "mean_mo": 2.8,
+        "med_mo": 2.18,
+        "med_over_mean": 0.78,
+        "sharpe": 3.34,
+        "pf": 2.69,
+        "grmo_pct": 87.1,
+        "raw_yrs": {
+          "2024": 36.79,
+          "2025": 38.06,
+          "2026": 11.91
+        }
+      }
+    },
+    "ALL_TR7.0": {
+      "all": {
+        "ret_pct": 149.1,
+        "dd_pct": 4.4,
+        "raw_cal": 6.08,
+        "shav_cal_20": 4.73,
+        "shav_cal_25": 5.28,
+        "shav_ann_20": 20.82,
+        "shav_ann_25": 23.22,
+        "yr_cv": 0.367,
+        "min_yr": 13.41,
+        "mean_mo": 2.22,
+        "med_mo": 1.62,
+        "med_over_mean": 0.73,
+        "sharpe": 2.75,
+        "pf": 2.34,
+        "grmo_pct": 83.6,
+        "raw_yrs": {
+          "2021": 13.41,
+          "2022": 21.52,
+          "2023": 25.84,
+          "2024": 38.43,
+          "2025": 37.63,
+          "2026": 12.23
+        }
+      },
+      "dev": {
+        "ret_pct": 60.8,
+        "dd_pct": 4.4,
+        "raw_cal": 2.48,
+        "shav_cal_20": 4.19,
+        "shav_cal_25": 4.56,
+        "shav_ann_20": 18.42,
+        "shav_ann_25": 20.05,
+        "yr_cv": 0.312,
+        "min_yr": 13.41,
+        "mean_mo": 1.69,
+        "med_mo": 1.14,
+        "med_over_mean": 0.67,
+        "sharpe": 2.23,
+        "pf": 2.02,
+        "grmo_pct": 80.6,
+        "raw_yrs": {
+          "2021": 13.41,
+          "2022": 21.52,
+          "2023": 25.84
+        }
+      },
+      "val": {
+        "ret_pct": 88.3,
+        "dd_pct": 3.4,
+        "raw_cal": 4.63,
+        "shav_cal_20": 6.83,
+        "shav_cal_25": 7.76,
+        "shav_ann_20": 23.23,
+        "shav_ann_25": 26.4,
+        "yr_cv": 0.27,
+        "min_yr": 22.68,
+        "mean_mo": 2.85,
+        "med_mo": 2.35,
+        "med_over_mean": 0.82,
+        "sharpe": 3.38,
+        "pf": 2.71,
+        "grmo_pct": 87.1,
+        "raw_yrs": {
+          "2024": 38.43,
+          "2025": 37.63,
+          "2026": 12.23
+        }
+      }
+    },
+    "ALL_TR8.0": {
+      "all": {
+        "ret_pct": 149.6,
+        "dd_pct": 4.4,
+        "raw_cal": 6.1,
+        "shav_cal_20": 4.73,
+        "shav_cal_25": 5.24,
+        "shav_ann_20": 20.82,
+        "shav_ann_25": 23.04,
+        "yr_cv": 0.394,
+        "min_yr": 13.33,
+        "mean_mo": 2.23,
+        "med_mo": 1.62,
+        "med_over_mean": 0.72,
+        "sharpe": 2.77,
+        "pf": 2.34,
+        "grmo_pct": 83.6,
+        "raw_yrs": {
+          "2021": 13.33,
+          "2022": 20.88,
+          "2023": 25.17,
+          "2024": 39.06,
+          "2025": 39.32,
+          "2026": 11.8
+        }
+      },
+      "dev": {
+        "ret_pct": 59.4,
+        "dd_pct": 4.4,
+        "raw_cal": 2.42,
+        "shav_cal_20": 4.15,
+        "shav_cal_25": 4.49,
+        "shav_ann_20": 18.28,
+        "shav_ann_25": 19.75,
+        "yr_cv": 0.303,
+        "min_yr": 13.33,
+        "mean_mo": 1.65,
+        "med_mo": 1.12,
+        "med_over_mean": 0.68,
+        "sharpe": 2.2,
+        "pf": 1.99,
+        "grmo_pct": 80.6,
+        "raw_yrs": {
+          "2021": 13.33,
+          "2022": 20.88,
+          "2023": 25.17
+        }
+      },
+      "val": {
+        "ret_pct": 90.2,
+        "dd_pct": 3.0,
+        "raw_cal": 5.49,
+        "shav_cal_20": 7.79,
+        "shav_cal_25": 8.78,
+        "shav_ann_20": 23.36,
+        "shav_ann_25": 26.33,
+        "yr_cv": 0.299,
+        "min_yr": 21.89,
+        "mean_mo": 2.91,
+        "med_mo": 2.35,
+        "med_over_mean": 0.81,
+        "sharpe": 3.47,
+        "pf": 2.74,
+        "grmo_pct": 87.1,
+        "raw_yrs": {
+          "2024": 39.06,
+          "2025": 39.32,
+          "2026": 11.8
+        }
+      }
+    }
+  },
+  "2x": {
+    "V5_BASE": {
+      "all": {
+        "ret_pct": 116.9,
+        "dd_pct": 5.1,
+        "raw_cal": 4.12,
+        "shav_cal_20": 3.45,
+        "shav_cal_25": 3.7,
+        "shav_ann_20": 17.6,
+        "shav_ann_25": 18.85,
+        "yr_cv": 0.483,
+        "min_yr": 8.07,
+        "mean_mo": 1.74,
+        "med_mo": 1.03,
+        "med_over_mean": 0.59,
+        "sharpe": 2.19,
+        "pf": 1.94,
+        "grmo_pct": 79.1,
+        "raw_yrs": {
+          "2021": 8.07,
+          "2022": 17.12,
+          "2023": 15.96,
+          "2024": 32.64,
+          "2025": 33.42,
+          "2026": 9.67
+        }
+      },
+      "dev": {
+        "ret_pct": 41.1,
+        "dd_pct": 5.1,
+        "raw_cal": 1.45,
+        "shav_cal_20": 2.69,
+        "shav_cal_25": 2.69,
+        "shav_ann_20": 13.72,
+        "shav_ann_25": 13.72,
+        "yr_cv": 0.359,
+        "min_yr": 8.07,
+        "mean_mo": 1.14,
+        "med_mo": 0.86,
+        "med_over_mean": 0.76,
+        "sharpe": 1.56,
+        "pf": 1.62,
+        "grmo_pct": 75.0,
+        "raw_yrs": {
+          "2021": 8.07,
+          "2022": 17.12,
+          "2023": 15.96
+        }
+      },
+      "val": {
+        "ret_pct": 75.7,
+        "dd_pct": 3.5,
+        "raw_cal": 3.92,
+        "shav_cal_20": 6.14,
+        "shav_cal_25": 6.85,
+        "shav_ann_20": 21.48,
+        "shav_ann_25": 23.98,
+        "yr_cv": 0.312,
+        "min_yr": 17.92,
+        "mean_mo": 2.44,
+        "med_mo": 1.92,
+        "med_over_mean": 0.79,
+        "sharpe": 2.93,
+        "pf": 2.32,
+        "grmo_pct": 83.9,
+        "raw_yrs": {
+          "2024": 32.64,
+          "2025": 33.42,
+          "2026": 9.67
+        }
+      }
+    },
+    "ALL_TR4.5": {
+      "all": {
+        "ret_pct": 113.0,
+        "dd_pct": 5.3,
+        "raw_cal": 3.84,
+        "shav_cal_20": 3.4,
+        "shav_cal_25": 3.69,
+        "shav_ann_20": 18.03,
+        "shav_ann_25": 19.53,
+        "yr_cv": 0.396,
+        "min_yr": 8.99,
+        "mean_mo": 1.69,
+        "med_mo": 1.03,
+        "med_over_mean": 0.61,
+        "sharpe": 2.12,
+        "pf": 1.97,
+        "grmo_pct": 77.6,
+        "raw_yrs": {
+          "2021": 8.99,
+          "2022": 15.8,
+          "2023": 18.44,
+          "2024": 25.25,
+          "2025": 32.64,
+          "2026": 11.87
+        }
+      },
+      "dev": {
+        "ret_pct": 43.2,
+        "dd_pct": 5.3,
+        "raw_cal": 1.47,
+        "shav_cal_20": 2.72,
+        "shav_cal_25": 2.72,
+        "shav_ann_20": 14.41,
+        "shav_ann_25": 14.41,
+        "yr_cv": 0.338,
+        "min_yr": 8.99,
+        "mean_mo": 1.2,
+        "med_mo": 0.87,
+        "med_over_mean": 0.72,
+        "sharpe": 1.58,
+        "pf": 1.69,
+        "grmo_pct": 69.4,
+        "raw_yrs": {
+          "2021": 8.99,
+          "2022": 15.8,
+          "2023": 18.44
+        }
+      },
+      "val": {
+        "ret_pct": 69.8,
+        "dd_pct": 4.3,
+        "raw_cal": 2.95,
+        "shav_cal_20": 5.04,
+        "shav_cal_25": 5.73,
+        "shav_ann_20": 21.66,
+        "shav_ann_25": 24.66,
+        "yr_cv": 0.205,
+        "min_yr": 22.0,
+        "mean_mo": 2.25,
+        "med_mo": 1.73,
+        "med_over_mean": 0.77,
+        "sharpe": 2.77,
+        "pf": 2.29,
+        "grmo_pct": 87.1,
+        "raw_yrs": {
+          "2024": 25.25,
+          "2025": 32.64,
+          "2026": 11.87
+        }
+      }
+    },
+    "ALL_TR5.0": {
+      "all": {
+        "ret_pct": 118.0,
+        "dd_pct": 5.1,
+        "raw_cal": 4.17,
+        "shav_cal_20": 3.58,
+        "shav_cal_25": 3.84,
+        "shav_ann_20": 18.24,
+        "shav_ann_25": 19.61,
+        "yr_cv": 0.438,
+        "min_yr": 8.79,
+        "mean_mo": 1.76,
+        "med_mo": 1.06,
+        "med_over_mean": 0.6,
+        "sharpe": 2.2,
+        "pf": 1.99,
+        "grmo_pct": 80.6,
+        "raw_yrs": {
+          "2021": 8.79,
+          "2022": 16.38,
+          "2023": 18.17,
+          "2024": 27.89,
+          "2025": 35.41,
+          "2026": 11.32
+        }
+      },
+      "dev": {
+        "ret_pct": 43.3,
+        "dd_pct": 5.1,
+        "raw_cal": 1.53,
+        "shav_cal_20": 2.83,
+        "shav_cal_25": 2.83,
+        "shav_ann_20": 14.45,
+        "shav_ann_25": 14.45,
+        "yr_cv": 0.345,
+        "min_yr": 8.79,
+        "mean_mo": 1.2,
+        "med_mo": 0.84,
+        "med_over_mean": 0.7,
+        "sharpe": 1.57,
+        "pf": 1.68,
+        "grmo_pct": 72.2,
+        "raw_yrs": {
+          "2021": 8.79,
+          "2022": 16.38,
+          "2023": 18.17
+        }
+      },
+      "val": {
+        "ret_pct": 74.6,
+        "dd_pct": 4.2,
+        "raw_cal": 3.19,
+        "shav_cal_20": 5.24,
+        "shav_cal_25": 5.9,
+        "shav_ann_20": 22.02,
+        "shav_ann_25": 24.77,
+        "yr_cv": 0.257,
+        "min_yr": 20.98,
+        "mean_mo": 2.41,
+        "med_mo": 1.66,
+        "med_over_mean": 0.69,
+        "sharpe": 2.98,
+        "pf": 2.34,
+        "grmo_pct": 90.3,
+        "raw_yrs": {
+          "2024": 27.89,
+          "2025": 35.41,
+          "2026": 11.32
+        }
+      }
+    },
+    "ALL_TR5.5": {
+      "all": {
+        "ret_pct": 115.6,
+        "dd_pct": 5.1,
+        "raw_cal": 4.08,
+        "shav_cal_20": 3.61,
+        "shav_cal_25": 3.84,
+        "shav_ann_20": 18.39,
+        "shav_ann_25": 19.6,
+        "yr_cv": 0.415,
+        "min_yr": 8.38,
+        "mean_mo": 1.72,
+        "med_mo": 1.2,
+        "med_over_mean": 0.69,
+        "sharpe": 2.15,
+        "pf": 1.97,
+        "grmo_pct": 79.1,
+        "raw_yrs": {
+          "2021": 8.38,
+          "2022": 19.81,
+          "2023": 17.3,
+          "2024": 24.63,
+          "2025": 34.61,
+          "2026": 10.84
+        }
+      },
+      "dev": {
+        "ret_pct": 45.5,
+        "dd_pct": 5.1,
+        "raw_cal": 1.6,
+        "shav_cal_20": 2.97,
+        "shav_cal_25": 2.97,
+        "shav_ann_20": 15.16,
+        "shav_ann_25": 15.16,
+        "yr_cv": 0.396,
+        "min_yr": 8.38,
+        "mean_mo": 1.26,
+        "med_mo": 0.87,
+        "med_over_mean": 0.69,
+        "sharpe": 1.67,
+        "pf": 1.71,
+        "grmo_pct": 75.0,
+        "raw_yrs": {
+          "2021": 8.38,
+          "2022": 19.81,
+          "2023": 17.3
+        }
+      },
+      "val": {
+        "ret_pct": 70.1,
+        "dd_pct": 4.5,
+        "raw_cal": 2.79,
+        "shav_cal_20": 4.8,
+        "shav_cal_25": 5.34,
+        "shav_ann_20": 21.61,
+        "shav_ann_25": 24.04,
+        "yr_cv": 0.281,
+        "min_yr": 20.09,
+        "mean_mo": 2.26,
+        "med_mo": 1.75,
+        "med_over_mean": 0.77,
+        "sharpe": 2.71,
+        "pf": 2.26,
+        "grmo_pct": 83.9,
+        "raw_yrs": {
+          "2024": 24.63,
+          "2025": 34.61,
+          "2026": 10.84
+        }
+      }
+    },
+    "ALL_TR6.0": {
+      "all": {
+        "ret_pct": 116.6,
+        "dd_pct": 5.1,
+        "raw_cal": 4.11,
+        "shav_cal_20": 3.49,
+        "shav_cal_25": 3.73,
+        "shav_ann_20": 17.79,
+        "shav_ann_25": 19.04,
+        "yr_cv": 0.498,
+        "min_yr": 5.09,
+        "mean_mo": 1.74,
+        "med_mo": 1.12,
+        "med_over_mean": 0.64,
+        "sharpe": 2.16,
+        "pf": 1.98,
+        "grmo_pct": 80.6,
+        "raw_yrs": {
+          "2021": 5.09,
+          "2022": 18.15,
+          "2023": 17.92,
+          "2024": 31.0,
+          "2025": 34.01,
+          "2026": 10.43
+        }
+      },
+      "dev": {
+        "ret_pct": 41.2,
+        "dd_pct": 5.1,
+        "raw_cal": 1.45,
+        "shav_cal_20": 2.69,
+        "shav_cal_25": 2.69,
+        "shav_ann_20": 13.72,
+        "shav_ann_25": 13.72,
+        "yr_cv": 0.545,
+        "min_yr": 5.09,
+        "mean_mo": 1.14,
+        "med_mo": 0.9,
+        "med_over_mean": 0.78,
+        "sharpe": 1.53,
+        "pf": 1.66,
+        "grmo_pct": 75.0,
+        "raw_yrs": {
+          "2021": 5.09,
+          "2022": 18.15,
+          "2023": 17.92
+        }
+      },
+      "val": {
+        "ret_pct": 75.4,
+        "dd_pct": 3.9,
+        "raw_cal": 3.48,
+        "shav_cal_20": 5.61,
+        "shav_cal_25": 6.25,
+        "shav_ann_20": 21.87,
+        "shav_ann_25": 24.37,
+        "yr_cv": 0.275,
+        "min_yr": 19.34,
+        "mean_mo": 2.43,
+        "med_mo": 1.83,
+        "med_over_mean": 0.75,
+        "sharpe": 2.93,
+        "pf": 2.34,
+        "grmo_pct": 87.1,
+        "raw_yrs": {
+          "2024": 31.0,
+          "2025": 34.01,
+          "2026": 10.43
+        }
+      }
+    },
+    "ALL_TR6.5": {
+      "all": {
+        "ret_pct": 116.3,
+        "dd_pct": 5.1,
+        "raw_cal": 4.1,
+        "shav_cal_20": 3.5,
+        "shav_cal_25": 3.75,
+        "shav_ann_20": 17.87,
+        "shav_ann_25": 19.14,
+        "yr_cv": 0.488,
+        "min_yr": 4.81,
+        "mean_mo": 1.74,
+        "med_mo": 1.03,
+        "med_over_mean": 0.59,
+        "sharpe": 2.17,
+        "pf": 1.97,
+        "grmo_pct": 82.1,
+        "raw_yrs": {
+          "2021": 4.81,
+          "2022": 17.73,
+          "2023": 20.14,
+          "2024": 29.98,
+          "2025": 33.52,
+          "2026": 10.14
+        }
+      },
+      "dev": {
+        "ret_pct": 42.7,
+        "dd_pct": 5.1,
+        "raw_cal": 1.51,
+        "shav_cal_20": 2.78,
+        "shav_cal_25": 2.79,
+        "shav_ann_20": 14.19,
+        "shav_ann_25": 14.23,
+        "yr_cv": 0.579,
+        "min_yr": 4.81,
+        "mean_mo": 1.19,
+        "med_mo": 0.91,
+        "med_over_mean": 0.77,
+        "sharpe": 1.58,
+        "pf": 1.67,
+        "grmo_pct": 77.8,
+        "raw_yrs": {
+          "2021": 4.81,
+          "2022": 17.73,
+          "2023": 20.14
+        }
+      },
+      "val": {
+        "ret_pct": 73.6,
+        "dd_pct": 4.0,
+        "raw_cal": 3.33,
+        "shav_cal_20": 5.39,
+        "shav_cal_25": 6.01,
+        "shav_ann_20": 21.56,
+        "shav_ann_25": 24.06,
+        "yr_cv": 0.28,
+        "min_yr": 18.79,
+        "mean_mo": 2.38,
+        "med_mo": 1.83,
+        "med_over_mean": 0.77,
+        "sharpe": 2.87,
+        "pf": 2.3,
+        "grmo_pct": 87.1,
+        "raw_yrs": {
+          "2024": 29.98,
+          "2025": 33.52,
+          "2026": 10.14
+        }
+      }
+    },
+    "ALL_TR7.0": {
+      "all": {
+        "ret_pct": 119.8,
+        "dd_pct": 5.1,
+        "raw_cal": 4.23,
+        "shav_cal_20": 3.64,
+        "shav_cal_25": 3.89,
+        "shav_ann_20": 18.59,
+        "shav_ann_25": 19.84,
+        "yr_cv": 0.415,
+        "min_yr": 8.28,
+        "mean_mo": 1.79,
+        "med_mo": 1.23,
+        "med_over_mean": 0.69,
+        "sharpe": 2.25,
+        "pf": 1.99,
+        "grmo_pct": 79.1,
+        "raw_yrs": {
+          "2021": 8.28,
+          "2022": 18.33,
+          "2023": 19.81,
+          "2024": 29.8,
+          "2025": 33.09,
+          "2026": 10.46
+        }
+      },
+      "dev": {
+        "ret_pct": 46.4,
+        "dd_pct": 5.1,
+        "raw_cal": 1.64,
+        "shav_cal_20": 3.03,
+        "shav_cal_25": 3.03,
+        "shav_ann_20": 15.47,
+        "shav_ann_25": 15.47,
+        "yr_cv": 0.405,
+        "min_yr": 8.28,
+        "mean_mo": 1.29,
+        "med_mo": 0.92,
+        "med_over_mean": 0.71,
+        "sharpe": 1.75,
+        "pf": 1.72,
+        "grmo_pct": 77.8,
+        "raw_yrs": {
+          "2021": 8.28,
+          "2022": 18.33,
+          "2023": 19.81
+        }
+      },
+      "val": {
+        "ret_pct": 73.3,
+        "dd_pct": 4.3,
+        "raw_cal": 3.08,
+        "shav_cal_20": 5.05,
+        "shav_cal_25": 5.63,
+        "shav_ann_20": 21.71,
+        "shav_ann_25": 24.21,
+        "yr_cv": 0.261,
+        "min_yr": 19.39,
+        "mean_mo": 2.37,
+        "med_mo": 1.92,
+        "med_over_mean": 0.81,
+        "sharpe": 2.82,
+        "pf": 2.31,
+        "grmo_pct": 80.6,
+        "raw_yrs": {
+          "2024": 29.8,
+          "2025": 33.09,
+          "2026": 10.46
+        }
+      }
+    },
+    "ALL_TR8.0": {
+      "all": {
+        "ret_pct": 122.0,
+        "dd_pct": 5.1,
+        "raw_cal": 4.31,
+        "shav_cal_20": 3.61,
+        "shav_cal_25": 3.85,
+        "shav_ann_20": 18.39,
+        "shav_ann_25": 19.64,
+        "yr_cv": 0.457,
+        "min_yr": 8.19,
+        "mean_mo": 1.82,
+        "med_mo": 1.23,
+        "med_over_mean": 0.68,
+        "sharpe": 2.31,
+        "pf": 2.0,
+        "grmo_pct": 80.6,
+        "raw_yrs": {
+          "2021": 8.19,
+          "2022": 17.68,
+          "2023": 19.14,
+          "2024": 32.23,
+          "2025": 34.74,
+          "2026": 10.03
+        }
+      },
+      "dev": {
+        "ret_pct": 45.0,
+        "dd_pct": 5.1,
+        "raw_cal": 1.59,
+        "shav_cal_20": 2.94,
+        "shav_cal_25": 2.94,
+        "shav_ann_20": 15.01,
+        "shav_ann_25": 15.01,
+        "yr_cv": 0.396,
+        "min_yr": 8.19,
+        "mean_mo": 1.25,
+        "med_mo": 0.9,
+        "med_over_mean": 0.72,
+        "sharpe": 1.72,
+        "pf": 1.69,
+        "grmo_pct": 77.8,
+        "raw_yrs": {
+          "2021": 8.19,
+          "2022": 17.68,
+          "2023": 19.14
+        }
+      },
+      "val": {
+        "ret_pct": 77.0,
+        "dd_pct": 3.5,
+        "raw_cal": 3.98,
+        "shav_cal_20": 6.22,
+        "shav_cal_25": 6.94,
+        "shav_ann_20": 21.78,
+        "shav_ann_25": 24.28,
+        "yr_cv": 0.304,
+        "min_yr": 18.6,
+        "mean_mo": 2.48,
+        "med_mo": 1.92,
+        "med_over_mean": 0.77,
+        "sharpe": 3.0,
+        "pf": 2.35,
+        "grmo_pct": 83.9,
+        "raw_yrs": {
+          "2024": 32.23,
+          "2025": 34.74,
+          "2026": 10.03
+        }
+      }
+    }
+  }
+}

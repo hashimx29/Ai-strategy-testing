@@ -3,7 +3,7 @@
 **Repository:** `hashimx29/Ai-strategy-testing`  
 **Preset:** `UnifiedRegimeRiskConfig.champion_v5()` + `CHAMPION_V5_US100_MULT = 0.80` + `CHAMPION_V5_IBS_AU_MULT = 0.50` in `engine/core_engine/risk_engine.py`  
 **Verification Script:** `BacktesterScripts/w181_holdout10_final_v5_2018_2026.py`  
-**Holdout Budget:** `10 / 10` normal trials used (`1` emergency backup preserved unused)  
+**Holdout Budget:** `10 / 10` normal trials used + `1 / 1` emergency backup used (`w196` evaluated `ALL_TR7.0`, rejected vs `CHAMPION_V5` on `2×` holdout DD)  
 **Evaluation Basis:** Static `$10,000` balance (zero compounding), full realistic spreads + slippage + commissions + swaps (`config/cost_models.yaml`), strictly chronological entry-frozen DD throttling (`dd_freeze_at_entry=True`), explicit `+23:55 UTC` EOD exit timestamps on 1-day IBS trades, **100% mutation-proven zero-lookahead**.
 
 ---
@@ -82,3 +82,16 @@ For each calendar year (annualized for partial `2026*`):
 - `NR7` daily (had `not go_s` intrabar lookahead; causal H1 version `NR7C_XAU_2d_TR` dropped to `DEV PF 0.88`).
 - Asset `ATR%` inverse-vol scaling (double-counted `PositionManager` stop-distance vol sizing).
 - `DD35` tighter throttle (`2× CV 0.483 → 0.566`).
+- `SBO_NY_*`, `SBO_LON_XAU_*`, `ASM_*`, `ASF_*`, `OVN_*` (`w185`): all naive session breakouts, Asian momentum/fade, and overnight drift failed `DEV + VAL` at `1×`/`2×` (`EURJPY` data ends `2022-05-10`).
+- Premature Gold H4 exit caps/BE/tight trails (`w187`): `CAP_42b–72b`, `BE_1.5R/2.0R`, and `TR_2.5A–3.5A` all hurt Gold's right-tail payoff (`PF 2.11 → 1.06–1.91`).
+- Universal `ALL_TR7.0` (`7.0×ATR20` post-close chandelier trail across all 4 breakout sleeves, `w193–w196`): passed `4/4` `+40%` mutation proofs (`max |diff| = 0.0`) and lifted `FULL 1×` (`+197.7% / 4.5% DD / RCal 5.10 / Sh20 4.02 / YrCV 0.533 / Shrp 2.46 / DD P95 8.11%`), **but rejected on the pre-registered `2×` holdout gate** (`2018–20 2×`: DD `5.0% → 5.3%`, `2019`: `-3.1% → -3.7%`, `RCal 2.12 → 1.71`).
+
+---
+
+## 6. Production Module & Deep Audit Addendum (`w185–w196`)
+- **Standalone loader & runner:** `engine/core_engine/champion_v5_book.py` with unit tests in `tests/test_champion_v5_book.py` (full repo suite: **`20 / 20` passed**). Verified exact `DEV + VAL` parity with `w182` (`1×: +144.6% / 4.4% DD / RCal 5.90 / Sh20 4.68`, `2×: +116.9% / 5.1% DD / RCal 4.12 / Sh20 3.45`, Gold H4 diff `$0.0000`).
+- **Swap-only stress test (`w186`, spread/slip/comm fixed at `1×`):** Even at **`3.0×` overnight swap**, `CHAMPION_V5` remains **`+115.0% / 4.9% DD / RCal 4.22 / Sh20 3.53 / PF 1.96 / MinYr +5.0%`**.
+- **Worst DD episode autopsy (`w186`, `1× DEV + VAL`):** `2023-09-05 → 2023-10-09` (**`4.43%`**, recovered `2023-11-17` — broad synchronized bond-yield spike across sleeves; only `H0_RISK_S_BR_2d +$5.38` positive; zero single-sleeve blowup).
+- **Calendar & orthogonality health (`w189`, `1× DEV + VAL`):** All **5/5 weekdays positive** (`Mon +$2,885`, `Tue +$791`, `Wed +$3,827`, `Thu +$3,742`, `Fri +$3,117`); all **12/12 calendar months positive** (`M01–M12`, quietest `M07 +0.50%`); pairwise sleeve correlation vs rest of book between **`-0.028` and `+0.046`**.
+- **Weight sensitivity (`w189`):** Round multiplier bumps on `H0_RISK_S_BR_2d`, `STR_YJ_U30_1d`, `IBS_L_XAUUSD_1d`, and `ROFF_AU_L_z125_h5` did not strictly dominate `CHAMPION_V5` across both `1×` and `2×`.
+

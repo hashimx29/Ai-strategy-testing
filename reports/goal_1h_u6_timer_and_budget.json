@@ -69,5 +69,12 @@
       "purpose": "Checkpoint 10 (10/10): final consistency+Calmar verification (V4_U80, IBSS_UJ_1d thr=0.75, CDN_UJ_2d_h2 0.35x) across 2018-Jul 2026"
     }
   ],
-  "bonus_trials_granted": 7
+  "bonus_trials_granted": 7,
+  "emergency_backup_used": 1,
+  "history": [
+    {
+      "script": "w196_emergency_holdout_all_tr70_2018_2026.py",
+      "note": "Reserved emergency backup (1/1): universal ALL_BO chandelier trail 7.0xATR (plateau 8.0x logged)"
+    }
+  ]
 }
