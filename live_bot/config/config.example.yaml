@@ -16,6 +16,8 @@ bot:
   comment_prefix: "CV6"   # Short tag for idempotent order matching
   # Account hedging/netting handling: "auto" | "hedging" | "netting"
   account_mode: "auto"
+  # Local display timezone for terminal, CSVs & reports ("Asia/Karachi" = PKT, or "local")
+  display_timezone: "Asia/Karachi"
 
 sizing:
   # "static"      -> always sizes off static_base_balance (matches backtest zero compounding)

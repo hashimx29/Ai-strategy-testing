@@ -189,3 +189,27 @@ def test_initial_deposit_cashflows_and_account_switching(tmp_path: Path):
     assert not bot.lock_mgr.is_locked()
     bot.storage.close()
 
+
+def test_pkt_timezone_dst_and_trading_bar_calendar():
+    from src.market_data import BAR_LIMITS
+    from src.time_utils import add_trading_bars_utc, format_local_ts, format_offset_str, resolve_display_tz
+
+    # PKT is always UTC+05:00
+    tz, lbl = resolve_display_tz("Asia/Karachi")
+    assert lbl == "PKT"
+    utc_t = pd.Timestamp("2026-12-30 12:00:00", tz="UTC")
+    assert format_local_ts(utc_t, tz) == "2026-12-30 17:00:00"
+    assert format_offset_str(7200) == "UTC+02:00"
+    assert format_offset_str(10800) == "UTC+03:00"
+
+    # Weekend-aware trading bars: Friday 20:00 UTC + 4h (2 H2 bars) must skip Sat/Sun -> Monday 00:00 UTC
+    fri_20 = pd.Timestamp("2026-12-25 20:00:00", tz="UTC")  # Friday
+    ex = add_trading_bars_utc(fri_20, 120, 2)
+    assert ex == pd.Timestamp("2026-12-28 00:00:00", tz="UTC")
+
+    # Warmup bar limits must exceed every sleeve's minimum lookback
+    assert BAR_LIMITS[240] >= 250   # D90_1_Gold_BO_H14 EMA(200)
+    assert BAR_LIMITS[1440] >= 350  # 252d weekday ATR percentile
+    assert BAR_LIMITS[5] >= 4000    # S003_Apollo_NQ NY RTH EMA(10) TR
+
+

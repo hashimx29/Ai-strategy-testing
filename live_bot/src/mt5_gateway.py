@@ -237,39 +237,50 @@ class LiveMT5Gateway:
         self._last_latency_ms = (time.perf_counter() - t0) * 1000.0
         return bool(ti is not None and getattr(ti, "connected", False))
 
-    def _calibrate_utc_offset(self) -> None:
-        """Infer broker server clock offset relative to UTC (rounded to nearest 15 minutes).
+    def calibrate_utc_offset(self, preferred_symbols: list[str] | None = None) -> int:
+        """Dynamically measure broker server UTC offset directly from MT5 live quotes.
 
-        Only trusts ticks within +-14 hours of system UTC so stale/delisted symbols
-        (e.g. a 2024 tick) can NEVER corrupt the offset or bar timestamps.
+        - Prefers the bot's own resolved active symbols (USDJPY, XAUUSD, US100, US30, BRENT).
+        - Takes the median of all fresh ticks within +-14h of system UTC, rounded to 15 min.
+        - Automatically tracks broker DST shifts (e.g. UTC+2 <-> UTC+3) when called periodically.
+        - Never assumes a hardcoded broker timezone and rejects stale/delisted symbols.
         """
         if mt5 is None:
-            return
+            return self._utc_offset_sec
         now_utc = time.time()
-        max_offset_sec = 14 * 3600  # Real broker offsets are always within UTC-12..UTC+14
-        best_tick_time: float | None = None
-        best_abs_diff = float("inf")
+        max_offset_sec = 14 * 3600
+        diffs: list[float] = []
 
-        syms = mt5.symbols_get() or []
-        for s in syms:
-            tick = mt5.symbol_info_tick(s.name)
-            if tick is None or tick.time <= 0:
-                continue
-            raw_diff = float(tick.time) - now_utc
-            if abs(raw_diff) <= max_offset_sec:
-                # Pick the tick closest to now_utc (most actively quoting symbol)
-                if abs(raw_diff) < best_abs_diff:
-                    best_abs_diff = abs(raw_diff)
-                    best_tick_time = float(tick.time)
-                if best_abs_diff < 3 * 3600 + 120:
-                    # Within ~3h of UTC and fresh; good enough once we find an active quote
-                    break
+        # Pass 1: Check preferred active symbols first
+        candidates: list[str] = list(preferred_symbols or [])
+        if not candidates:
+            candidates = [s.name for s in (mt5.symbols_get() or [])]
 
-        if best_tick_time is not None:
-            raw_diff = best_tick_time - now_utc
-            self._utc_offset_sec = int(round(raw_diff / 900.0) * 900)
-        else:
-            self._utc_offset_sec = 0
+        for name in candidates:
+            tick = mt5.symbol_info_tick(name)
+            if tick is not None and tick.time > 0:
+                raw_diff = float(tick.time) - now_utc
+                if abs(raw_diff) <= max_offset_sec:
+                    diffs.append(raw_diff)
+                    if len(diffs) >= 5 and not preferred_symbols:
+                        break
+
+        # Pass 2: Fallback to latest M1 bar open time if ticks are temporarily quiet
+        if not diffs and preferred_symbols:
+            for name in preferred_symbols:
+                rates = mt5.copy_rates_from_pos(name, mt5.TIMEFRAME_M1, 0, 1)
+                if rates is not None and len(rates) > 0:
+                    raw_diff = float(rates[0]["time"]) - now_utc
+                    if abs(raw_diff) <= max_offset_sec:
+                        diffs.append(raw_diff)
+
+        if diffs:
+            med_diff = float(np.median(diffs))
+            self._utc_offset_sec = int(round(med_diff / 900.0) * 900)
+        return self._utc_offset_sec
+
+    def _calibrate_utc_offset(self) -> None:
+        self.calibrate_utc_offset(preferred_symbols=None)
 
     def server_utc_offset_sec(self) -> int:
         return self._utc_offset_sec

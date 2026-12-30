@@ -39,6 +39,8 @@ class SleeveSignal:
     sizing_mode: Literal["risk_usd", "notional_usd"]
     age_bucket: Literal["intraday", "swing", "daily"]
     hold_overnight: bool
+    anchor_sl_to_fill: bool = False  # If True, live execution sets sl = fill_px - dir * sl_distance
+    sl_distance: float = 0.0         # Exact ATR/range stop distance from entry price
     note: str = ""
     extra: dict = field(default_factory=dict)
 

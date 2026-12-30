@@ -20,11 +20,11 @@ from .symbol_resolver import ResolvedSymbol
 # Minimum closed bars needed per timeframe for exact CHAMPION_V6 indicator parity
 BAR_LIMITS: dict[int, int] = {
     1: 1600,     # ~1.1 days of M1 for D90_3_Lon_BO_r30 (Asia range + London session)
-    5: 1500,     # ~5 days of M5 for S003_Apollo_NQ (RTH 09:30-16:15 NY) & resampling
-    15: 600,     # ~6 days of M15 for BRENT & London BO
-    120: 120,    # 120 H2 bars for BB(20, 3.6) + ATR(20) + 72-bar hold tracking
-    240: 120,    # 120 H4 bars for Gold BO & BB_H4_US100
-    1440: 300,   # 300 D1 bars for SMA200 + 252d ATR percentile + ER20
+    5: 4500,     # ~20 trading days of M5 for S003_Apollo_NQ exact NY RTH (09:30-16:15) EMA(10) TR
+    15: 600,     # ~6 days of M15 for BRENT & US30 session opens
+    120: 150,    # 150 H2 bars for BB(20, 3.6) + ATR(20)
+    240: 350,    # 350 H4 bars for D90_1_Gold_BO_H14 EMA(200) + BB(20, 3.2) & BB_H4_US100
+    1440: 360,   # 360 D1 bars (~260+ weekday bars) for SMA200 + full 252d ATR percentile + ER20
 }
 
 

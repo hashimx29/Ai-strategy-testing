@@ -27,6 +27,10 @@ TRADE_CSV_COLUMNS: tuple[str, ...] = (
     "symbol_broker",
     "direction",
     "status",
+    "entry_time_local",
+    "exit_time_local",
+    "display_tz",
+    "broker_utc_offset",
     "entry_date_utc",
     "entry_time_utc",
     "exit_date_utc",
@@ -57,6 +61,8 @@ CASHFLOW_CSV_COLUMNS: tuple[str, ...] = (
     "cashflow_type",
     "amount",
     "currency",
+    "time_local",
+    "display_tz",
     "time_utc",
     "comment",
     "base_before",
@@ -105,6 +111,10 @@ class TradeStorage:
                 symbol_broker TEXT NOT NULL,
                 direction INTEGER NOT NULL,
                 status TEXT NOT NULL,
+                entry_time_local TEXT DEFAULT '',
+                exit_time_local TEXT DEFAULT '',
+                display_tz TEXT DEFAULT 'PKT',
+                broker_utc_offset TEXT DEFAULT 'UTC+00:00',
                 entry_date_utc TEXT NOT NULL,
                 entry_time_utc TEXT NOT NULL,
                 exit_date_utc TEXT DEFAULT '',
@@ -136,6 +146,8 @@ class TradeStorage:
                 cashflow_type TEXT NOT NULL,
                 amount REAL NOT NULL,
                 currency TEXT DEFAULT '',
+                time_local TEXT DEFAULT '',
+                display_tz TEXT DEFAULT 'PKT',
                 time_utc TEXT NOT NULL,
                 comment TEXT DEFAULT '',
                 base_before REAL DEFAULT 0.0,
@@ -158,10 +170,21 @@ class TradeStorage:
             );
             """
         )
-        # Auto-migrate older trades tables missing the `account` column
-        cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(trades)").fetchall()}
-        if "account" not in cols:
-            self.conn.execute("ALTER TABLE trades ADD COLUMN account TEXT DEFAULT ''")
+        # Auto-migrate older databases seamlessly
+        t_cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(trades)").fetchall()}
+        for col_name, col_def in (
+            ("account", "TEXT DEFAULT ''"),
+            ("entry_time_local", "TEXT DEFAULT ''"),
+            ("exit_time_local", "TEXT DEFAULT ''"),
+            ("display_tz", "TEXT DEFAULT 'PKT'"),
+            ("broker_utc_offset", "TEXT DEFAULT 'UTC+00:00'"),
+        ):
+            if col_name not in t_cols:
+                self.conn.execute(f"ALTER TABLE trades ADD COLUMN {col_name} {col_def}")
+        c_cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(cashflows)").fetchall()}
+        for col_name, col_def in (("time_local", "TEXT DEFAULT ''"), ("display_tz", "TEXT DEFAULT 'PKT'")):
+            if col_name not in c_cols:
+                self.conn.execute(f"ALTER TABLE cashflows ADD COLUMN {col_name} {col_def}")
         self.conn.commit()
 
     # --- Cashflow (Deposits / Withdrawals) Tracking ---
@@ -180,15 +203,21 @@ class TradeStorage:
         base_before: float,
         base_after: float,
         cashflow_type: str | None = None,
+        time_local: str = "",
+        display_tz: str = "PKT",
     ) -> None:
         cf_type = cashflow_type or ("DEPOSIT" if amount >= 0 else "WITHDRAWAL")
         self.conn.execute(
             """
             INSERT OR IGNORE INTO cashflows(
-                mt5_deal_ticket, account, cashflow_type, amount, currency, time_utc, comment, base_before, base_after
-            ) VALUES (?,?,?,?,?,?,?,?,?)
+                mt5_deal_ticket, account, cashflow_type, amount, currency,
+                time_local, display_tz, time_utc, comment, base_before, base_after
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?)
             """,
-            (int(mt5_deal_ticket), account, cf_type, float(amount), currency, time_utc, comment, float(base_before), float(base_after)),
+            (
+                int(mt5_deal_ticket), account, cf_type, float(amount), currency,
+                time_local, display_tz, time_utc, comment, float(base_before), float(base_after),
+            ),
         )
         self.conn.commit()
         self.export_cashflows_csv_atomic()
@@ -223,7 +252,11 @@ class TradeStorage:
     # --- Trade Ledger ---
     def insert_open_trade(self, rec: dict[str, Any]) -> None:
         cols = list(TRADE_CSV_COLUMNS) + ["max_hold_exit_utc"]
-        vals = [rec.get(c, "" if c.endswith("utc") or c in ("account", "status", "exit_reason", "account_mode") else None) for c in cols]
+        str_cols = {
+            "account", "status", "exit_reason", "account_mode",
+            "entry_time_local", "exit_time_local", "display_tz", "broker_utc_offset",
+        }
+        vals = [rec.get(c, "" if (c.endswith("utc") or c in str_cols) else None) for c in cols]
         placeholders = ",".join("?" for _ in cols)
         self.conn.execute(f"INSERT OR REPLACE INTO trades({','.join(cols)}) VALUES ({placeholders})", vals)
         self.conn.commit()
@@ -242,6 +275,7 @@ class TradeStorage:
         net_pnl_usd: float,
         exit_reason: str,
         account_balance_after: float,
+        exit_time_local: str = "",
     ) -> None:
         row = self.conn.execute("SELECT risk_usd_planned FROM trades WHERE internal_trade_id = ?", (internal_trade_id,)).fetchone()
         risk_u = float(row["risk_usd_planned"]) if (row and row["risk_usd_planned"]) else 0.0
@@ -250,14 +284,14 @@ class TradeStorage:
             """
             UPDATE trades SET
                 mt5_deal_out = ?, status = 'CLOSED',
-                exit_date_utc = ?, exit_time_utc = ?, exit_price = ?,
+                exit_time_local = ?, exit_date_utc = ?, exit_time_utc = ?, exit_price = ?,
                 realized_r = ?, gross_pnl_usd = ?, commission_usd = ?,
                 swap_usd = ?, net_pnl_usd = ?, exit_reason = ?,
                 account_balance_after = ?
             WHERE internal_trade_id = ?
             """,
             (
-                mt5_deal_out, exit_date_utc, exit_time_utc, exit_price,
+                mt5_deal_out, exit_time_local, exit_date_utc, exit_time_utc, exit_price,
                 realized_r, gross_pnl_usd, commission_usd, swap_usd,
                 net_pnl_usd, exit_reason, account_balance_after, internal_trade_id,
             ),

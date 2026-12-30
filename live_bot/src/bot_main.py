@@ -24,9 +24,11 @@ from .regime_engine import LiveRegimeRiskEngine, compute_live_asset_regime
 from .risk_manager import RiskManager, price_diff_to_account_value
 from .signal_guard import SignalGuard
 from .sleeves import scan_all_sleeves
+from .sleeves.all_sleeves import calc_s003_green_reversal_level
 from .storage import TradeStorage
 from .symbol_resolver import SymbolResolver
 from .terminal_ui import DashboardState, render_dashboard
+from .time_utils import format_local_ts, format_offset_str, resolve_display_tz
 
 HARD_LOCK_EXIT_CODE = 42
 
@@ -84,13 +86,17 @@ class ChampionV6Bot:
         self.sig_guard = SignalGuard(self.cfg.signal_guards, startup_utc=self.startup_utc)
         self.exec_eng = ExecutionEngine(self.cfg, self.gw)
 
+        self.display_tz, self.display_tz_label = resolve_display_tz(self.cfg.bot.display_timezone)
         self.ui = DashboardState(
             mode=self.cfg.bot.mode,
             balance_mode=self.cfg.sizing.balance_mode,
+            display_tz=self.display_tz,
+            display_tz_label=self.display_tz_label,
         )
         self._stop_requested = False
         self._last_backup_date: str = saved_state.get("last_backup_date", "")
         self._last_daily_refresh_date: str = ""
+        self._last_offset_cal_utc: pd.Timestamp | None = None
         self._resolved = {}
         self._specs_by_broker = {}
         self._broker_to_canon = {}
@@ -117,6 +123,8 @@ class ChampionV6Bot:
                 base_before=acc.balance,
                 base_after=acc.balance,
                 cashflow_type="INITIAL_SEED",
+                time_local=format_local_ts(d.time_utc, self.display_tz),
+                display_tz=self.display_tz_label,
             )
 
     def _switch_account_if_needed(self, acc, now_utc: pd.Timestamp) -> None:
@@ -191,6 +199,8 @@ class ChampionV6Bot:
                 comment=d.comment,
                 base_before=before,
                 base_after=after,
+                time_local=format_local_ts(d.time_utc, self.display_tz),
+                display_tz=self.display_tz_label,
             )
             kind = "DEPOSIT" if d.profit >= 0 else "WITHDRAWAL"
             self.ui.push_event("INFO", f"{kind} {d.profit:+.2f} {acc.currency} (base {before:.2f} -> {after:.2f})")
@@ -247,14 +257,31 @@ class ChampionV6Bot:
                 self.ui.push_event("WARN", f"{canon}->{r.broker_symbol}: {r.sanity_note}")
                 self.logger.warning("Sanity check warning for %s: %s", canon, r.sanity_note)
 
+        # Calibrate broker server UTC offset directly from our resolved active symbols (auto-DST)
+        self._recalibrate_broker_clock(now_utc, force=True)
+
         self._cache = MarketDataCache(self.gw, self._resolved)
         self._cache.refresh_all_for_cycle(now_utc, include_daily=True)
         if acc.balance > 0:
             self._reconcile_cashflows(acc, now_utc)
             self.risk_mgr.sync_account(acc, now_utc, self.gw.server_utc_offset_sec())
         self._persist_state()
-        self.ui.push_event("INFO", f"Connected ({acc.account_key} | {acc.currency} | {self._account_mode.upper()})")
+        self.ui.push_event(
+            "INFO",
+            f"Connected ({acc.account_key} | {acc.currency} | {self._account_mode.upper()} | Broker {self.ui.broker_offset_str})",
+        )
         return None
+
+    def _recalibrate_broker_clock(self, now_utc: pd.Timestamp, force: bool = False) -> None:
+        """Periodically re-measure broker UTC offset from active symbols to track DST shifts automatically."""
+        if not force and self._last_offset_cal_utc is not None:
+            if (now_utc - self._last_offset_cal_utc).total_seconds() < 900.0:
+                return
+        cal_fn = getattr(self.gw, "calibrate_utc_offset", None)
+        if callable(cal_fn) and self._resolved:
+            cal_fn(preferred_symbols=[r.broker_symbol for r in self._resolved.values()])
+        self.ui.broker_offset_str = format_offset_str(self.gw.server_utc_offset_sec())
+        self._last_offset_cal_utc = now_utc
 
     def _reconcile_closed_trades(self, acc, now_utc: pd.Timestamp) -> None:
         """Detect bot trades on the active account that closed via SL/TP on MT5 and log into SQLite + CSV."""
@@ -287,9 +314,28 @@ class ChampionV6Bot:
                     net_pnl_usd=net,
                     exit_reason="mt5_sl_tp_close",
                     account_balance_after=acc.balance,
+                    exit_time_local=format_local_ts(d.time_utc, self.display_tz),
                 )
                 self.risk_mgr.record_closed_trade_pnl(net, acc.equity, acc.balance)
                 self.ui.push_event("TRADE", f"CLOSED {row['sleeve']} #{tk} net={net:+.2f}")
+
+    def _enforce_s003_green_exit(self, acc, now_utc: pd.Timestamp) -> None:
+        """Exact S003_Apollo_NQ green-day reversal exit (`bid <= c1 - 0.54 * nd` on green days)."""
+        if self._cache is None or "US100" not in self._resolved:
+            return
+        rev_lvl = calc_s003_green_reversal_level(self._cache)
+        if rev_lvl is None:
+            return
+        s003_magic = self.cfg.bot.magic_base + 3
+        us100_res = self._resolved["US100"]
+        tick = self.gw.get_tick(us100_res.broker_symbol)
+        if tick is None or tick.bid > rev_lvl:
+            return
+        for p in self.gw.positions_get(symbol=us100_res.broker_symbol):
+            if p.magic == s003_magic and p.direction == 1:
+                res = self.exec_eng.close_position(p, us100_res.spec, reason="s003_rev")
+                if res.ok:
+                    self.ui.push_event("TRADE", f"S003 GREEN-REV EXIT #{p.ticket} @ {res.price:.2f} (lvl={rev_lvl:.2f})")
 
     def _enforce_time_exits(self, acc, now_utc: pd.Timestamp) -> None:
         """Close open bot positions whose backtest max-hold / EOD exit timestamp has been reached."""
@@ -358,6 +404,7 @@ class ChampionV6Bot:
             self.ui.connected = True
 
         self.ui.latency_ms = getattr(self.gw, "last_latency_ms", 0.0)
+        self._recalibrate_broker_clock(now_utc)
         acc = self.gw.account_info()
         self.ui.account = acc
         self._switch_account_if_needed(acc, now_utc)
@@ -372,10 +419,11 @@ class ChampionV6Bot:
         self.ui.loss_streak = self.risk_mgr.loss_streak
         self.ui.loss_cut_mult = self.risk_mgr.loss_cut_multiplier()
 
-        # Reconcile closed trades & enforce time/netting exits
+        # Reconcile closed trades & enforce time/netting/S003 exits
         self.ui.scan_stage = "Reconciling positions..."
         self._reconcile_closed_trades(acc, now_utc)
         self._enforce_time_exits(acc, now_utc)
+        self._enforce_s003_green_exit(acc, now_utc)
         self._enforce_virtual_netting_exits(acc, now_utc)
         open_positions = self.gw.positions_get()
         self.ui.open_positions = open_positions
@@ -458,13 +506,15 @@ class ChampionV6Bot:
                 return not any(x.breached or x.soft_blocked for x in chk_dd.values())
 
             magic = self.cfg.bot.magic_base + sig.magic_offset
+            live_sl_px = (entry_px - sig.direction * sig.sl_distance) if (sig.anchor_sl_to_fill and sig.sl_distance > 0) else sig.sl_price
+            live_tp_px = (entry_px + sig.direction * abs(sig.tp_price - sig.signal_price)) if (sig.anchor_sl_to_fill and sig.tp_price is not None) else sig.tp_price
             outcome = self.exec_eng.open_market_order(
                 broker_symbol=res_sym.broker_symbol,
                 magic=magic,
                 direction=sig.direction,
                 lots=sizing.lots,
-                sl_price=sig.sl_price,
-                tp_price=sig.tp_price,
+                sl_price=live_sl_px,
+                tp_price=live_tp_px,
                 spec=res_sym.spec,
                 dd_recheck_fn=_dd_recheck,
                 send_sl_tp_to_broker=(self._account_mode == "hedging"),
@@ -496,6 +546,10 @@ class ChampionV6Bot:
                         "symbol_broker": res_sym.broker_symbol,
                         "direction": sig.direction,
                         "status": "OPEN",
+                        "entry_time_local": format_local_ts(now_utc, self.display_tz),
+                        "exit_time_local": "",
+                        "display_tz": self.display_tz_label,
+                        "broker_utc_offset": self.ui.broker_offset_str,
                         "entry_date_utc": now_utc.strftime("%Y-%m-%d"),
                         "entry_time_utc": now_utc.strftime("%H:%M:%S"),
                         "entry_price": outcome.filled_price,

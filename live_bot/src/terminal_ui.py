@@ -28,6 +28,9 @@ class DashboardState:
     connected: bool = False
     latency_ms: float = 0.0
     lock_status: str = "UNLOCKED"
+    display_tz: Any = timezone.utc
+    display_tz_label: str = "PKT"
+    broker_offset_str: str = "UTC+00:00"
     last_scan_utc: datetime | None = None
     scan_stage: str = "Initializing..."
     scan_count: int = 0
@@ -43,11 +46,11 @@ class DashboardState:
     _last_event_msg: str = ""
 
     def push_event(self, level: str, msg: str) -> None:
-        """Deduplicate consecutive identical messages so the terminal never spams."""
+        """Deduplicate consecutive identical messages; timestamp in user's local display timezone (PKT)."""
         if msg == self._last_event_msg:
             return
         self._last_event_msg = msg
-        ts = datetime.now(timezone.utc).strftime("%H:%M:%S")
+        ts = datetime.now(self.display_tz).strftime("%H:%M:%S")
         self.events.append((ts, level, msg))
 
 
@@ -78,9 +81,10 @@ def render_dashboard(st: DashboardState, mem_warn_mb: int = 200) -> Layout:
         f"Lock:{lock_txt}"
     )
 
-    # Panel 2: Scanner & Regime Status
-    now = datetime.now(timezone.utc)
-    ago = f"{(now - st.last_scan_utc).total_seconds():.1f}s ago" if st.last_scan_utc else "never"
+    # Panel 2: Scanner, Clocks & Regime Status
+    now_utc = datetime.now(timezone.utc)
+    now_local = now_utc.astimezone(st.display_tz).strftime("%Y-%m-%d %H:%M:%S")
+    ago = f"{(now_utc - st.last_scan_utc).total_seconds():.1f}s ago" if st.last_scan_utc else "never"
     reg_parts = []
     for sym in ("USDJPY", "US100", "XAUUSD"):
         r = st.regimes.get(sym)
@@ -93,8 +97,9 @@ def render_dashboard(st: DashboardState, mem_warn_mb: int = 200) -> Layout:
             reg_parts.append(f"{sym}: warmup")
 
     scan_txt = Text.from_markup(
-        f"Last Scan: [bold]{ago}[/bold] (#{st.scan_count})  |  Stage: [cyan]{st.scan_stage}[/cyan]  |  "
-        f"Loss Streak: [bold]{st.loss_streak}[/bold] (Mult: [bold]{st.loss_cut_mult:.2f}x[/bold])\n"
+        f"Local({st.display_tz_label}): [bold]{now_local}[/bold] | Broker: [bold]{st.broker_offset_str}[/bold] | "
+        f"Scan: [bold]{ago}[/bold] (#{st.scan_count}) | Stage: [cyan]{st.scan_stage}[/cyan] | "
+        f"LossStreak: [bold]{st.loss_streak}[/bold] ({st.loss_cut_mult:.2f}x)\n"
         f"Regimes:  " + "   |   ".join(reg_parts)
     )
 

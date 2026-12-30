@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from ..market_data import MarketDataCache
+from ..time_utils import add_trading_bars_utc
 from .base import SleeveMeta, SleeveSignal, calc_atr_sma, calc_d1_features, calc_global_risk_z5
 
 
@@ -102,8 +103,9 @@ def _eval_bb_breakout(
 
     bar_open = df.index[-1]
     bar_close = bar_open + pd.Timedelta(minutes=meta.timeframe_min)
-    sl_px = c_now - sl_atr_mult * ai
-    exit_utc = bar_close + pd.Timedelta(minutes=meta.timeframe_min * max_bars)
+    sl_dist = sl_atr_mult * ai
+    sl_px = c_now - sl_dist
+    exit_utc = add_trading_bars_utc(bar_close, meta.timeframe_min, max_bars)
     return SleeveSignal(
         sleeve=meta.name,
         magic_offset=meta.magic_offset,
@@ -120,6 +122,8 @@ def _eval_bb_breakout(
         sizing_mode=meta.sizing_mode,
         age_bucket=meta.age_bucket,
         hold_overnight=meta.hold_overnight,
+        anchor_sl_to_fill=True,
+        sl_distance=sl_dist,
         note=f"BB(20,{bb_std}) cross close={c_now:.4f}>ub={u_now:.4f}",
     )
 
@@ -148,7 +152,6 @@ def eval_d90_3_lon_bo_r30(cache: MarketDataCache, now_utc: pd.Timestamp) -> Slee
     if len(m1) < 120 or len(d1) < 20:
         return None
 
-    # Causal D1 ATR(14) shifted by 1
     prev_c = d1["close"].shift(1)
     tr = pd.concat([d1["high"] - d1["low"], (d1["high"] - prev_c).abs(), (d1["low"] - prev_c).abs()], axis=1).max(axis=1)
     da = float(tr.rolling(14).mean().iloc[-1])
@@ -172,14 +175,12 @@ def eval_d90_3_lon_bo_r30(cache: MarketDataCache, now_utc: pd.Timestamp) -> Slee
 
     trig = hi + 0.15 * rng
     sl_px = hi - 0.50 * rng
-    # Must be the FIRST London M1 bar that breaks >= trig, and it must be the latest closed bar
     hits = np.flatnonzero(lon["high"].to_numpy() >= trig)
     if len(hits) == 0 or int(hits[0]) != len(lon) - 1:
         return None
 
     bar_open = lon.index[-1].tz_convert("UTC")
     bar_close = bar_open + pd.Timedelta(minutes=1)
-    # Regime active hours filter (07-09, 12-13 UTC; skip 10-11 and 14+)
     if bar_open.hour in (10, 11) or bar_open.hour >= 14:
         return None
 
@@ -201,38 +202,74 @@ def eval_d90_3_lon_bo_r30(cache: MarketDataCache, now_utc: pd.Timestamp) -> Slee
         sizing_mode=meta.sizing_mode,
         age_bucket=meta.age_bucket,
         hold_overnight=False,
+        anchor_sl_to_fill=False,  # Fixed range-based stop level
+        sl_distance=max(0.0, entry_ref - sl_px),
         note=f"LonBO trig={trig:.3f} rng={rng:.3f}",
     )
+
+
+def _s003_rth_daily_stats(cache: MarketDataCache) -> tuple[pd.DataFrame, pd.DataFrame, float, float, float, bool, bool] | None:
+    """Compute exact S003 Apollo NY RTH (09:30-16:15 America/New_York) daily bars, c1, c2, and EMA(10) TR."""
+    m5 = cache.get_closed("US100", 5)
+    if len(m5) < 30:
+        return None
+    ny = m5.copy()
+    ny.index = ny.index.tz_convert("America/New_York")
+    rth = ny.between_time("09:30", "16:15", inclusive="both").copy()
+    if rth.empty:
+        return None
+    rth["day"] = rth.index.normalize().tz_localize(None)
+    today_ny = rth["day"].iloc[-1]
+    prev_rth = rth[rth["day"] < today_ny]
+    daily = prev_rth.groupby("day").agg(
+        open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"), n=("close", "count")
+    )
+    daily = daily[daily["n"] >= 60].copy()
+
+    if len(daily) >= 3:
+        tr = pd.concat(
+            [daily["high"] - daily["low"], (daily["high"] - daily["close"].shift(1)).abs(), (daily["low"] - daily["close"].shift(1)).abs()],
+            axis=1,
+        ).max(axis=1)
+        nd = float(tr.ewm(alpha=1.0 / 10.0, adjust=False).mean().iloc[-1])
+        c1 = float(daily["close"].iloc[-1])
+        c2 = float(daily["close"].iloc[-2])
+    else:
+        # Fallback to completed D1 bars only if broker M5 history is too short
+        d1 = cache.get_weekday_daily("US100")
+        if len(d1) < 15:
+            return None
+        tr = pd.concat(
+            [d1["high"] - d1["low"], (d1["high"] - d1["close"].shift(1)).abs(), (d1["low"] - d1["close"].shift(1)).abs()],
+            axis=1,
+        ).max(axis=1)
+        nd = float(tr.ewm(alpha=1.0 / 10.0, adjust=False).mean().iloc[-1])
+        c1 = float(d1["close"].iloc[-1])
+        c2 = float(d1["close"].iloc[-2])
+
+    if not (np.isfinite(nd) and nd > 0 and np.isfinite(c1) and np.isfinite(c2)):
+        return None
+    g_today = rth[rth["day"] == today_ny]
+    return g_today, daily, nd, c1, c2, (c1 < c2), (c1 > c2)
+
+
+def calc_s003_green_reversal_level(cache: MarketDataCache) -> float | None:
+    """Return S003's green-day reversal exit level (`c1 - 0.54 * nd`) if prior NY RTH day was green."""
+    st = _s003_rth_daily_stats(cache)
+    if st is None:
+        return None
+    _, _, nd, c1, _, _, is_green = st
+    return (c1 - 0.54 * nd) if is_green else None
 
 
 def eval_s003_apollo_nq(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSignal | None:
     """Exact S003 Apollo Long (US100 M5 NY RTH 09:30-16:15, EMA10 TR breakout after red day)."""
     meta = SLEEVE_REGISTRY["S003_Apollo_NQ"]
-    m5 = cache.get_closed("US100", 5)
-    d1 = cache.get_weekday_daily("US100")
-    if len(m5) < 30 or len(d1) < 20:
+    st = _s003_rth_daily_stats(cache)
+    if st is None:
         return None
-
-    ny = m5.copy()
-    ny.index = ny.index.tz_convert("America/New_York")
-    rth = ny.between_time("09:30", "16:15", inclusive="both")
-    if rth.empty:
-        return None
-
-    # Use completed daily closes for c1, c2, and EMA(10) TR
-    tr = pd.concat(
-        [d1["high"] - d1["low"], (d1["high"] - d1["close"].shift(1)).abs(), (d1["low"] - d1["close"].shift(1)).abs()],
-        axis=1,
-    ).max(axis=1)
-    nd = float(tr.ewm(alpha=1.0 / 10.0, adjust=False).mean().iloc[-1])
-    c1 = float(d1["close"].iloc[-1])
-    c2 = float(d1["close"].iloc[-2])
-    if not (np.isfinite(nd) and nd > 0 and c1 < c2):  # red previous day required
-        return None
-
-    today_ny = rth.index[-1].normalize()
-    g = rth[rth.index.normalize() == today_ny]
-    if g.empty:
+    g, _, nd, c1, _, is_red, _ = st
+    if not is_red or g.empty:
         return None
 
     lvl = c1 + 0.54 * nd
@@ -243,7 +280,8 @@ def eval_s003_apollo_nq(cache: MarketDataCache, now_utc: pd.Timestamp) -> Sleeve
     bar_open = g.index[-1].tz_convert("UTC")
     bar_close = bar_open + pd.Timedelta(minutes=5)
     entry_ref = max(float(g["open"].iloc[-1]), lvl)
-    sl_px = entry_ref - 2.60 * nd
+    sl_dist = 2.60 * nd
+    sl_px = entry_ref - sl_dist
     tp_px = entry_ref + 2.45 * nd
     return SleeveSignal(
         sleeve=meta.name,
@@ -261,6 +299,8 @@ def eval_s003_apollo_nq(cache: MarketDataCache, now_utc: pd.Timestamp) -> Sleeve
         sizing_mode="notional_usd",
         age_bucket=meta.age_bucket,
         hold_overnight=True,
+        anchor_sl_to_fill=True,
+        sl_distance=sl_dist,
         note=f"Apollo lvl={lvl:.2f} nd={nd:.2f}",
         extra={"nd": nd, "c1": c1},
     )
@@ -279,14 +319,15 @@ def eval_d90_5_nq_dip(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSi
         return None
     bar_open = pd.Timestamp(d1.index[-1], tz="UTC")
     bar_close = bar_open + pd.Timedelta(days=1)
-    sl_px = c_now - 4.0 * ai
-    exit_utc = bar_close + pd.Timedelta(days=8)  # 6 weekday bars (~8 calendar days)
+    sl_dist = 4.0 * ai
+    exit_utc = add_trading_bars_utc(bar_close, 1440, 6)  # Exact 6 weekday bars
     return SleeveSignal(
         sleeve=meta.name, magic_offset=meta.magic_offset, symbol=meta.symbol, direction=1,
         bar_open_utc=bar_open, bar_close_utc=bar_close, signal_price=c_now,
-        sl_price=sl_px, tp_price=None, planned_rr=None, max_hold_exit_utc=exit_utc,
+        sl_price=c_now - sl_dist, tp_price=None, planned_rr=None, max_hold_exit_utc=exit_utc,
         risk_usd_on_10k=meta.risk_usd_on_10k, sizing_mode="risk_usd",
         age_bucket=meta.age_bucket, hold_overnight=True,
+        anchor_sl_to_fill=True, sl_distance=sl_dist,
         note=f"NQ Dip dC={c_now - c_prev:.2f} <= -0.9*ATR({ai:.2f})",
     )
 
@@ -308,14 +349,15 @@ def eval_roff_au_l(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSigna
     c_now = float(d1_au["close"].iloc[-1])
     bar_open = pd.Timestamp(d1_au.index[-1], tz="UTC")
     bar_close = bar_open + pd.Timedelta(days=1)
-    sl_px = c_now - 2.5 * atr
-    exit_utc = bar_close + pd.Timedelta(days=7)  # 5 trading days
+    sl_dist = 2.5 * atr
+    exit_utc = add_trading_bars_utc(bar_close, 1440, 5)  # Exact 5 weekday bars
     return SleeveSignal(
         sleeve=meta.name, magic_offset=meta.magic_offset, symbol=meta.symbol, direction=1,
         bar_open_utc=bar_open, bar_close_utc=bar_close, signal_price=c_now,
-        sl_price=sl_px, tp_price=None, planned_rr=None, max_hold_exit_utc=exit_utc,
+        sl_price=c_now - sl_dist, tp_price=None, planned_rr=None, max_hold_exit_utc=exit_utc,
         risk_usd_on_10k=meta.risk_usd_on_10k, sizing_mode="risk_usd",
         age_bucket=meta.age_bucket, hold_overnight=True,
+        anchor_sl_to_fill=True, sl_distance=sl_dist,
         note=f"RiskOff Gold z5={zv:.2f} <= -1.25",
     )
 
@@ -332,7 +374,6 @@ def eval_h0_risk_s_br(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSi
         return None
     f_br = calc_d1_features(d1_br)
     z5 = calc_global_risk_z5(d1_us1, d1_us3, d1_br, d1_br.index)
-    # Trigger on yesterday's or 2-days-ago z5 <= -1.25 (hold_d=2 consecutive sessions)
     fire_idx = None
     for lag in (-1, -2):
         zv = float(z5.iloc[lag])
@@ -347,15 +388,15 @@ def eval_h0_risk_s_br(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSi
     m15 = cache.get_closed("BRENT", 15)
     ref_px = float(m15["close"].iloc[-1]) if not m15.empty else float(d1_br["close"].iloc[-1])
     bar_open = now_utc.normalize() + pd.Timedelta(hours=7)
-    bar_close = bar_open
-    sl_px = ref_px + 1.25 * atr
+    sl_dist = 1.25 * atr
     eod_utc = now_utc.normalize() + pd.Timedelta(hours=20, minutes=45)
     return SleeveSignal(
         sleeve=meta.name, magic_offset=meta.magic_offset, symbol=meta.symbol, direction=-1,
-        bar_open_utc=bar_open, bar_close_utc=bar_close, signal_price=ref_px,
-        sl_price=sl_px, tp_price=None, planned_rr=None, max_hold_exit_utc=eod_utc,
+        bar_open_utc=bar_open, bar_close_utc=bar_open, signal_price=ref_px,
+        sl_price=ref_px + sl_dist, tp_price=None, planned_rr=None, max_hold_exit_utc=eod_utc,
         risk_usd_on_10k=meta.risk_usd_on_10k, sizing_mode="risk_usd",
         age_bucket=meta.age_bucket, hold_overnight=False,
+        anchor_sl_to_fill=True, sl_distance=sl_dist,
         note=f"RiskOff Brent Short z5={float(z5.iloc[fire_idx]):.2f}",
     )
 
@@ -384,46 +425,53 @@ def eval_str_yj_u30(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSign
     bar_open = now_ny.normalize() + pd.Timedelta(hours=9, minutes=30)
     bar_open_utc = bar_open.tz_convert("UTC")
     eod_utc = (now_ny.normalize() + pd.Timedelta(hours=15, minutes=55)).tz_convert("UTC")
+    sl_dist = 1.25 * atr
     return SleeveSignal(
         sleeve=meta.name, magic_offset=meta.magic_offset, symbol=meta.symbol, direction=1,
         bar_open_utc=bar_open_utc, bar_close_utc=bar_open_utc, signal_price=ref_px,
-        sl_price=ref_px - 1.25 * atr, tp_price=None, planned_rr=None, max_hold_exit_utc=eod_utc,
+        sl_price=ref_px - sl_dist, tp_price=None, planned_rr=None, max_hold_exit_utc=eod_utc,
         risk_usd_on_10k=meta.risk_usd_on_10k, sizing_mode="risk_usd",
         age_bucket=meta.age_bucket, hold_overnight=False,
+        anchor_sl_to_fill=True, sl_distance=sl_dist,
         note=f"Stress US30 zu={zu:.2f} zy={zy:.2f}",
     )
 
 
 def eval_ibs_l_xauusd(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSignal | None:
-    """Long XAUUSD at 00:00 UTC when prior day IBS < 0.20 & close > SMA200; exit 23:55 UTC."""
+    """Long XAUUSD at 00:00 UTC matching w180 `_run_ibs_eod` exactly:
+    checks bar `iloc[-2]` (backtest `shift(1)` at `i` entering at `o[i+1]`) IBS < 0.20 & C > SMA200;
+    exits at 23:55 UTC same day."""
     meta = SLEEVE_REGISTRY["IBS_L_XAUUSD_1d"]
     d1 = cache.get_weekday_daily("XAUUSD")
-    if len(d1) < 205:
+    if len(d1) < 206:
         return None
     rng = (d1["high"] - d1["low"]).replace(0.0, np.nan)
-    ibs = ((d1["close"] - d1["low"]) / rng).iloc[-1]
-    sma200 = d1["close"].rolling(200).mean().iloc[-1]
-    c_prev = float(d1["close"].iloc[-1])
-    ai = float(calc_atr_sma(d1, 14).iloc[-1])
+    ibs = ((d1["close"] - d1["low"]) / rng).iloc[-2]
+    sma200 = d1["close"].rolling(200).mean().iloc[-2]
+    c_sig = float(d1["close"].iloc[-2])
+    ai = float(calc_atr_sma(d1, 14).iloc[-2])
     if not (np.isfinite(ai) and ai > 0 and np.isfinite(ibs) and np.isfinite(sma200)):
         return None
-    if not (float(ibs) < 0.20 and c_prev > float(sma200)):
+    if not (float(ibs) < 0.20 and c_sig > float(sma200)):
         return None
+    c_ref = float(d1["close"].iloc[-1])
     bar_open = pd.Timestamp(d1.index[-1], tz="UTC")
     bar_close = bar_open + pd.Timedelta(days=1)
     exit_utc = bar_close + pd.Timedelta(hours=23, minutes=55)
+    sl_dist = 3.0 * ai
     return SleeveSignal(
         sleeve=meta.name, magic_offset=meta.magic_offset, symbol=meta.symbol, direction=1,
-        bar_open_utc=bar_open, bar_close_utc=bar_close, signal_price=c_prev,
-        sl_price=c_prev - 3.0 * ai, tp_price=None, planned_rr=None, max_hold_exit_utc=exit_utc,
+        bar_open_utc=bar_open, bar_close_utc=bar_close, signal_price=c_ref,
+        sl_price=c_ref - sl_dist, tp_price=None, planned_rr=None, max_hold_exit_utc=exit_utc,
         risk_usd_on_10k=meta.risk_usd_on_10k, sizing_mode="risk_usd",
         age_bucket=meta.age_bucket, hold_overnight=False,
-        note=f"IBS Gold={float(ibs):.3f}<0.20 & C>SMA200",
+        anchor_sl_to_fill=True, sl_distance=sl_dist,
+        note=f"IBS Gold(t-2)={float(ibs):.3f}<0.20 & C>SMA200",
     )
 
 
 def eval_ibs2_l_us100(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSignal | None:
-    """Long US100 at 00:00 UTC when 2-day avg IBS < 0.25 & close > SMA200; exit 23:55 UTC."""
+    """Long US100 at 00:00 UTC matching w201 `_run_mr_eod` (`ibs2 < 0.25 & C > SMA200`); exit 23:55 UTC."""
     meta = SLEEVE_REGISTRY["IBS2_L_US100_1d"]
     d1 = cache.get_weekday_daily("US100")
     if len(d1) < 205:
@@ -441,12 +489,14 @@ def eval_ibs2_l_us100(cache: MarketDataCache, now_utc: pd.Timestamp) -> SleeveSi
     bar_open = pd.Timestamp(d1.index[-1], tz="UTC")
     bar_close = bar_open + pd.Timedelta(days=1)
     exit_utc = bar_close + pd.Timedelta(hours=23, minutes=55)
+    sl_dist = 3.0 * ai
     return SleeveSignal(
         sleeve=meta.name, magic_offset=meta.magic_offset, symbol=meta.symbol, direction=1,
         bar_open_utc=bar_open, bar_close_utc=bar_close, signal_price=c_prev,
-        sl_price=c_prev - 3.0 * ai, tp_price=None, planned_rr=None, max_hold_exit_utc=exit_utc,
+        sl_price=c_prev - sl_dist, tp_price=None, planned_rr=None, max_hold_exit_utc=exit_utc,
         risk_usd_on_10k=meta.risk_usd_on_10k, sizing_mode="risk_usd",
         age_bucket=meta.age_bucket, hold_overnight=False,
+        anchor_sl_to_fill=True, sl_distance=sl_dist,
         note=f"IBS2 US100={float(ibs2):.3f}<0.25 & C>SMA200",
     )
 

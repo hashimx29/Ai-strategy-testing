@@ -17,6 +17,7 @@ class BotSection(BaseModel):
     magic_base: int = Field(default=6100, ge=100, le=900000)
     comment_prefix: str = Field(default="CV6", min_length=1, max_length=10)
     account_mode: Literal["auto", "hedging", "netting"] = "auto"
+    display_timezone: str = "Asia/Karachi"
 
 
 class SizingSection(BaseModel):
